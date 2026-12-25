@@ -19,6 +19,6 @@ community_tanks = 2
 municipal_systems = 1
 
 [city.households_by_zone]
-Tidewick = 34
-Fernquay = 33
-Alderhaven = 33
+E-9 = 34
+F-11 = 33
+I-8 = 33

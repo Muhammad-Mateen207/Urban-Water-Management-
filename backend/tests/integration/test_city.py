@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+from collections import Counter
 import pytest
 
 from app.main import app
@@ -18,7 +19,10 @@ def test_health_and_default_snapshot():
     homes = data["households"]
     assert len(homes) == len({h["id"] for h in homes}) == 100
     assert len({(h["x"], h["z"]) for h in homes}) == 100
-    for zone, count in {"Tidewick": 34, "Fernquay": 33, "Alderhaven": 33}.items():
+    blocks = Counter((round(h["x"] / 18), round(h["z"] / 16)) for h in homes)
+    assert len(blocks) == 50 and set(blocks.values()) == {2}
+    assert all((column, 0) not in blocks for column in (-2, 0, 2))
+    for zone, count in {"E-9": 34, "F-11": 33, "I-8": 33}.items():
         subset = [h for h in homes if h["zone"] == zone]
         assert len(subset) == count
         assert {h["income_group"] for h in subset} == {"Lower", "Middle", "Higher"}
@@ -51,4 +55,4 @@ def test_snapshot_read_only():
 
 def test_invalid_layout_rejected():
     with pytest.raises(ValueError):
-        generate_snapshot(1, {"Tidewick": 34, "Fernquay": 33, "Alderhaven": 32})
+        generate_snapshot(1, {"E-9": 34, "F-11": 33, "I-8": 32})

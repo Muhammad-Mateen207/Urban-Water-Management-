@@ -3,7 +3,7 @@ import { Color, DataTexture, Float32BufferAttribute, LinearFilter, PlaneGeometry
 import { variation } from "./model";
 import type { Site } from "./terrain";
 
-const width = 176, depth = 144;
+const width = 212, depth = 204;
 
 // Smooth union of city blocks. One field shapes both the land mesh and the surf.
 function distance(x: number, z: number, blocks: Site[]) {
@@ -19,13 +19,13 @@ function distance(x: number, z: number, blocks: Site[]) {
 }
 
 function makeCoast(blocks: Site[]) {
-  const land = new PlaneGeometry(width, depth, width * 2, depth * 2);
+  const land = new PlaneGeometry(width, depth, width, depth);
   land.rotateX(-Math.PI / 2);
   const position = land.getAttribute("position");
   const data = new Uint8Array(position.count);
   const colors = [];
   const indices: number[] = [];
-  const stride = width * 2 + 1;
+  const stride = width + 1;
   const grass = new Color("#91a74e"), sand = new Color("#f2d195"), wet = new Color("#c49c69");
   for (let i = 0; i < position.count; i++) {
     const d = distance(position.getX(i), position.getZ(i), blocks);
@@ -45,7 +45,7 @@ function makeCoast(blocks: Site[]) {
   land.setAttribute("color", new Float32BufferAttribute(colors, 3));
   land.setIndex(indices);
   land.computeVertexNormals();
-  const field = new DataTexture(data, width * 2 + 1, depth * 2 + 1, RedFormat);
+  const field = new DataTexture(data, width + 1, depth + 1, RedFormat);
   field.minFilter = field.magFilter = LinearFilter;
   field.needsUpdate = true;
   return { land, field };

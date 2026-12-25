@@ -26,7 +26,7 @@ def test_synthetic_city_defaults():
     assert city["data_status"] == "synthetic"
     assert city["days_per_tick"] == 1
     assert city["households_by_zone"] == {
-        "Tidewick": 34, "Fernquay": 33, "Alderhaven": 33,
+        "E-9": 34, "F-11": 33, "I-8": 33,
     }
     assert sum(city["households_by_zone"].values()) == 100
     assert city["tanker_operators"] == 3

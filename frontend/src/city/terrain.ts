@@ -2,6 +2,7 @@ import type { Household } from "../api/snapshot";
 import { buildHouse } from "./houses";
 import { primitives, variation, type Model } from "./model";
 import { block, tree } from "./streets";
+import { offices, park, school } from "./civic";
 
 export type Site = readonly [number, number];
 
@@ -46,7 +47,7 @@ function avenue(m: Model, x: number, z: number, occupied: Set<string>, index: nu
         const px = x + dx * (edge + 1.71) + (across ? 0 : along);
         const pz = z + dz * (edge + 1.71) + (across ? along : 0);
         const jetty = !across && s > 0 && Math.abs(along) < 2 &&
-          ((z === 32 && x !== 0) || (z === 16 && x === 36));
+          (z === 64 && Math.abs(x) === 36);
         if (!jetty) {
           if (variation(n) > 0.23) tree(m, px, pz, n, variation(n + 1) > 0.52);
           m.leaf(px, 0.03, pz, 2.02, 1.17, 1.83, n % 2 ? "#658c42" : "#809a34");
@@ -69,19 +70,33 @@ export function cityModel(homes: Household[]) {
     const site: Site = [18 * Math.round(home.x / 18), 16 * Math.round(home.z / 16)];
     sites.set(site.join(), site);
   }
+  const residential = new Set(sites.keys());
+  const parks: Site[] = [[-36,0],[0,0],[36,0],[-18,-64]];
+  const schools: Site[] = [[-54,-48],[54,-48]];
+  const skyline: Site[] = [[-36,-64],[0,-64],[18,-64],[36,-64],[0,-80],[18,-80]];
+  for (const site of [...parks, ...schools, ...skyline]) sites.set(site.join(), site);
   const occupied = new Set(sites.keys());
   const blocks = [...sites.values()];
   blocks.forEach(([x, z], i) => {
     block(m, x, z, i, occupied);
     avenue(m, x, z, occupied, i);
+    if (residential.has([x,z].join())) {
+      for (const side of [-1,1]) {
+        const gx = x + side * 3.6, gz = z - side * 3;
+        m.box(gx, .06, gz, 5.8, .12, 4.8, "#8ca973");
+        m.paving(gx, .14, gz, .92, .08, 4.8, "#dac8ac");
+        tree(m, gx + side * 1.8, gz, i + 12);
+      }
+    }
   });
   homes.forEach((home, i) => buildHouse(m, home, i));
-  pier(m, -18, 43);
-  pier(m, 18, 43);
-  pier(m, 36, 27);
-  sailboat(m, -36, 43, 0.17, "#dd633f");
-  sailboat(m, 9, 56, -0.45, "#167a91");
-  sailboat(m, 60, -26, -1.2, "#d77e3e");
-  sailboat(m, -54, 29, 0.42, "#e9b546");
+  parks.forEach(([x,z], i) => park(m,x,z,i));
+  schools.forEach(([x,z]) => school(m,x,z));
+  skyline.forEach(([x,z],i) => offices(m,x,z,[6,9,7,5,13,10][i]!));
+  pier(m, -36, 75);
+  pier(m, 36, 75);
+  sailboat(m, -52, 75, 0.17, "#dd633f");
+  sailboat(m, 9, 87, -0.45, "#167a91");
+  sailboat(m, 90, -26, -1.2, "#d77e3e");
   return { m, blocks };
 }

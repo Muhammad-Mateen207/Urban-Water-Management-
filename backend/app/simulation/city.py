@@ -5,8 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-Zone = Literal["Tidewick", "Fernquay", "Alderhaven"]
-ZONES: tuple[Zone, ...] = ("Tidewick", "Fernquay", "Alderhaven")
+Zone = Literal["E-9", "F-11", "I-8"]
+ZONES: tuple[Zone, ...] = ("E-9", "F-11", "I-8")
 
 
 class Record(BaseModel):
@@ -45,13 +45,12 @@ class Snapshot(Record):
 
 def lots():
     # Block centres form a stepped shoreline. Each lot has a street-facing edge.
-    rows = [(-2, 1), (-3, 2), (-3, 3), (-2, 2), (-1, 1)]
+    rows = [(-2, 2), (-3, 3), (-4, 3), (-4, 4), (-3, 4), (-3, 3), (-2, 3)]
     return [
-        (18 * col + dx, 16 * row + dz)
-        for row, (west, east) in enumerate(rows, start=-2)
+        (18 * col + side * 3.6, 16 * (row + int(row >= 0 and col in (-2, 0, 2))) + side * 3.0)
+        for row, (west, east) in enumerate(rows, start=-3)
         for col in range(west, east + 1)
-        for dz in (-3.0, 3.0)
-        for dx in (-3.5, 3.5)
+        for side in (-1, 1)
     ]
 
 
@@ -59,10 +58,10 @@ def generate_snapshot(seed: int, counts: dict[str, int]) -> Snapshot:
     if set(counts) != set(ZONES) or sum(counts.values()) != 100 or min(counts.values()) < 3:
         raise ValueError("Each zone needs at least three lots and the total must be 100")
     sites = sorted(lots(), key=lambda p: p[0] * 0.72 + p[1])
-    west = counts["Fernquay"]
+    west = counts["F-11"]
     north = sites[:west]
     rest = sorted(sites[west:], key=lambda p: p[0] - 0.6 * p[1])
-    south = counts["Tidewick"]
+    south = counts["E-9"]
     grouped = (rest[:south], north, rest[south:])
     homes = []
     for zone, positions in zip(ZONES, grouped, strict=True):

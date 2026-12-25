@@ -20,7 +20,7 @@ The final implementation is not a dashboard-only website, AI chatbot, mock-up, o
 
 ## 2. Locked project scope
 
-- 100 persistent household agents in a fictional coastal city; three named model zones (Tidewick, Fernquay, Alderhaven). Initial split 34/33/33, adjustable; varied income groups in every zone.
+- 100 persistent household agents in a fictional coastal city; three named model zones (E-9, F-11, I-8). Initial split 34/33/33, adjustable; varied income groups in every zone.
 - Initial three tanker operators, two community tanks and one municipal supply system, all configurable.
 - One simulation tick represents one day. A visual speed adjustment changes animation timing, not modeled demand or resource accounting.
 - Fully 3D world: buildings, roads, reservoirs, pipelines, tanker vehicles, community storage, camera orbit/pan/zoom, household inspection, dynamic status and actual approved deliveries. Use original or appropriately licensed assets; keep attribution records.

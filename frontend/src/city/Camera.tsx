@@ -39,8 +39,8 @@ export function Camera({ commands, stage, onPlan, orbiting, stopOrbit }: {
     const space = size.width - pad;
     // Rotate the long axis of the island towards the screen's long axis on phones.
     const portrait = size.height > size.width * 1.18;
-    const fit = Math.max(0.5, portrait ? Math.min(space / 111, (size.height - 100) / 116)
-      : Math.min(space / 139, (size.height - 82) / 83));
+    const fit = Math.max(0.5, portrait ? Math.min(space / 182, (size.height - 100) / 178)
+      : Math.min(space / 212, (size.height - 82) / 157));
     const min = fit * 0.52;
     const max = Math.max(fit * 6, 26);
     camera.setViewOffset(size.width, size.height, -pad / 2, size.width < 900 ? -20 : 10, size.width, size.height);
@@ -55,7 +55,7 @@ export function Camera({ commands, stage, onPlan, orbiting, stopOrbit }: {
         if (plan) camera.position.set(0, 200, 0.02);
         else if (portrait) camera.position.set(155, 225, 33);
         else camera.position.set(84, 148, 154);
-        camera.zoom = plan ? Math.max(min, Math.min(space / 145, (size.height - 96) / 100)) : fit;
+        camera.zoom = plan ? Math.max(min, Math.min(space / 208, (size.height - 96) / 188)) : fit;
         onPlan(plan);
       } else if (typeof action === "object") {
         const single = action.focus.length === 1;

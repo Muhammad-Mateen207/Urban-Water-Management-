@@ -4,8 +4,8 @@ All values are illustrative software fixtures for the first 3D slice. Geography 
 
 | Field | Unit or range | Source and purpose |
 | --- | --- | --- |
-| Household count | 100 across Tidewick, Fernquay and Alderhaven | Project scope, adjustable 34/33/33 split in defaults.toml |
-| x, z | Unitless scene coordinates | Original 25-block layout with four separate lots per block |
+| Household count | 100 across E-9, F-11 and I-8 | Project scope, adjustable 34/33/33 split in defaults.toml |
+| x, z | Unitless scene coordinates | 50 residential blocks with two diagonally spaced homes and planted yards per block |
 | Occupants | 2–8 persons | Synthetic household size variation |
 | Income group | Lower, Middle, Higher | Balanced group rotation within each zone, independently shuffled by seed |
 | Income | 1,000–1,999 / 2,000–3,999 / 4,000–7,999 PKR per day | Illustrative nonoverlapping bands for profile inspection only |

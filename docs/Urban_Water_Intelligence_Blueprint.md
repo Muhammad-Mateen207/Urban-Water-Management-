@@ -19,7 +19,7 @@ The lecture's hostel example uses 15 test queries in standard, boundary and adve
 
 ### 1.1 Final scope
 
-- 100 persistent household agents, suggested distribution: Tidewick 34, Fernquay 33, Alderhaven 33. These allocations and profiles are synthetic, not municipal statistics or stereotypes.
+- 100 persistent household agents, suggested distribution: E-9 34, F-11 33, I-8 33. These allocations and profiles are synthetic, not municipal statistics or stereotypes.
 - Initially three tanker operator entities, two community tanks, one municipal supply system; configurable. Household income categories are distributed across all neighbourhoods.
 - Six distinct live LLM role profiles: coordinator, household representative, tanker representative, government, community storage and fairness/affordability critic. Python household/operator entities are individual ABM agents; the LLM roles reason about their aggregated or selected state and do not replace entity behaviour.
 - One simulation tick = one day. Use a configurable horizon (initial demo seven days; pilot one–three days and longer experimental runs only after budget assessment).

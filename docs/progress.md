@@ -72,3 +72,7 @@ Final verification with `pwsh -NoProfile -File .\scripts\verify.ps1` passed the 
 ### Fictional town names
 
 Updated the map, snapshot, configuration, scope and screenshots to use Tidewick, Fernquay and Alderhaven. The local preview returned counts of 34, 33 and 33. The verification script passed 15 Python tests, type checking, the production build and five Chrome tests including all 100 roof selections.
+
+### Expanded city layout
+
+The reference image informed the transition from landscaped residential lots to a taller office district. E-9, F-11 and I-8 contain 100 selectable homes on 50 blocks. Four parks, two school campuses with outdoor courts and six office buildings occupy separate sites. The local preview returned the expected 34/33/33 split. The verification script passed 15 Python tests, type checking, the production build and five Chrome tests in 2.5 minutes of browser testing. The expanded block and park-site checks also passed. Updated screenshots show the built city.
