@@ -20,13 +20,13 @@ The final implementation is not a dashboard-only website, AI chatbot, mock-up, o
 
 ## 2. Locked project scope
 
-- 100 persistent household agents in a synthetically laid-out city inspired by Karachi; three named model zones (Lyari, Orangi, Gulshan-e-Iqbal). Initial split 34/33/33, adjustable; varied income groups in every zone.
+- 100 persistent household agents in a fictional coastal city; three named model zones (Tidewick, Fernquay, Alderhaven). Initial split 34/33/33, adjustable; varied income groups in every zone.
 - Initial three tanker operators, two community tanks and one municipal supply system, all configurable.
 - One simulation tick represents one day. A visual speed adjustment changes animation timing, not modeled demand or resource accounting.
 - Fully 3D world: buildings, roads, reservoirs, pipelines, tanker vehicles, community storage, camera orbit/pan/zoom, household inspection, dynamic status and actual approved deliveries. Use original or appropriately licensed assets; keep attribution records.
 - Six distinct AI roles with live LLM-powered proposals, at least three specialized roles, shared state, negotiation, reviewer and feedback. Individual households are Python ABM entities, not 100 independent API calls.
 - Live operation requires explicit human approval before applying a valid plan. Experiments use a declared review protocol; any automated evaluation-only mode must be clearly labeled and cannot masquerade as human approval.
-- Synthetic/estimated/literature-informed data labeled. Do not imply that the city, stocks, incomes or results are real measurements of Karachi.
+- Synthetic/estimated/literature-informed data labeled. Do not imply that the city, stocks, incomes or results are real measurements of a real city.
 - No connection to actual municipal infrastructure. No paid API usage. Do not create or expose secrets or enable billing.
 - No assumptions that AI improves results; collect and report actual successes, failures and limitations.
 
@@ -104,7 +104,7 @@ Primary research outcomes: unmet essential demand and affordability burden. Seve
 
 Implement 15 versioned ground-truth cases (5 standard, 5 boundary/resource unavailable, 5 adversarial/invalid) from blueprint; use mathematical expectations and invariant assertions, not LLM-generated ground truth. Optional LLM judge has fixed rubric, records model/prompt and grades only qualitative accuracy of explanations against verified facts; include manual spot review. Do not claim LLM judge is inherently deterministic.
 
-Export raw per-household/per-day records, source ledger, proposals, approved and executed plans, agent communication, decisions, solver status, per-run metrics, scenario config, seed, model/prompt version, data/lockfile/git revision, test cases and failures to CSV/JSON. Report sample size, paired results and variability. Never populate paper tables with imagined performance or teacher example results. Label mock/fallback and synthetic inputs; synthetic data is allowed, fabricated experimental observations are not. No paper claim of novelty without updated literature review, nor a real-world Karachi deployment claim.
+Export raw per-household/per-day records, source ledger, proposals, approved and executed plans, agent communication, decisions, solver status, per-run metrics, scenario config, seed, model/prompt version, data/lockfile/git revision, test cases and failures to CSV/JSON. Report sample size, paired results and variability. Never populate paper tables with imagined performance or teacher example results. Label mock/fallback and synthetic inputs; synthetic data is allowed, fabricated experimental observations are not. No paper claim of novelty without updated literature review, nor a real-world deployment claim.
 
 ## 8. Development gates and testing
 

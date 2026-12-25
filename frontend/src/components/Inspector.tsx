@@ -69,7 +69,7 @@ export function Inspector({ data, selected, choose, focus, close }: Props) {
         <button aria-label="Hide panel" className="icon" onClick={close}><X size={17}/></button>
       </div>
       {selected ? <Details home={selected} focus={focus}/> : <>
-        <p className="location"><MapPin size={15}/>Karachi, Pakistan</p>
+        <p className="location"><MapPin size={15}/>Fictional coastal city</p>
         <div className="stats">
           <div><House size={18}/><strong>{data.households.length}</strong><span>Households</span></div>
           <div><Users size={18}/><strong>{data.households.reduce((n, h) => n + h.occupants, 0)}</strong><span>Residents</span></div>

@@ -6,14 +6,14 @@
 
 Can supervised coordination improve essential water access and affordability during shortages? The planned simulator combines a fully 3D browser city, 100 persistent synthetic households and six AI roles. All comparisons require observed results. Nothing here connects to municipal infrastructure.
 
-**Explore the initial state.** FastAPI generates a seeded synthetic population across Lyari, Orangi and Gulshan-e-Iqbal. The React Three Fiber client displays 100 selectable homes in a fictional waterfront city. Day 0 is read-only. Allocation, consumption, delivery schedules, AI coordination and experiments are future work.
+**Explore the initial state.** FastAPI generates a seeded synthetic population across Tidewick, Fernquay and Alderhaven. The React Three Fiber client displays 100 selectable homes in a fictional waterfront city. Day 0 is read-only. Allocation, consumption, delivery schedules, AI coordination and experiments are future work.
 
 ![Phase 1 city explorer with all three synthetic zones](docs/city-phase1.png)
 
 <details>
 <summary>Inspect HH-027 in golden hour lighting</summary>
 
-![Household HH-027 in Lyari with rooftop tanks, streetlights and its synthetic Day 0 profile](docs/city-golden-hour.png)
+![Household HH-027 in Tidewick with rooftop tanks, streetlights and its synthetic Day 0 profile](docs/city-golden-hour.png)
 
 </details>
 

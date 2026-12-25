@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { SnapshotIdentity } from "./contracts";
 
-export const zones = ["Lyari", "Orangi", "Gulshan-e-Iqbal"] as const;
+export const zones = ["Tidewick", "Fernquay", "Alderhaven"] as const;
 export type Zone = (typeof zones)[number];
 const household = z.strictObject({
   id: z.string().regex(/^HH-\d{3}$/),

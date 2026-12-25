@@ -18,7 +18,7 @@ def test_health_and_default_snapshot():
     homes = data["households"]
     assert len(homes) == len({h["id"] for h in homes}) == 100
     assert len({(h["x"], h["z"]) for h in homes}) == 100
-    for zone, count in {"Lyari": 34, "Orangi": 33, "Gulshan-e-Iqbal": 33}.items():
+    for zone, count in {"Tidewick": 34, "Fernquay": 33, "Alderhaven": 33}.items():
         subset = [h for h in homes if h["zone"] == zone]
         assert len(subset) == count
         assert {h["income_group"] for h in subset} == {"Lower", "Middle", "Higher"}
@@ -51,4 +51,4 @@ def test_snapshot_read_only():
 
 def test_invalid_layout_rejected():
     with pytest.raises(ValueError):
-        generate_snapshot(1, {"Lyari": 34, "Orangi": 33, "Gulshan-e-Iqbal": 32})
+        generate_snapshot(1, {"Tidewick": 34, "Fernquay": 33, "Alderhaven": 32})

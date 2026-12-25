@@ -68,3 +68,7 @@ The city now has varied facades, rooftop tanks and solar panels, balconies, text
 The first full Chrome run timed out waiting for household focus on software WebGL. The camera now completes the move on a timer, restores resolution after the transition and allows manual interruption. The original assertion passed on rerun. A separate preview check caught a horizontal scrollbar caused by buttons extending past the panel content. The corrected layout fits the preview window, with regression checks for desktop and touch.
 
 Final verification with `pwsh -NoProfile -File .\scripts\verify.ps1` passed the offline lock and environment checks, 15 Python tests, npm dependency listing, TypeScript, production build and five Chrome tests in 1.6 minutes of browser testing. All 100 roof clicks matched FastAPI. Chrome covered both lighting presets, camera movement, auto orbit and pause, recovery from snapshot failure, and mobile and desktop layouts. Vite still warns about the lazy 3D bundle (974 kB before compression) and Lucide client directives. Software WebGL verification does not measure frame rates on presentation hardware. No provider calls or Phase 2 work occurred.
+
+### Fictional town names
+
+Updated the map, snapshot, configuration, scope and screenshots to use Tidewick, Fernquay and Alderhaven. The local preview returned counts of 34, 33 and 33. The verification script passed 15 Python tests, type checking, the production build and five Chrome tests including all 100 roof selections.

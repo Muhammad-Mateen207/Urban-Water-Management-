@@ -26,7 +26,7 @@ test("city opens with locally served assets and a synthetic population", async (
   await page.screenshot({path: "test-results/golden.png"});
   await button(page,"Daylight").click();
   await expect(button(page, "Golden hour")).toBeVisible();
-  const city = button(page, "Orangi");
+  const city = button(page, "Fernquay");
   const initial = (await city.boundingBox())!.x;
   await button(page, "Auto orbit").click();
   await expect.poll(async () => Math.abs((await city.boundingBox())!.x - initial)).toBeGreaterThan(5);
@@ -64,7 +64,7 @@ test("ray-pick every roof and compare all 100 profiles with FastAPI", async ({pa
 
 test("camera gestures, reset, zone focus, search and reload", async ({page}) => {
   await openMap(page);
-  const marker = button(page, "Lyari");
+  const marker = button(page, "Tidewick");
   const start = (await marker.boundingBox())!;
   const position = async () => (await marker.boundingBox())!;
   await page.mouse.move(850, 500);
@@ -82,7 +82,7 @@ test("camera gestures, reset, zone focus, search and reload", async ({page}) => 
   await expect.poll(async () => Math.abs((await position()).x - panned.x)).toBeGreaterThan(1);
   await button(page, "Reset view").click();
   await expect.poll(async () => Math.abs((await position()).x - start.x)).toBeLessThan(1);
-  await button(page, "Focus Lyari").click();
+  await button(page, "Focus Tidewick").click();
   await expect(page.locator("main")).not.toHaveAttribute("data-moving","true");
   await expect.poll(async () => Math.abs((await position()).x - start.x)).toBeGreaterThan(20);
   const search = page.getByPlaceholder("Search household ID");

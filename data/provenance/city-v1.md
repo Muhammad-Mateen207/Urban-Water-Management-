@@ -1,10 +1,10 @@
 # city-v1 · Synthetic initialization inputs
 
-All values are illustrative software fixtures for the first 3D slice. Geography is a fictional coastal layout inspired by Karachi. There is no survey year, geographic calibration or connection to public infrastructure. No input describes an identified person. Values must be reviewed before experiments.
+All values are illustrative software fixtures for the first 3D slice. Geography is a fictional coastal layout. There is no survey year, geographic calibration or connection to public infrastructure. No input describes an identified person. Values must be reviewed before experiments.
 
 | Field | Unit or range | Source and purpose |
 | --- | --- | --- |
-| Household count | 100 across Lyari, Orangi and Gulshan-e-Iqbal | Project scope, adjustable 34/33/33 split in defaults.toml |
+| Household count | 100 across Tidewick, Fernquay and Alderhaven | Project scope, adjustable 34/33/33 split in defaults.toml |
 | x, z | Unitless scene coordinates | Original 25-block layout with four separate lots per block |
 | Occupants | 2–8 persons | Synthetic household size variation |
 | Income group | Lower, Middle, Higher | Balanced group rotation within each zone, independently shuffled by seed |
@@ -15,3 +15,5 @@ All values are illustrative software fixtures for the first 3D slice. Geography 
 | Opening stock | 0 to capacity in whole litres | Uniform synthetic initialization within each private store |
 
 Default seed 42. The layout and IDs are stable when changing the seed. Python's seeded random streams are separated by dataset, seed and zone or household ID. Use the locked environment to regenerate. Day 0 is an initial state with no executed allocation, consumption or measured outcomes.
+
+Record the Git revision with the seed for replay. The town name seeds the shuffle of income groups, so the fictional-town revision can assign a different income group to a given household than earlier revisions.

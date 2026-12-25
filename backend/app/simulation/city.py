@@ -5,8 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-Zone = Literal["Lyari", "Orangi", "Gulshan-e-Iqbal"]
-ZONES: tuple[Zone, ...] = ("Lyari", "Orangi", "Gulshan-e-Iqbal")
+Zone = Literal["Tidewick", "Fernquay", "Alderhaven"]
+ZONES: tuple[Zone, ...] = ("Tidewick", "Fernquay", "Alderhaven")
 
 
 class Record(BaseModel):
@@ -59,10 +59,10 @@ def generate_snapshot(seed: int, counts: dict[str, int]) -> Snapshot:
     if set(counts) != set(ZONES) or sum(counts.values()) != 100 or min(counts.values()) < 3:
         raise ValueError("Each zone needs at least three lots and the total must be 100")
     sites = sorted(lots(), key=lambda p: p[0] * 0.72 + p[1])
-    west = counts["Orangi"]
+    west = counts["Fernquay"]
     north = sites[:west]
     rest = sorted(sites[west:], key=lambda p: p[0] - 0.6 * p[1])
-    south = counts["Lyari"]
+    south = counts["Tidewick"]
     grouped = (rest[:south], north, rest[south:])
     homes = []
     for zone, positions in zip(ZONES, grouped, strict=True):
