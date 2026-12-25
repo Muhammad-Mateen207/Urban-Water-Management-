@@ -1,0 +1,43 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Private research originals and Git backups
+/docs/source/*
+!/docs/source/SHA256SUMS
+*.bundle
+
+# Local dependencies and build products
+.tools/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+*.tsbuildinfo
+dist/
+build/
+playwright-report/
+test-results/
+
+# Unpublished state and run artifacts
+/tmp/
+*.log
+*.sqlite*
+*.db
+*.db-*
+/experiments/outputs/*
+!/experiments/outputs/.gitkeep
+
+# Editor and OS files
+~$*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.docx binary
+*.pdf binary
+# Preserve the original bytes in supplied instructions and specification.
+/AGENTS.md -text
+/docs/Urban_Water_Intelligence_Blueprint.md -text

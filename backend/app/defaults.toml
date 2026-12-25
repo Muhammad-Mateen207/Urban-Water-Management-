@@ -1,0 +1,24 @@
+# Versioned design settings only. No service or provider starts from this file.
+[service]
+host = "127.0.0.1"
+port = 8000
+api_prefix = "/api/v1"
+
+[operation]
+provider = "offline"
+paid_api_budget = 0
+live_approval = "human"
+max_revision_rounds = 2
+max_daily_requests = 8  # Future live mode only, including retries
+
+[city]
+data_status = "synthetic"
+days_per_tick = 1
+tanker_operators = 3
+community_tanks = 2
+municipal_systems = 1
+
+[city.households_by_zone]
+Lyari = 34
+Orangi = 33
+Gulshan-e-Iqbal = 33
