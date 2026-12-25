@@ -10,6 +10,13 @@ Can supervised coordination improve essential water access and affordability dur
 
 ![Phase 1 city explorer with all three synthetic zones](docs/city-phase1.png)
 
+<details>
+<summary>Inspect HH-027 in golden hour lighting</summary>
+
+![Household HH-027 in Lyari with rooftop tanks, streetlights and its synthetic Day 0 profile](docs/city-golden-hour.png)
+
+</details>
+
 ## Windows setup
 
 Use PowerShell 7.4+ in the repository root with Git, CPython 3.14 (including pip and venv), Node 24 and npm 11 on PATH. Use a WebGL 2 browser. Browser tests use an installed Google Chrome. Verified versions are in the [journal](docs/progress.md).
@@ -45,6 +52,8 @@ Open [the city](http://127.0.0.1:8000/) or [a different seed](http://127.0.0.1:8
 - Click a house to inspect residents, income, budget, essential requirement and opening storage. Search an ID such as HH-027 to center the camera. On smaller screens, open City overview to search.
 - Drag to orbit, right-drag to pan and scroll to zoom. Use one finger to rotate or two to pan and pinch. On the focused map, use Q/E, arrow keys, +/− and Home.
 - Select a zone to focus. Top view and the label toggle give unobstructed access to roofs. Colors identify zones. There are no water satisfaction measurements at initialization.
+- For a demonstration, choose **Golden hour**, then **Auto orbit** above the compass. Drag on the map or press **Pause orbit** to take control. Search for `HH-027` to approach the house from the street. **Daylight** restores the original lighting and **Reset view** returns to the city.
+- The lighting presets, rooftop fittings, parked vehicles and shoreline are illustrative. Changing the lighting or moving the camera leaves the snapshot unchanged.
 - Check [health](http://127.0.0.1:8000/api/v1/health) or read the [snapshot](http://127.0.0.1:8000/api/v1/snapshot). The optional seed is an integer from 0 through 2147483647, default 42. See [input assumptions](data/provenance/city-v1.md).
 
 ## Verify locally or in Windows CI

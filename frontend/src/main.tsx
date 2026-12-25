@@ -19,6 +19,7 @@ function Guide() {
       <p>Choose a building or search an ID such as HH-027 to inspect its starting household profile. Select a zone to zoom in.</p>
       <p>Drag to orbit, right-drag to pan and scroll to zoom. On touch screens, drag with one finger or pan and pinch with two.</p>
       <p>With the map focused, use Q/E to orbit, arrows to pan, +/− to zoom and Home to reset.</p>
+      <p>Try Golden hour and Auto orbit for a slow turn around the city or a focused house. Drag to stop. These visual controls leave the day and household records unchanged.</p>
       <p>Phase 1 shows a synthetic starting snapshot. The layout and household profiles are fictional. No water has been allocated and no AI provider is active.</p>
     </dialog>
   </>;

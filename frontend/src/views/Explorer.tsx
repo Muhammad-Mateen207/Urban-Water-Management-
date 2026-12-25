@@ -1,6 +1,6 @@
 import { Canvas } from "@react-three/fiber";
 import { useRef, useState } from "react";
-import { Box, House, Map, Minus, Mouse, MouseLeft, MouseRight, PanelLeft, Plus, Scan, Tags } from "lucide-react";
+import { Box, House, Map, Minus, Mouse, MouseLeft, MouseRight, PanelLeft, Pause, Plus, Rotate3D, Scan, Sun, Sunset, Tags } from "lucide-react";
 import { zones, type Household, type Snapshot } from "../api/snapshot";
 import { Dot, Inspector } from "../components/Inspector";
 import { Camera, centroid, type Action, type CameraRef } from "../city/Camera";
@@ -17,10 +17,15 @@ export default function Explorer({ data }: {data: Snapshot}) {
   const [open, setOpen] = useState(() => window.innerWidth >= 900);
   const [labels, setLabels] = useState(true);
   const [plan, setPlan] = useState(false);
+  const [evening, setEvening] = useState(false);
+  const [orbiting, setOrbiting] = useState(false);
   const commands: CameraRef = useRef(null);
   const stage = useRef<HTMLDivElement>(null);
   const homes = data.households;
-  const move = (action: Action) => commands.current?.(action);
+  const move = (action: Action) => {
+    setOrbiting(false);
+    commands.current?.(action);
+  };
   const focus = (group: Household[]) => {
     move({ focus: group });
     if (window.innerWidth < 900) setOpen(false);
@@ -40,8 +45,9 @@ export default function Explorer({ data }: {data: Snapshot}) {
       camera={{ near: 1, far: 700, position: [84, 148, 154], zoom: 6 }}
       onPointerMissed={() => setSelected(null)}
       fallback={<div role="alert">WebGL 2 is unavailable. Enable browser graphics acceleration and reload.</div>}>
-      <Camera commands={commands} stage={stage} onPlan={setPlan}/>
-      <Island homes={homes} selected={selected} onSelect={choose}/>
+      <Camera commands={commands} stage={stage} onPlan={setPlan}
+        orbiting={orbiting} stopOrbit={() => setOrbiting(false)}/>
+      <Island homes={homes} selected={selected} onSelect={choose} evening={evening}/>
     </Canvas>
 
     <div className={labels && !selected ? "anchors" : "anchors muted"}>
@@ -59,6 +65,10 @@ export default function Explorer({ data }: {data: Snapshot}) {
       : <button className="surface reopen" onClick={() => setOpen(true)}><PanelLeft size={17}/>{selected?.id ?? "City overview"}</button>}
 
     <div className="styleTools surface">
+      <button title={evening ? "Daylight" : "Golden hour"} aria-label={evening ? "Daylight" : "Golden hour"}
+        onClick={() => setEvening(!evening)}>
+        {evening ? <Sun size={18}/> : <Sunset size={18}/>}<span>{evening ? "Daylight" : "Golden hour"}</span>
+      </button>
       <button title={plan ? "3D view" : "Top view"} aria-label={plan ? "3D view" : "Top view"}
         onClick={() => move(plan ? "reset" : "plan")}>
         {plan ? <Box size={18}/> : <Map size={18}/>}<span>{plan ? "3D view" : "Top view"}</span>
@@ -66,6 +76,9 @@ export default function Explorer({ data }: {data: Snapshot}) {
       <button title="Zone labels" aria-label="Zone labels" aria-pressed={labels} onClick={() => setLabels(!labels)}><Tags size={18}/></button>
     </div>
     <div className="cameraTools">
+      <button className="surface orbit" title={orbiting ? "Pause orbit" : "Auto orbit"}
+        aria-label={orbiting ? "Pause orbit" : "Auto orbit"} aria-pressed={orbiting}
+        onClick={() => setOrbiting(!orbiting)}>{orbiting ? <Pause size={18}/> : <Rotate3D size={20}/>}</button>
       <button className="compass surface" aria-label="Orient north" title="Orient north" onClick={() => move("plan")}>
         <span>N<i/></span>
       </button>

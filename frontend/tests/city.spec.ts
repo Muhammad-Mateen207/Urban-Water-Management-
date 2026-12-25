@@ -19,7 +19,19 @@ test("city opens with locally served assets and a synthetic population", async (
   await openMap(page);
   await expect(page.locator(".stats strong")).toHaveText(["100", String(data.households.reduce((n,h) => n+h.occupants,0))]);
   await expect(page.locator(".zone")).toHaveCount(3);
+  expect(await page.locator(".panel").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.screenshot({path: "test-results/overview.png"});
+  await button(page, "Golden hour").click();
+  await expect(button(page,"Daylight")).toBeVisible();
+  await page.screenshot({path: "test-results/golden.png"});
+  await button(page,"Daylight").click();
+  await expect(button(page, "Golden hour")).toBeVisible();
+  const city = button(page, "Orangi");
+  const initial = (await city.boundingBox())!.x;
+  await button(page, "Auto orbit").click();
+  await expect.poll(async () => Math.abs((await city.boundingBox())!.x - initial)).toBeGreaterThan(5);
+  await button(page, "Pause orbit").click();
+  await expect(button(page, "Auto orbit")).toHaveAttribute("aria-pressed","false");
   expect(errors).toEqual([]);
 });
 
@@ -71,12 +83,18 @@ test("camera gestures, reset, zone focus, search and reload", async ({page}) => 
   await button(page, "Reset view").click();
   await expect.poll(async () => Math.abs((await position()).x - start.x)).toBeLessThan(1);
   await button(page, "Focus Lyari").click();
+  await expect(page.locator("main")).not.toHaveAttribute("data-moving","true");
   await expect.poll(async () => Math.abs((await position()).x - start.x)).toBeGreaterThan(20);
   const search = page.getByPlaceholder("Search household ID");
   await search.fill("hh-027");
   await search.press("Enter");
   await expect(page.locator(".details h2")).toHaveText("HH-027");
+  await expect(page.locator("main")).not.toHaveAttribute("data-moving","true");
+  await expect(page.locator(".pin")).toBeInViewport();
   await page.screenshot({ path:"test-results/focus.png" });
+  await button(page, "Golden hour").click();
+  await expect(page.locator(".details h2")).toHaveText("HH-027");
+  await page.screenshot({ path:"test-results/focus-golden.png" });
   await page.reload();
   await expect(page.locator(".stats strong").first()).toHaveText("100");
 });
@@ -113,6 +131,7 @@ test("narrow layouts and touch inspection", async ({browser}) => {
     await button(page,"Hide panel").tap();
     await button(page,"Reset view").tap();
     await button(page,"City overview").tap();
+    expect(await page.locator(".panel").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
     await page.getByPlaceholder("Search household ID").fill("HH-100");
     await page.locator(".results button").tap();
     await button(page,"HH-100").tap();

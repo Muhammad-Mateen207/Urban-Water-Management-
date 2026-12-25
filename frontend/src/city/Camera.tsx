@@ -1,7 +1,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei/core/OrbitControls.js";
 import { useLayoutEffect, useRef, type ComponentRef, type RefObject } from "react";
-import { OrthographicCamera, Vector3 } from "three";
+import { MathUtils, OrthographicCamera, Vector3 } from "three";
 import type { Household } from "../api/snapshot";
 
 export type Action = "reset" | "plan" | "in" | "out" | "left" | "right" | "north" | "south" | "west" | "east" | { focus: Household[] };
@@ -13,14 +13,25 @@ export function centroid(homes: Household[]) {
   return center.divideScalar(homes.length);
 }
 
-export function Camera({ commands, stage, onPlan }: {
+export function Camera({ commands, stage, onPlan, orbiting, stopOrbit }: {
   commands: CameraRef;
   stage: RefObject<HTMLDivElement | null>;
   onPlan: (plan: boolean) => void;
+  orbiting: boolean;
+  stopOrbit: () => void;
 }) {
   const orbit = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const { camera, size, invalidate } = useThree();
+  const { camera, size, invalidate, setDpr, viewport: {initialDpr} } = useThree();
   const point = useRef(new Vector3());
+  const flight = useRef<((time: number) => void) | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const cancelFlight = () => {
+    if (!flight.current) return;
+    window.clearTimeout(timer.current);
+    flight.current = null;
+    stage.current?.removeAttribute("data-moving");
+    setDpr(initialDpr);
+  };
   useLayoutEffect(() => {
     if (!(camera instanceof OrthographicCamera)) return;
     const controls = orbit.current!;
@@ -28,7 +39,7 @@ export function Camera({ commands, stage, onPlan }: {
     const space = size.width - pad;
     // Rotate the long axis of the island towards the screen's long axis on phones.
     const portrait = size.height > size.width * 1.18;
-    const fit = Math.max(0.5, portrait ? Math.min(space / 99, (size.height - 100) / 116)
+    const fit = Math.max(0.5, portrait ? Math.min(space / 111, (size.height - 100) / 116)
       : Math.min(space / 139, (size.height - 82) / 83));
     const min = fit * 0.52;
     const max = Math.max(fit * 6, 26);
@@ -36,6 +47,7 @@ export function Camera({ commands, stage, onPlan }: {
     controls.minZoom = min;
     controls.maxZoom = max;
     commands.current = action => {
+      cancelFlight();
       const t = controls.target;
       if (action === "reset" || action === "plan") {
         const plan = action === "plan";
@@ -46,11 +58,45 @@ export function Camera({ commands, stage, onPlan }: {
         camera.zoom = plan ? Math.max(min, Math.min(space / 145, (size.height - 96) / 100)) : fit;
         onPlan(plan);
       } else if (typeof action === "object") {
-        const offset = camera.position.clone().sub(t);
-        t.copy(centroid(action.focus));
-        t.y = 2;
-        camera.position.copy(t).add(offset);
-        camera.zoom = Math.min(max, action.focus.length === 1 ? Math.min(space, size.height) / 22 : fit * 1.65);
+        const single = action.focus.length === 1;
+        const home = action.focus[0]!;
+        const start = t.clone();
+        const end = centroid(action.focus);
+        end.y = single ? 2.75 : 2;
+        const zoom = Math.min(max, single ? Math.min(space, size.height) / 17.5 : fit * 1.65);
+        const initialZoom = camera.zoom;
+        const azimuth = controls.getAzimuthalAngle();
+        const polar = controls.getPolarAngle();
+        // Approach from the street-facing half of each block using the shorter arc.
+        const south = home.z > Math.round(home.z / 16) * 16;
+        const turn = (south ? 0.42 : Math.PI + 0.42) - azimuth;
+        const arc = single ? Math.atan2(Math.sin(turn), Math.cos(turn)) : 0;
+        const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900;
+        const since = performance.now();
+        const radius = camera.position.distanceTo(t);
+        const pose = (now: number) => {
+          const progress = duration ? MathUtils.smootherstep(now - since, 0, duration) : 1;
+          t.lerpVectors(start, end, progress);
+          camera.position.setFromSphericalCoords(radius, MathUtils.lerp(polar, single ? 0.94 : polar, progress),
+            azimuth + arc * progress).add(t);
+          camera.zoom = initialZoom * (zoom / initialZoom) ** progress;
+          camera.updateProjectionMatrix();
+        };
+        if (!duration) pose(since);
+        else {
+          stage.current?.setAttribute("data-moving", "true");
+          setDpr(Math.min(0.8, initialDpr));
+          flight.current = pose;
+          // Finish independently of the renderer's frame rate. A pointer gesture
+          // cancels this timer as well as the interpolation.
+          timer.current = window.setTimeout(() => {
+            pose(since + duration);
+            controls.update();
+            camera.updateMatrixWorld();
+            cancelFlight();
+            invalidate();
+          }, duration);
+        }
       } else if (action === "in" || action === "out") {
         camera.zoom = Math.max(min, Math.min(max, camera.zoom * (action === "in" ? 1.3 : 1 / 1.3)));
       } else if (action === "left" || action === "right") {
@@ -68,8 +114,21 @@ export function Camera({ commands, stage, onPlan }: {
       invalidate();
     };
     commands.current("reset");
-    return () => { commands.current = null; };
-  }, [camera, size.width, size.height, commands, invalidate, onPlan]);
+    return () => { cancelFlight(); commands.current = null; };
+  }, [camera, size.width, size.height, commands, invalidate, onPlan, stage, setDpr, initialDpr]);
+
+  useFrame((_, delta) => {
+    const controls = orbit.current;
+    if (!controls) return;
+    if (flight.current) {
+      flight.current(performance.now());
+    } else if (orbiting) {
+      controls.setAzimuthalAngle(controls.getAzimuthalAngle() + Math.min(0.12, delta) * 0.14);
+    } else return;
+    controls.update();
+    camera.updateMatrixWorld();
+    invalidate();
+  }, -0.5);
 
   useFrame(() => {
     const root = stage.current;
@@ -85,6 +144,10 @@ export function Camera({ commands, stage, onPlan }: {
     });
   });
   return <OrbitControls ref={orbit} enableDamping={false}
+    onStart={() => {
+      cancelFlight();
+      stopOrbit();
+    }}
     onChange={() => {
       const ctrl = orbit.current;
       if (ctrl && (ctrl.getPolarAngle() > 0.001 || Math.abs(ctrl.getAzimuthalAngle()) > 0.001)) onPlan(false);

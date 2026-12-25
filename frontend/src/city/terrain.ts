@@ -1,95 +1,87 @@
 import type { Household } from "../api/snapshot";
-import { buildHouse, primitives, type Model } from "./model";
+import { buildHouse } from "./houses";
+import { primitives, variation, type Model } from "./model";
+import { block, tree } from "./streets";
 
-function tree(m: Model, x: number, z: number, n: number) {
-  const palm = n % 4 === 0;
-  const h = (palm ? 3.1 : 1.25) + (n % 7) * 0.12;
-  m.drum(x, h / 2, z, 0.26, h, 0.26, "#865c3f");
-  if (palm) {
-    for (let j = 0; j < 8; j++) {
-      const angle = j * Math.PI / 4 + n;
-      m.crown(x + Math.cos(angle) * 0.75, h, z - Math.sin(angle) * 0.75,
-        2.05, 0.37, 0.63, j % 2 ? "#398457" : "#6aab58", angle, -0.34);
+export type Site = readonly [number, number];
+
+function sailboat(m: Model, x: number, z: number, angle: number, color: string) {
+  m.leaf(x, -1.09, z, 2.26, 1.29, 6.76, "#f6f4e8", angle);
+  m.car(x, -0.62, z, 4.45, 0.4, 1.64, color, angle + Math.PI / 2);
+  m.box(x, -0.38, z, 1.25, 0.18, 2.74, "#faf6ee", angle);
+  m.drum(x, 2.6, z, 0.085, 6.45, 0.085, "#947967");
+  m.sail(x, 0, z, 2.53, 5.69, 1, "#fffdf6", angle + Math.PI / 2);
+  m.sail(x, 0.14, z, 1.86, 4.36, 1, color, angle - Math.PI / 2);
+}
+
+function pier(m: Model, x: number, z: number) {
+  m.box(x, -0.33, z + 3.7, 1.83, 0.34, 9, "#825535");
+  for (let i = 0; i < 24; i++)
+    m.box(x, -0.13, z - 0.64 + i * 0.38, 1.9, 0.09, 0.36, i % 3 ? "#bc8554" : "#aa7245");
+  for (const s of [-1, 1]) {
+    for (let j = 0; j < 4; j++) {
+      m.drum(x + s * 0.82, -0.65, z + j * 2.64, 0.25, 1.92, 0.25, "#795138");
+      m.drum(x + s * 0.82, 0.32, z + j * 2.64, 0.26, 0.08, 0.26, "#efe1c7");
     }
-  } else {
-    const color = ["#499363", "#81b649", "#578f46", "#94bf52", "#569c63"][n % 5]!;
-    m.crown(x, h + 0.45, z, 2.2, 2.55, 2.17, color);
-    m.crown(x + 0.62, h + 0.04, z - 0.42, 1.65, 1.79, 1.67, color);
+    m.leaf(x + s * 2.22, -1.05, z + 5.4, 1.84, 1.04, 5.21, "#ffffff");
+    m.car(x + s * 2.22, -0.64, z + 5.4, 3.89, 0.18, 1.42, s > 0 ? "#d26a43" : "#19628d", Math.PI / 2);
+    m.box(x + s * 2.22, -0.47, z + 5.2, 1.16, 0.21, 2.23, "#f6efdd");
+    m.car(x + s * 2.22, -0.21, z + 5, 1.45, 0.59, 1.09, "#244354", Math.PI / 2);
+    m.box(x + s * 2.22, 0.12, z + 5, 1.21, 0.1, 1.38, "#fff6e7");
   }
 }
 
-function quay(m: Model, x: number, z: number, side: number, axis: "x" | "z", i: number) {
-  const across = axis === "x";
-  const length = across ? 16 : 18;
-  const edge = across ? 9 : 8;
-  const strip = (offset: number, width: number, y: number, h: number, color: string) =>
-    m.box(x + (across ? side * offset : 0), y, z + (across ? 0 : side * offset),
-      across ? width : length, h, across ? length : width, color);
-  strip(edge + 1.35, 2.7, -0.61, 1.22, "#dacbad");
-  strip(edge + 1.3, 1.5, 0.04, 0.09, "#9fc46d");
-  strip(edge + 2.65, 0.35, 0.06, 0.27, "#f5e4c7");
-  for (let j = 0; j < 5; j++) {
-    const along = (j - 2) * length / 5;
-    tree(m, x + (across ? side * (edge + 1.3) : along),
-      z + (across ? along : side * (edge + 1.3)), i * 5 + j);
-  }
-}
-
-function block(m: Model, x: number, z: number, n: number, occupied: Set<string>) {
-  const { box } = m;
-  box(x, -0.79, z, 18, 1.18, 16, "#586672");
-  box(x, -0.1, z, 14.1, 0.2, 12.1, "#ccbfab");
-  box(x, 0, z, 13.1, 0.025, 11.1, "#aec578");
-  for (const sign of [-1, 1]) {
-    const right = occupied.has([x + 18 * sign, z].join());
-    const bottom = occupied.has([x, z + 16 * sign].join());
-    if (!right) quay(m, x, z, sign, "x", n);
-    if (!bottom) quay(m, x, z, sign, "z", n + 1);
-    // Paint each shared road once, at the seam between two blocks.
-    if (sign === 1 && right) {
-      for (let j = -2; j <= 2; j++)
-        box(x + 9, -0.18, z + j * 2.1, 0.11, 0.025, 1.14, "#f8eac7");
-      for (let j = -2; j <= 2; j++)
-        box(x + 9 + j * 0.61, -0.18, z + 5.55, 0.32, 0.025, 0.95, "#eeece1");
+function avenue(m: Model, x: number, z: number, occupied: Set<string>, index: number) {
+  for (const s of [-1, 1]) {
+    for (const across of [true, false]) {
+      const dx = across ? s : 0, dz = across ? 0 : s;
+      if (occupied.has([x + dx * 18, z + dz * 16].join())) continue;
+      const edge = across ? 9 : 8;
+      const length = across ? 16 : 18;
+      m.paving(x + dx * (edge + 0.68), -0.34, z + dz * (edge + 0.68),
+        across ? 1.4 : length, 0.65, across ? length : 1.4, "#eedfc2");
+      for (let j = -3; j <= 3; j++) {
+        const n = 100 + index * 16 + j * s + dx;
+        const along = j * length / 7;
+        const px = x + dx * (edge + 1.71) + (across ? 0 : along);
+        const pz = z + dz * (edge + 1.71) + (across ? along : 0);
+        const jetty = !across && s > 0 && Math.abs(along) < 2 &&
+          ((z === 32 && x !== 0) || (z === 16 && x === 36));
+        if (!jetty) {
+          if (variation(n) > 0.23) tree(m, px, pz, n, variation(n + 1) > 0.52);
+          m.leaf(px, 0.03, pz, 2.02, 1.17, 1.83, n % 2 ? "#658c42" : "#809a34");
+        }
+        if (n % 3 === 0 && !jetty) {
+          for (let k = 0; k < 4; k++) {
+            m.leaf(px + dx * 2.7 + Math.sin(k), -1.04, pz + dz * 2.7 + Math.cos(k),
+              1.73, 0.88 + variation(n + k), 1.92, k % 2 ? "#948778" : "#726961", k);
+          }
+        }
+      }
     }
-    if (sign === 1 && bottom) {
-      for (let j = -2; j <= 2; j++)
-        box(x + j * 2.3, -0.18, z + 8, 1.22, 0.025, 0.11, "#f8eac7");
-      for (let j = -2; j <= 2; j++)
-        box(x - 6.51, -0.18, z + 8 + j * 0.61, 0.86, 0.025, 0.32, "#eeece1");
-    }
-    tree(m, x + sign * 6.53, z + sign * 5.48, n * 3 + sign + 1);
-    tree(m, x - sign * 6.54, z, n * 4 + 2);
-    tree(m, x, z + sign * 5.45, n * 5);
-  }
-  // Parked compact cars, purely scenic.
-  if (n % 3 && occupied.has([x, z + 16].join())) {
-    const paint = ["#fcf8e9", "#ef9455", "#69aaba", "#f3c653"][n % 4]!;
-    box(x + 2, 0.12, z + 7.05, 2.32, 0.55, 1.03, paint);
-    box(x + 1.88, 0.56, z + 7.05, 1.41, 0.44, 0.91, "#375160");
-    box(x + 1.88, 0.8, z + 7.05, 1.16, 0.09, 0.95, paint);
   }
 }
 
 export function cityModel(homes: Household[]) {
   const m = primitives();
-  const sites = homes.map(h => [18 * Math.round(h.x / 18), 16 * Math.round(h.z / 16)] as const);
-  const occupied = new Set(sites.map(site => site.join()));
-  const built = new Set<string>();
-  for (const [x, z] of sites) {
-    if (!built.has([x, z].join())) block(m, x, z, built.size, occupied);
-    built.add([x, z].join());
+  const sites = new Map<string, Site>();
+  for (const home of homes) {
+    const site: Site = [18 * Math.round(home.x / 18), 16 * Math.round(home.z / 16)];
+    sites.set(site.join(), site);
   }
+  const occupied = new Set(sites.keys());
+  const blocks = [...sites.values()];
+  blocks.forEach(([x, z], i) => {
+    block(m, x, z, i, occupied);
+    avenue(m, x, z, occupied, i);
+  });
   homes.forEach((home, i) => buildHouse(m, home, i));
-  // Short jetties and the moored boats define the waterfront.
-  for (const [x, z] of [[-11, 43], [10, 43], [32, 27], [-35, 27], [50, 11]] as const) {
-    m.box(x, -0.32, z + 3, 1.73, 0.25, 7, "#bc8956");
-    for (const side of [-1, 1]) {
-      for (const dz of [0, 3, 6]) m.drum(x + side * 0.77, -0.68, z + dz, 0.23, 1.59, 0.23, "#795138");
-      m.crown(x + side * 2.2, -0.99, z + 3.5, 1.76, 1.11, 5.23, "#ffffff");
-      m.box(x + side * 2.2, -0.46, z + 3.5, 1.04, 0.22, 2.52, "#3e7994");
-      m.box(x + side * 2.2, -0.25, z + 3.6, 0.93, 0.22, 1.37, "#fafbf8");
-    }
-  }
-  return m;
+  pier(m, -18, 43);
+  pier(m, 18, 43);
+  pier(m, 36, 27);
+  sailboat(m, -36, 43, 0.17, "#dd633f");
+  sailboat(m, 9, 56, -0.45, "#167a91");
+  sailboat(m, 60, -26, -1.2, "#d77e3e");
+  sailboat(m, -54, 29, 0.42, "#e9b546");
+  return { m, blocks };
 }
