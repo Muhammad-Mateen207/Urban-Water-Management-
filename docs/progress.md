@@ -88,3 +88,11 @@ Two independent seven-day CLI runs of the published fixture produced byte-identi
 ### City zone selection refinement
 
 The city overview uses the name Coastal City. Selecting a zone now outlines its member households on the 3D map and displays the zone's actual count from the API snapshot. Browser checks cover all three zone counts and the location label.
+
+### Phase 3 offline baselines
+
+Implemented the declared E1 fixed municipal quota and E2 traditional household, community and tanker response rules. Candidate transfers use the Phase 2 feasibility transition. A common metric engine measures essential shortage, household spending and income burden, per-person access inequality, tanker and community use, physical loss, retained inventory and exact ledger residuals. Undefined ratios are reported as null. The replay command records raw outcomes, settings and daily events for matched seeds and scenarios.
+
+Acceptance checks include hand-worked metric denominators, distinct policy schedules, tanker participation after stocks fall, six matched scenario calendars, three-day replay and two independent CLI processes for each arm. The published commands and synthetic assumptions are in README.md and data/provenance/baselines-v1.md.
+
+The full verification command `pwsh -NoProfile -File .\scripts\verify.ps1` passed the offline lock checks, 52 Python tests, the frontend typecheck and build, and five Chrome tests including all 100 household selections. An additional seven-day seed-42 moderate-shortage replay produced matched E1/E2 event calendars and zero balance residuals. Its day-seven unmet demand was 17,832 L for E1 and 10,400 L for E2, with 0 L and 850 L of tanker delivery respectively. These are single-seed synthetic pilot observations, not comparative research findings. Vite still reports its existing large-chunk and Lucide directive warnings.

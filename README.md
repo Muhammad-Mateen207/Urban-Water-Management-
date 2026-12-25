@@ -1,12 +1,12 @@
 # Urban Water Intelligence
 
-**Phase 2 · Daily water model and interactive 3D city** | Agent Based Modelling, UET Lahore
+**Phase 3 · Offline baselines and interactive 3D city** | Agent Based Modelling, UET Lahore
 
 *An Agentic AI-Based Framework for Equitable and Adaptive Urban Water Distribution Under Scarcity*
 
 Can supervised coordination improve essential water access and affordability during shortages? The planned simulator combines a fully 3D browser city, 100 persistent synthetic households and six AI roles. All comparisons require observed results. Nothing here connects to municipal infrastructure.
 
-**Explore the initial state.** FastAPI generates a seeded synthetic population across E-9, F-11 and I-8. The React Three Fiber client displays 100 selectable homes across 50 residential blocks, four parks, two school campuses and a six-building office district in a fictional waterfront city. The city displays the read-only Day 0 population. The Phase 2 command below runs the offline daily water model.
+**Explore the initial state.** FastAPI generates a seeded synthetic population across E-9, F-11 and I-8. The React Three Fiber client displays 100 selectable homes across 50 residential blocks, four parks, two school campuses and a six-building office district in Coastal City. The city displays the read-only Day 0 population. The commands below run the offline daily model and E1/E2 policies.
 
 ![Phase 1 city explorer with all three synthetic zones](docs/city-phase1.png)
 
@@ -73,6 +73,22 @@ try {
 ```
 
 Omit `--fixture` for a zero-transfer run. Use `--scenario` for a scenario family or `--settings` for a complete source configuration. Fixtures must be feasible under the chosen conditions. See the [model assumptions and ledger definitions](data/provenance/water-v1.md).
+
+## Run the Phase 3 baselines
+
+Run E1 and E2 with the same seed, scenario and horizon. Each command prints observed offline household records, source ledgers, transfers and daily metrics as JSON. These are exploratory runs on synthetic inputs.
+
+```powershell
+Push-Location backend
+try {
+    .\.venv\Scripts\python.exe -m app.research.baseline_replay --arm E1 --scenario moderate --seed 42 --days 7
+    .\.venv\Scripts\python.exe -m app.research.baseline_replay --arm E2 --scenario moderate --seed 42 --days 7
+} finally {
+    Pop-Location
+}
+```
+
+See the [declared policy rules and metric denominators](data/provenance/baselines-v1.md).
 
 ## Verify locally or in Windows CI
 
