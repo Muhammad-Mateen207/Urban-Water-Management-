@@ -1,0 +1,134 @@
+:root {
+  font-family: 'Manrope Variable', sans-serif;
+  --ink: #16263b;
+  --muted: #546781;
+  --line: #e3eaf1;
+  --blue: #145fe5;
+  --paper: #fff;
+  --header: 72px;
+  --gap: 24px;
+  color: var(--ink);
+  background: #b1e6ed;
+  font-weight: 550;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { overflow: hidden; }
+h1, h2, h3, p, dl { margin: 0; }
+h1 { font-size: 20px; letter-spacing: -.8px; font-weight: 800; }
+h2 { font-size: 21px; letter-spacing: -.8px; font-weight: 800; }
+h3 { margin-bottom: 6px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+button, input { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+button, header, .mode, .source, .search, .location, .stock, .pin, footer, footer span {
+  display: flex; align-items: center; gap: 8px;
+}
+button { cursor: pointer; justify-content: center; border-radius: 8px; transition: background .15s, color .15s; }
+button:hover, .surface:is(button):hover { background: #edf4ff; color: var(--blue); }
+:focus-visible, .search:focus-within { outline: 3px solid #1966ec; outline-offset: 2px; }
+input:focus-visible { outline: none; }
+header {
+  height: var(--header); padding: 0 28px; gap: 12px; background: var(--paper);
+  border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700;
+}
+.mode { margin-left: 9px; padding-left: 21px; border-left: 1px solid #d5dfe8; color: var(--blue); }
+.source { margin-left: auto; background: #f0f5f9; color: #415770; border-radius: 20px; padding: 7px 12px; font-size: 12px; }
+.guide { padding: 9px; }
+.stage { position: relative; height: calc(100dvh - var(--header)); isolation: isolate; overflow: hidden; }
+.stage:focus-visible { outline-offset: -3px; }
+canvas { cursor: grab; touch-action: none; }
+canvas:active { cursor: grabbing !important; }
+.surface, dialog, .message {
+  background: var(--paper); border-radius: 14px; box-shadow: 0 5px 22px #1231491a, 0 1px 4px #12314912;
+}
+aside, .reopen, .styleTools, .cameraTools, footer, .marker, .pin { position: absolute; }
+aside, .reopen { top: var(--gap); left: var(--gap); z-index: 2; }
+aside { width: 282px; display: flex; flex-direction: column; gap: 14px; max-height: calc(100% - 2 * var(--gap)); }
+.search { position: relative; padding: 0 16px; height: 50px; flex: none; gap: 11px; color: var(--muted); z-index: 2; }
+.search input { min-width: 0; flex: 1; font-size: 14px; height: 100%; color: var(--ink); }
+.search input::placeholder { color: #63748b; }
+.search button { min-height: 36px; }
+.results { position: absolute; top: 56px; left: 0; width: 100%; max-height: min(45dvh,340px); padding: 8px; overflow-y: auto; }
+.results p, .results button { font-size: 13px; padding: 9px; width: 100%; }
+.results small { margin-left: auto; }
+.panel { overflow: auto; padding: 20px; }
+.panelTop { display: flex; align-items: center; justify-content: space-between; }
+.icon { width: 30px; height: 30px; margin-right: -6px; color: var(--muted); }
+.location, .back { font-size: 13px; color: var(--muted); }
+.location { margin-top: 4px; gap: 5px; }
+.stats { display: flex; margin: 20px 0 22px; background: #f2f7fe; border-radius: 10px; padding: 15px 0; }
+.stats div { width: 50%; display: grid; grid-template-columns: max-content 1fr; align-items: center; padding-left: 16px; gap: 1px 7px; }
+.stats div + div { border-left: 1px solid #dbe5f0; }
+.stats svg { color: var(--blue); }
+.stats strong { font-size: 22px; font-weight: 800; letter-spacing: -.65px; }
+.stats span { grid-column: span 2; font-size: 12px; color: var(--muted); }
+.zone { font-weight: 700; width: calc(100% + 14px); margin-left: -7px; padding: 12px 7px; font-size: 14px; gap: 10px; }
+.zone span:nth-child(2) { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 600; }
+.zone svg { color: #74869a; }
+.dot { width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; }
+.meta { display: flex; align-items: center; gap: 7px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.meta::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #217e77; }
+.meta span { margin-left: auto; }
+.details { font-size: 13px; }
+.details h2 { margin-top: 12px; font-size: 23px; }
+.details dl { margin: 18px 0; padding: 16px 0; border-block: 1px solid var(--line); display: grid; grid-template-columns: auto max-content; gap: 13px 4px; }
+.details dt, .details span { color: var(--muted); }
+.details dd { text-align: right; font-weight: 750; margin: 0; }
+.stock { margin-bottom: 7px; font-weight: 750; }
+.stock svg { color: var(--blue); }
+.details strong { font-size: 19px; }
+progress { display: block; margin: 9px 0 20px; width: 100%; border: 0; height: 7px; accent-color: var(--blue); }
+progress::-webkit-progress-bar { background: #e6edf6; border-radius: 4px; }
+progress::-webkit-progress-value { background: var(--blue); border-radius: 4px; }
+.primary { background: var(--blue); color: #fff; font-weight: 700; width: 100%; padding: 12px; }
+.primary:hover { background: #104db6; color: #fff; }
+.reopen { font-size: 14px; font-weight: 750; padding: 13px 15px; }
+.marker, .pin { white-space: nowrap; transform: translate(-50%,-100%); font-weight: 800; font-size: 13px; border-radius: 9px; padding: 8px 12px; box-shadow: 0 3px 8px #16344b36; }
+.marker::after, .pin::after { content: ''; position: absolute; bottom: -5px; width: 11px; height: 11px; background: inherit; transform: rotate(45deg); }
+.marker[hidden], .muted, .pin[hidden] { display: none; }
+.pin { pointer-events: none; justify-content: center; background: var(--blue); color: white; }
+.styleTools { top: var(--gap); right: var(--gap); display: flex; align-items: center; padding: 4px; border-radius: 12px; }
+.styleTools button { padding: 0 11px; height: 36px; font-size: 13px; font-weight: 700; }
+.styleTools button[aria-pressed=true] { color: var(--blue); background: #eaf2ff; }
+.cameraTools { bottom: var(--gap); right: var(--gap); display: grid; justify-items: center; gap: 12px; }
+.cameraTools button { width: 44px; height: 44px; border-radius: 11px; }
+.zoom { border-radius: 11px; }
+.zoom button + button { border-top: 1px solid var(--line); }
+.cameraTools .compass { width: 52px; height: 52px; border-radius: 50%; }
+.compass span { font-size: 10px; font-weight: 800; transform: rotate(var(--bearing)); padding-bottom: 9px; }
+.compass i { display: block; margin: auto; width: 13px; height: 24px; background: linear-gradient(#ee5550 50%,#8295ab 50%); clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); }
+footer { left: 50%; bottom: var(--gap); transform: translateX(-50%); gap: 0; padding: 12px 3px; color: #40536a; font-size: 12px; font-weight: 650; white-space: nowrap; }
+footer span { padding: 0 16px; }
+footer span + span { border-left: 1px solid var(--line); }
+footer svg { width: 16px; height: 16px; }
+dialog, .message { width: min(420px, 90vw); border: 0; color: var(--ink); padding: 26px; font-size: 14px; }
+dialog .icon { float: right; }
+dialog p, .message p { margin-top: 14px; line-height: 1.65; color: var(--muted); }
+dialog::backdrop { background: #11233855; }
+.message { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center; }
+.message button { margin: 15px 0; }
+@media (max-width: 1080px), (max-height: 650px) {
+  :root { --gap: 15px; --header: 62px; }
+  footer { display: none; }
+  aside { width: 260px; }
+  .panel { padding: 16px; }
+}
+@media (max-width: 899px) {
+  header { padding: 0 16px; gap: 8px; }
+  .mode, .guide span, .styleTools span { display: none; }
+  .marker { font-size: 11px; padding: 6px 8px; gap: 5px; }
+  .marker .dot { width: 7px; height: 7px; }
+  .cameraTools { gap: 7px; }
+}
+@media (max-width: 560px) {
+  :root { --gap: 10px; --header: 58px; }
+  header { padding: 0 10px; gap: 6px; }
+  h1 { max-width: 112px; font-size: 15px; line-height: 1.14; letter-spacing: -.4px; }
+  header img { width: 25px; }
+  .source { font-size: 10px; padding: 6px; gap: 4px; }
+  .guide { padding: 5px; }
+  .marker { font-size: 10px; padding: 6px; }
+  .cameraTools .compass { width: 44px; height: 44px; }
+  .styleTools button { padding: 0 9px; }
+  aside { width: min(280px, 100% - 20px); gap: 8px; }
+  .reopen { font-size: 12px; }
+}

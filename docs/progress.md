@@ -36,10 +36,25 @@ The original Phase 0 verification describes the private checkout. The public his
 
 ## Phase 1 acceptance checklist
 
-Pending authorization. Consult blueprint §7.1 and check package documentation before implementation.
+Authorized for Phase 1 only. Plan per blueprint §7.1: freeze one deterministic initialization snapshot, expose it through a loopback API, then render a navigable city from those records. Check the seeded contract in pytest and use Playwright to click all 100 actual buildings, compare inspections to the API, exercise the camera, retry errors and check smaller viewports. Verify the build and private-source exclusions before pushing.
 
-- [ ] Start FastAPI on loopback with a health check and seeded synthetic snapshot, without provider credentials.
-- [ ] Return 100 unique, repeatable household IDs with the initial 34/33/33 split and varied income groups in every zone.
-- [ ] Render 3D terrain, roads and 100 selectable homes with matching server IDs using React and React Three Fiber.
-- [ ] Verify orbit, pan, zoom and inspection against actual snapshot values, including an offline local launch after setup.
-- [ ] Run applicable backend, type, build and browser checks. Record outcomes and stop for review.
+- [x] Start FastAPI on loopback with a health check and seeded synthetic snapshot, without provider credentials.
+- [x] Return 100 unique, repeatable household IDs with the initial 34/33/33 split and varied income groups in every zone.
+- [x] Render 3D terrain, roads and 100 selectable homes with matching server IDs using React and React Three Fiber.
+- [x] Verify orbit, pan, zoom and inspection against actual snapshot values, including an offline local launch after setup.
+- [x] Run applicable backend, type, build and browser checks. Record outcomes and stop for review.
+
+### Phase 1 verification
+
+Windows x64, CPython 3.14.3, Node 24.16.0. The [README](../README.md) lists installation, launch, verification and debugging commands. See [the captured city](city-phase1.png) and [browser suite](../frontend/tests/city.spec.ts).
+
+| Command | Observed result |
+| --- | --- |
+| `python -m pytest -q backend/tests tests` using the backend environment | 15 passed with all original documents present. A restricted sandbox test run stalled, so the suite was repeated outside it |
+| `npm.cmd --prefix frontend run typecheck` | Passed after correcting the camera call and CSS declaration and isolating third-party declarations |
+| `npm.cmd --prefix frontend run build` | Passed. Vite warned about the large lazy-loaded 3D chunk and Lucide client directives |
+| `npm.cmd --prefix frontend run test:e2e` | Five Chrome tests passed. The direct mouse test clicked all 100 roof locations in north-up view with labels hidden and matched every profile with the API |
+
+Browser coverage also includes zone focus, orbit, pan, zoom, reset, search, reload, API failure and retry, invalid seed, local requests, touch inspection and widths of 320, 390, 768, 1024 and 1440 pixels. Portrait framing was adjusted after screenshot review. Software WebGL tests do not establish device frame rates. No experiments or provider calls ran.
+
+**Next gate, pending user verification.** Phase 2 would add numerical daily behaviour, deterministic draws and per-source and system conservation tests. No Phase 2 code is included.

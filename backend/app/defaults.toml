@@ -1,4 +1,4 @@
-# Versioned design settings only. No service or provider starts from this file.
+# The Phase 1 service reads the API prefix and household split at startup.
 [service]
 host = "127.0.0.1"
 port = 8000

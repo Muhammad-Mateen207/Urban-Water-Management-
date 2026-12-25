@@ -10,6 +10,8 @@ try {
     .\backend\.venv\Scripts\python.exe -m pytest -q backend/tests tests
     npm.cmd --prefix frontend ls --depth=0
     npm.cmd --prefix frontend run typecheck
+    npm.cmd --prefix frontend run build
+    npm.cmd --prefix frontend run test:e2e
 } finally {
     Pop-Location
 }

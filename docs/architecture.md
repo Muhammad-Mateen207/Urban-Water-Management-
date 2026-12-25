@@ -1,6 +1,12 @@
 # Target architecture
 
-Design contract for the [blueprint](Urban_Water_Intelligence_Blueprint.md) §§2–5 and the architecture document's nine-stage cycle. Phase 0 provides settings and message metadata only.
+Design contract for the [blueprint](Urban_Water_Intelligence_Blueprint.md) §§2–5 and the architecture document's nine-stage cycle.
+
+## Implemented in Phase 1
+
+The loopback server exposes `GET /api/v1/health` and `GET /api/v1/snapshot?seed=42`. It also serves a previously built frontend at `/`. No session, write operation, inference or outbound data service is needed. The run ID identifies a reproducible starting fixture. A future mutable run will need its own identity.
+
+FastAPI validates the query, creates synthetic records and serializes a frozen Pydantic snapshot. The client validates the payload before rendering. React Three Fiber batches the island into instanced meshes. Each household has a matching hit volume at its backend coordinates. Selection maps the instance index to the original record. Streets, parked cars, docks, trees and rooftop fittings are scenic. The next sections describe the target system.
 
 ## System boundary
 

@@ -1,6 +1,6 @@
 # Data contracts
 
-Planned fields for [blueprint §4](Urban_Water_Intelligence_Blueprint.md). No household records, measured inputs or results have been generated. Only the [defaults](../backend/app/defaults.toml) and [message identities](../frontend/src/api/contracts.ts) are present.
+The Phase 1 [snapshot schema](../backend/app/simulation/city.py) and [client validator](../frontend/src/api/snapshot.ts) cover synthetic starting profiles only. See the [input manifest](../data/provenance/city-v1.md) for generation assumptions. Remaining fields below are planned under [blueprint §4](Urban_Water_Intelligence_Blueprint.md). No measured inputs or experimental results have been generated.
 
 ## Units and identity
 

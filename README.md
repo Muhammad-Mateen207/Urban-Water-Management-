@@ -1,16 +1,18 @@
 # Urban Water Intelligence
 
-**Phase 0 · Repository foundation** | Agent Based Modelling, UET Lahore
+**Phase 1 · Interactive 3D city** | Agent Based Modelling, UET Lahore
 
 *An Agentic AI-Based Framework for Equitable and Adaptive Urban Water Distribution Under Scarcity*
 
 Can supervised coordination improve essential water access and affordability during shortages? The planned simulator combines a fully 3D browser city, 100 persistent synthetic households and six AI roles. All comparisons require observed results. Nothing here connects to municipal infrastructure.
 
-**What runs today** is a local verification suite for configuration, sources, Git hygiene, dependencies and TypeScript contracts. The application, server, simulation, browser tests and live provider are future work. There is no dev server or production build yet.
+**Explore the initial state.** FastAPI generates a seeded synthetic population across Lyari, Orangi and Gulshan-e-Iqbal. The React Three Fiber client displays 100 selectable homes in a fictional waterfront city. Day 0 is read-only. Allocation, consumption, delivery schedules, AI coordination and experiments are future work.
+
+![Phase 1 city explorer with all three synthetic zones](docs/city-phase1.png)
 
 ## Windows setup
 
-Use PowerShell 7.4+ in the repository root with Git, CPython 3.14 (including pip and venv), Node 24 and npm 11 on PATH. Verified versions are in the [journal](docs/progress.md).
+Use PowerShell 7.4+ in the repository root with Git, CPython 3.14 (including pip and venv), Node 24 and npm 11 on PATH. Use a WebGL 2 browser. Browser tests use an installed Google Chrome. Verified versions are in the [journal](docs/progress.md).
 
 ```powershell
 git clone https://github.com/Muhammad-Mateen207/Urban-Water-Management-.git .\uwi-check
@@ -29,13 +31,29 @@ npm.cmd --prefix frontend ci --ignore-scripts --no-audit --no-fund
 
 The bootstrap tool lives in `.tools`, Python test packages in `backend/.venv` and TypeScript in `frontend/node_modules`. Repeat the last two install commands when the locks change. Use [uv locked sync](https://docs.astral.sh/uv/concepts/projects/sync/) and [npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/) for routine setup.
 
+## Run the city
+
+Build before starting FastAPI. Both commands run offline after setup.
+
+```powershell
+npm.cmd --prefix frontend run build
+.\backend\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Open [the city](http://127.0.0.1:8000/) or [a different seed](http://127.0.0.1:8000/?seed=17). Stop the server with Ctrl+C. For development, keep the API running and use `npm.cmd --prefix frontend run dev` in a second terminal. The [Vite client](http://127.0.0.1:5173/) proxies the API locally.
+
+- Click a house to inspect residents, income, budget, essential requirement and opening storage. Search an ID such as HH-027 to center the camera. On smaller screens, open City overview to search.
+- Drag to orbit, right-drag to pan and scroll to zoom. Use one finger to rotate or two to pan and pinch. On the focused map, use Q/E, arrow keys, +/− and Home.
+- Select a zone to focus. Top view and the label toggle give unobstructed access to roofs. Colors identify zones. There are no water satisfaction measurements at initialization.
+- Check [health](http://127.0.0.1:8000/api/v1/health) or read the [snapshot](http://127.0.0.1:8000/api/v1/snapshot). The optional seed is an integer from 0 through 2147483647, default 42. See [input assumptions](data/provenance/city-v1.md).
+
 ## Verify locally or in Windows CI
 
 ```powershell
 pwsh -NoProfile -File .\scripts\verify.ps1
 ```
 
-The [script](scripts/verify.ps1) stops on a failed native command. It checks the Python lock and environment offline, runs [pytest](https://docs.pytest.org/en/stable/getting-started.html), lists the direct npm dependency and runs [TypeScript](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) without emitting JavaScript. Public checkouts skip the private document integrity test. If any original is present, the test requires all three and verifies each hash. Run these commands individually for diagnosis.
+The [script](scripts/verify.ps1) stops on failure. It checks the locks and installed tools, runs pytest, typechecks, builds and launches Playwright against a temporary server on port 8791. Leave that port free. Public checkouts skip the private document integrity test. If any original is present, the test requires all three and verifies each hash. Run these commands individually for diagnosis.
 
 ```powershell
 .\.tools\Scripts\uv.exe lock --project backend --check --offline --no-cache
@@ -43,6 +61,8 @@ The [script](scripts/verify.ps1) stops on a failed native command. It checks the
 .\backend\.venv\Scripts\python.exe -m pytest -q backend/tests tests
 npm.cmd --prefix frontend ls --depth=0
 npm.cmd --prefix frontend run typecheck
+npm.cmd --prefix frontend run build
+npm.cmd --prefix frontend run test:e2e
 ```
 
 ## Repository guide
@@ -54,11 +74,11 @@ npm.cmd --prefix frontend run typecheck
 | [Architecture](docs/architecture.md) and [data dictionary](docs/data_dictionary.md) | Planned responsibilities, approval boundary, units and contracts |
 | [Research protocol](docs/experiment_protocol.md) | Matched comparisons, outcomes and evidence requirements |
 | [Defaults](backend/app/defaults.toml) and [.env.example](.env.example) | Local-only settings and empty backend placeholders |
-| `backend/app`, `frontend/src` | Reserved modules and initial configuration and type contracts |
+| `backend/app`, `frontend/src` | Snapshot API, synthetic generator, React explorer and procedural geometry |
 | `data/{synthetic,provenance}`, `experiments/{configs,outputs,analysis}` | Future labeled inputs, frozen configurations and local results |
-| `backend/tests`, `frontend/tests`, `tests` | Backend, compile-time and cross-repository checks |
+| `backend/tests`, `frontend/tests`, `tests` | API, compile-time, browser and cross-repository checks |
 | [Decisions](docs/decisions.md), [progress](docs/progress.md), [verification record](docs/verification.md) | Rationale, next gate, commands and files |
 
 Keep credentials out of the browser, Git and logs. **Paid API budget is zero.** Leave the template blank. No inference occurs during setup or verification. Keep unpublished runs backed up separately because Git ignores their contents.
 
-Phase 1 requires user verification of this foundation. See the [next acceptance checklist](docs/progress.md#phase-1-acceptance-checklist).
+See the [Phase 1 acceptance checklist](docs/progress.md#phase-1-acceptance-checklist). Phase 2 requires separate authorization.
