@@ -52,6 +52,7 @@ Open [the city](http://127.0.0.1:8000/) or [a different seed](http://127.0.0.1:8
 - Click a house to inspect residents, income, budget, essential requirement and opening storage. Search an ID such as HH-027 to center the camera. On smaller screens, open City overview to search.
 - Drag to orbit, right-drag to pan and scroll to zoom. Use one finger to rotate or two to pan and pinch. On the focused map, use Q/E, arrow keys, +/− and Home.
 - Select a zone to focus. Top view and the label toggle give unobstructed access to roofs. Colors identify zones. There are no water satisfaction measurements at initialization.
+- Selecting E-9, F-11 or I-8 outlines the houses in that zone and shows the count on the map. Clear the highlight with the close button.
 - For a demonstration, choose **Golden hour**, then **Auto orbit** above the compass. Drag on the map or press **Pause orbit** to take control. Search for `HH-027` to approach the house from the street. **Daylight** restores the original lighting and **Reset view** returns to the city.
 - The lighting presets, rooftop fittings, parked vehicles and shoreline are illustrative. Changing the lighting or moving the camera leaves the snapshot unchanged.
 - Check [health](http://127.0.0.1:8000/api/v1/health) or read the [snapshot](http://127.0.0.1:8000/api/v1/snapshot). The optional seed is an integer from 0 through 2147483647, default 42. See [input assumptions](data/provenance/city-v1.md).

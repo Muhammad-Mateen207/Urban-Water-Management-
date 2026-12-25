@@ -1,7 +1,7 @@
 import { Canvas } from "@react-three/fiber";
 import { useRef, useState } from "react";
 import { Box, House, Map, Minus, Mouse, MouseLeft, MouseRight, PanelLeft, Pause, Plus, Rotate3D, Scan, Sun, Sunset, Tags } from "lucide-react";
-import { zones, type Household, type Snapshot } from "../api/snapshot";
+import { zones, type Household, type Snapshot, type Zone } from "../api/snapshot";
 import { Dot, Inspector } from "../components/Inspector";
 import { Camera, centroid, type Action, type CameraRef } from "../city/Camera";
 import { Island } from "../city/Island";
@@ -14,6 +14,7 @@ const shortcuts: Record<string, Action> = {
 
 export default function Explorer({ data }: {data: Snapshot}) {
   const [selected, setSelected] = useState<Household | null>(null);
+  const [activeZone, setActiveZone] = useState<Zone | null>(null);
   const [open, setOpen] = useState(() => window.innerWidth >= 900);
   const [labels, setLabels] = useState(true);
   const [plan, setPlan] = useState(false);
@@ -27,11 +28,12 @@ export default function Explorer({ data }: {data: Snapshot}) {
     commands.current?.(action);
   };
   const focus = (group: Household[]) => {
+    setActiveZone(group.length > 1 ? group[0]!.zone : null);
     move({ focus: group });
     if (window.innerWidth < 900) setOpen(false);
   };
-  const choose = (home: Household | null) => { setSelected(home); setOpen(true); };
-  const reset = () => { move("reset"); setSelected(null); };
+  const choose = (home: Household | null) => { setSelected(home); if (home) setActiveZone(null); setOpen(true); };
+  const reset = () => { move("reset"); setSelected(null); setActiveZone(null); };
 
   return <main className="stage" ref={stage} tabIndex={0} aria-label="3D city map"
     onKeyDown={e => {
@@ -47,7 +49,7 @@ export default function Explorer({ data }: {data: Snapshot}) {
       fallback={<div role="alert">WebGL 2 is unavailable. Enable browser graphics acceleration and reload.</div>}>
       <Camera commands={commands} stage={stage} onPlan={setPlan}
         orbiting={orbiting} stopOrbit={() => setOrbiting(false)}/>
-      <Island homes={homes} selected={selected} onSelect={choose} evening={evening}/>
+      <Island homes={homes} selected={selected} activeZone={activeZone} onSelect={choose} evening={evening}/>
     </Canvas>
 
     <div className={labels && !selected ? "anchors" : "anchors muted"}>
@@ -60,6 +62,11 @@ export default function Explorer({ data }: {data: Snapshot}) {
     </div>
     {selected && <div className="pin" data-anchor data-x={selected.x} data-z={selected.z}
       data-y={height(homes.indexOf(selected)) + 2.5}><House size={14}/>{selected.id}</div>}
+    {activeZone && <div className="zoneCount surface" role="status">
+      <Dot zone={activeZone}/><strong>{activeZone}</strong>
+      <span>{homes.filter(h => h.zone === activeZone).length} houses highlighted</span>
+      <button aria-label="Clear zone highlight" onClick={() => setActiveZone(null)}>×</button>
+    </div>}
 
     {open ? <Inspector data={data} selected={selected} choose={choose} focus={focus} close={() => setOpen(false)}/>
       : <button className="surface reopen" onClick={() => setOpen(true)}><PanelLeft size={17}/>{selected?.id ?? "City overview"}</button>}

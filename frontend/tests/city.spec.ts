@@ -19,6 +19,13 @@ test("city opens with locally served assets and a synthetic population", async (
   await openMap(page);
   await expect(page.locator(".stats strong")).toHaveText(["100", String(data.households.reduce((n,h) => n+h.occupants,0))]);
   await expect(page.locator(".zone")).toHaveCount(3);
+  await expect(page.locator(".location").first()).toContainText("Coastal City");
+  for (const [zone, count] of [["E-9", 34], ["F-11", 33], ["I-8", 33]] as const) {
+    await button(page, "Focus " + zone).click();
+    await expect(page.getByRole("status")).toContainText(zone);
+    await expect(page.getByRole("status")).toContainText(count + " houses highlighted");
+    await button(page, "Clear zone highlight").click();
+  }
   expect(await page.locator(".panel").evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await page.screenshot({path: "test-results/overview.png"});
   await button(page, "Golden hour").click();
@@ -83,6 +90,8 @@ test("camera gestures, reset, zone focus, search and reload", async ({page}) => 
   await button(page, "Reset view").click();
   await expect.poll(async () => Math.abs((await position()).x - start.x)).toBeLessThan(1);
   await button(page, "Focus E-9").click();
+  await expect(page.getByRole("status")).toContainText("34 houses highlighted");
+  await expect(page.locator("main canvas")).toBeVisible();
   await expect(page.locator("main")).not.toHaveAttribute("data-moving","true");
   await expect.poll(async () => Math.abs((await position()).x - start.x)).toBeGreaterThan(20);
   const search = page.getByPlaceholder("Search household ID");

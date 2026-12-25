@@ -86,6 +86,10 @@ progress::-webkit-progress-value { background: var(--blue); border-radius: 4px; 
 .marker::after, .pin::after { content: ''; position: absolute; bottom: -5px; width: 11px; height: 11px; background: inherit; transform: rotate(45deg); }
 .marker[hidden], .muted, .pin[hidden] { display: none; }
 .pin { pointer-events: none; justify-content: center; background: var(--blue); color: white; }
+.zoneCount { position: absolute; z-index: 3; top: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 13px; font-size: 13px; white-space: nowrap; }
+.zoneCount span { color: var(--muted); }
+.zoneCount button { font-size: 21px; line-height: 1; width: 24px; height: 24px; }
+@media (max-width: 899px) { .zoneCount { top: 72px; } }
 .styleTools { top: var(--gap); right: var(--gap); display: flex; align-items: center; padding: 4px; border-radius: 12px; }
 .styleTools button { padding: 0 11px; height: 36px; font-size: 13px; font-weight: 700; }
 .styleTools button[aria-pressed=true] { color: var(--blue); background: #eaf2ff; }

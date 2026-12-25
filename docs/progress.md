@@ -84,3 +84,7 @@ Acceptance covered hand-worked internal refills, delivered and consumed quantiti
 The first outage test assumed at least one outage in 49 days. Seed 42 first produces a normal outage on day 57. The corrected test verifies that event and rejects municipal service during it. The final backend command (backend virtual environment, python -m pytest -q backend/tests tests) passed 42 tests including the fresh-process CLI regression. The full verification script also checked installed locks, TypeScript, the production build and all five Chrome tests against a newly started local server. Browser time was 3.1 minutes. The existing Vite size and Lucide directive warnings persisted.
 
 Two independent seven-day CLI runs of the published fixture produced byte-identical JSON. Each day contained 106 account ledgers. Seed 42 day one balanced exactly in litres: 52,337 opening + 17,280 actual inflow = 51,531 retained + 18,076 consumed + 10 lost. Six scenario families also passed 14-day repeatability and conservation checks. This is fixture evidence for the numerical model. The run used offline computation and zero provider calls. Phase 2 awaits user verification.
+
+### City zone selection refinement
+
+The city overview uses the name Coastal City. Selecting a zone now outlines its member households on the 3D map and displays the zone's actual count from the API snapshot. Browser checks cover all three zone counts and the location label.
