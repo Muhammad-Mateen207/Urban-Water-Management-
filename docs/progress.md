@@ -76,3 +76,11 @@ Updated the map, snapshot, configuration, scope and screenshots to use Tidewick,
 ### Expanded city layout
 
 The reference image informed the transition from landscaped residential lots to a taller office district. E-9, F-11 and I-8 contain 100 selectable homes on 50 blocks. Four parks, two school campuses with outdoor courts and six office buildings occupy separate sites. The local preview returned the expected 34/33/33 split. The verification script passed 15 Python tests, type checking, the production build and five Chrome tests in 2.5 minutes of browser testing. The expanded block and park-site checks also passed. Updated screenshots show the built city.
+
+### Phase 2 numerical water environment
+
+Acceptance covered hand-worked internal refills, delivered and consumed quantities, two independent replay processes, matched daily shocks, capacity and budget rejection, immutability on failure, road access and source/system conservation. The engine, CLI and fixture are described in the README and data/provenance/water-v1.md. Source configuration and integers are validated in backend/app/domain/water.py. The transition, road graph and replay command live in backend/app/simulation.
+
+The first outage test assumed at least one outage in 49 days. Seed 42 first produces a normal outage on day 57. The corrected test verifies that event and rejects municipal service during it. The final backend command (backend virtual environment, python -m pytest -q backend/tests tests) passed 42 tests including the fresh-process CLI regression. The full verification script also checked installed locks, TypeScript, the production build and all five Chrome tests against a newly started local server. Browser time was 3.1 minutes. The existing Vite size and Lucide directive warnings persisted.
+
+Two independent seven-day CLI runs of the published fixture produced byte-identical JSON. Each day contained 106 account ledgers. Seed 42 day one balanced exactly in litres: 52,337 opening + 17,280 actual inflow = 51,531 retained + 18,076 consumed + 10 lost. Six scenario families also passed 14-day repeatability and conservation checks. This is fixture evidence for the numerical model. The run used offline computation and zero provider calls. Phase 2 awaits user verification.

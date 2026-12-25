@@ -25,3 +25,5 @@ These choices apply to the foundation. Revisit package compatibility at each imp
 The three town names are fictional and fixed across seeds. Results describe the modeled towns only.
 
 E-9, F-11 and I-8 are identifiers in a synthetic coastal layout. Civic buildings and landscaped public spaces provide visual context. The 100 residential profiles supply the modeled population.
+
+Phase 2 uses a pure offline daily transition over immutable opening stocks. Integer litres and paisa give exact balance checks. All refills are internal municipal transfers. Household consumption occurs after delivery and within-day storage checks. The reproducible fixture and synthetic logistics assumptions are documented in data/provenance/water-v1.md.

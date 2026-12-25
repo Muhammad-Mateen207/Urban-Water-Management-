@@ -1,12 +1,12 @@
 # Urban Water Intelligence
 
-**Phase 1 · Interactive 3D city** | Agent Based Modelling, UET Lahore
+**Phase 2 · Daily water model and interactive 3D city** | Agent Based Modelling, UET Lahore
 
 *An Agentic AI-Based Framework for Equitable and Adaptive Urban Water Distribution Under Scarcity*
 
 Can supervised coordination improve essential water access and affordability during shortages? The planned simulator combines a fully 3D browser city, 100 persistent synthetic households and six AI roles. All comparisons require observed results. Nothing here connects to municipal infrastructure.
 
-**Explore the initial state.** FastAPI generates a seeded synthetic population across E-9, F-11 and I-8. The React Three Fiber client displays 100 selectable homes across 50 residential blocks, four parks, two school campuses and a six-building office district in a fictional waterfront city. Day 0 is read-only. Allocation, consumption, delivery schedules, AI coordination and experiments are future work.
+**Explore the initial state.** FastAPI generates a seeded synthetic population across E-9, F-11 and I-8. The React Three Fiber client displays 100 selectable homes across 50 residential blocks, four parks, two school campuses and a six-building office district in a fictional waterfront city. The city displays the read-only Day 0 population. The Phase 2 command below runs the offline daily water model.
 
 ![Phase 1 city explorer with all three synthetic zones](docs/city-phase1.png)
 
@@ -55,6 +55,23 @@ Open [the city](http://127.0.0.1:8000/) or [a different seed](http://127.0.0.1:8
 - For a demonstration, choose **Golden hour**, then **Auto orbit** above the compass. Drag on the map or press **Pause orbit** to take control. Search for `HH-027` to approach the house from the street. **Daylight** restores the original lighting and **Reset view** returns to the city.
 - The lighting presets, rooftop fittings, parked vehicles and shoreline are illustrative. Changing the lighting or moving the camera leaves the snapshot unchanged.
 - Check [health](http://127.0.0.1:8000/api/v1/health) or read the [snapshot](http://127.0.0.1:8000/api/v1/snapshot). The optional seed is an integer from 0 through 2147483647, default 42. See [input assumptions](data/provenance/city-v1.md).
+
+## Replay the Phase 2 daily water model
+
+From the repository root, run the seven-day numerical fixture. The first day includes a municipal refill of a tanker and a community tank, two household deliveries, and an explicit transit loss. Later days consume available inventory. The command prints JSON with settings, calendar, source and household ledgers, routes, expenditure, unmet demand and closing stocks.
+
+```powershell
+Push-Location backend
+try {
+    $audit = .\.venv\Scripts\python.exe -m app.simulation.replay --seed 42 --days 7 --fixture ../data/synthetic/phase2-fixture.json | ConvertFrom-Json
+    $audit.days[0].system
+    $audit.days[0].households.'HH-001'
+} finally {
+    Pop-Location
+}
+```
+
+Omit `--fixture` for a zero-transfer run. Use `--scenario` for a scenario family or `--settings` for a complete source configuration. Fixtures must be feasible under the chosen conditions. See the [model assumptions and ledger definitions](data/provenance/water-v1.md).
 
 ## Verify locally or in Windows CI
 

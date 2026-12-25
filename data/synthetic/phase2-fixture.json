@@ -1,0 +1,6 @@
+{"days":[[
+  {"source":"M1","destination":"V1","litres":600},
+  {"source":"V1","destination":"HH-001","litres":110,"loss_l":10,"slot":1},
+  {"source":"M1","destination":"C1","litres":400},
+  {"source":"C1","destination":"HH-001","litres":50}
+]]}
