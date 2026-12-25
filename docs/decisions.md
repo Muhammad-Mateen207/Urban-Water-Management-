@@ -28,4 +28,6 @@ E-9, F-11 and I-8 are identifiers in a synthetic coastal layout. Civic buildings
 
 Phase 3 defines E1 as a fixed 75 L municipal quota in household ID order and E2 as predefined household, municipal, community and tanker responses. Both submit candidate transfers to the Phase 2 numerical feasibility check. Metrics use executed delivery, consumption, charges and account balances. The full policy definitions and denominator choices are in [baselines-v1](../data/provenance/baselines-v1.md).
 
+Phase 4 uses pinned OR-Tools CP-SAT with integer quantities, explicit time limit and reported status/bound. Objective weights derive from bounded inputs so essential consumption precedes first-half household access and cost. An independent validator recalculates transfer and ledger feasibility before any projected metrics. The public plan remains a candidate for a later review gate. See [optimization-v1](../data/provenance/optimization-v1.md).
+
 Phase 2 uses a pure offline daily transition over immutable opening stocks. Integer litres and paisa give exact balance checks. All refills are internal municipal transfers. Household consumption occurs after delivery and within-day storage checks. The reproducible fixture and synthetic logistics assumptions are documented in data/provenance/water-v1.md.

@@ -1,0 +1,187 @@
+"""Integer CP-SAT allocation for one day, with no state mutation."""
+
+from hashlib import sha256
+from typing import Literal
+
+from ortools.sat.python import cp_model
+from pydantic import Field
+
+from app.domain.water import Transfer
+from app.simulation.city import Record
+from app.simulation.daily import Environment, State, events
+
+
+class Policy(Record):
+    max_seconds: float = Field(default=5, gt=0, le=60)
+    minimum_consumed_l: int = Field(default=0, ge=0)
+    allow_tanker: bool = True
+    allow_community: bool = True
+
+
+class Plan(Record):
+    schema_version: Literal["plan-v1"] = "plan-v1"
+    plan_id: str
+    run_id: str
+    expected_day: int = Field(ge=0)
+    transfers: tuple[Transfer, ...]
+    solver_status: Literal["OPTIMAL", "FEASIBLE", "FALLBACK"]
+
+
+class SolveResult(Record):
+    status: Literal["OPTIMAL", "FEASIBLE", "INFEASIBLE", "UNKNOWN", "MODEL_INVALID"]
+    plan: Plan | None
+    objective: float | None
+    best_bound: float | None
+    wall_time_seconds: float
+
+
+def plan_id(run_id: str, day: int, moves: tuple[Transfer, ...]) -> str:
+    content = f"{run_id}/{day}/" + "|".join(
+        f"{m.source}>{m.destination}:{m.litres}:{m.loss_l}:{m.slot}" for m in moves
+    )
+    return sha256(content.encode()).hexdigest()[:24]
+
+
+def optimize(environment: Environment, state: State, policy: Policy = Policy()) -> SolveResult:
+    opening = dict(state.stocks)
+    if opening.keys() != environment.capacity.keys():
+        raise ValueError("State accounts differ from the city")
+    calendar = events(environment.city.seed, state.day + 1,
+                      environment.scenario, environment.settings)
+    municipality = environment.municipal
+    admitted = min(calendar.offer_l, municipality.refill_limit,
+                   municipality.capacity - opening[municipality.id])
+    sources = environment.settings.sources
+    homes = environment.city.households
+    model = cp_model.CpModel()
+    deliveries = {home.id: [] for home in homes}
+    costs = {home.id: [] for home in homes}
+    dispatch = {source.id: [] for source in sources}
+    refills = {}
+    pipe = {zone: [] for zone in municipality.zones}
+    tanker_slots = {}
+    quantities = {}
+
+    for source in sources:
+        if source.kind == "municipal":
+            continue
+        limit = source.refill_limit
+        if source.kind == "community":
+            limit = limit * calendar.storage_refill_percent // 100
+        limit = min(limit, source.capacity - opening[source.id])
+        refill = model.new_int_var(0, 0 if calendar.outage else limit,
+                                   f"refill_{source.id}")
+        refills[source.id] = refill
+        dispatch[municipality.id].append(refill)
+
+    for source in sources:
+        if source.kind == "community" and not policy.allow_community:
+            continue
+        if source.kind == "tanker" and not policy.allow_tanker:
+            continue
+        for home in homes:
+            if home.zone not in source.zones:
+                continue
+            demand = home.occupants * home.essential_l_per_person
+            need = max(0, demand - opening[home.id])
+            if need == 0:
+                continue
+            rate = source.price
+            if source.kind == "tanker":
+                rate = (rate * calendar.tanker_price_percent + 99) // 100
+                try:
+                    length, _ = environment.roads.shortest(
+                        environment.depots[source.id], environment.roads.frontage[home.id])
+                except ValueError:
+                    continue
+                if 2 * length > source.max_roundtrip_units:
+                    continue
+                for slot in range(1, source.slots + 1):
+                    amount = model.new_int_var(0, min(need, source.vehicle_l),
+                                               f"{source.id}_{slot}_{home.id}")
+                    used = model.new_bool_var(f"used_{source.id}_{slot}_{home.id}")
+                    model.add(amount <= source.vehicle_l * used)
+                    model.add(amount >= used)
+                    tanker_slots.setdefault((source.id, slot), []).append(used)
+                    quantities[(source.id, home.id, slot)] = amount
+                    dispatch[source.id].append(amount)
+                    deliveries[home.id].append(amount)
+                    costs[home.id].append(rate * amount)
+            else:
+                amount = model.new_int_var(0, 0 if calendar.outage and source == municipality
+                                           else need, f"{source.id}_{home.id}")
+                dispatch[source.id].append(amount)
+                quantities[(source.id, home.id, None)] = amount
+                deliveries[home.id].append(amount)
+                costs[home.id].append(rate * amount)
+                if source == municipality:
+                    pipe[home.zone].append(amount)
+
+    for slot_vars in tanker_slots.values():
+        model.add(sum(slot_vars) <= 1)
+    for source in sources:
+        outgoing = sum(dispatch[source.id])
+        available = opening[source.id] + (admitted if source == municipality else
+                                          refills[source.id])
+        model.add(outgoing <= source.withdrawal_limit)
+        model.add(available - outgoing >= source.reserve)
+    for zone, pipe_flows in pipe.items():
+        model.add(sum(pipe_flows) <= environment.settings.pipe_limit_per_zone_l)
+
+    consumption = []
+    first_half = []
+    total_cost = []
+    for home in homes:
+        incoming = sum(deliveries[home.id])
+        demand = home.occupants * home.essential_l_per_person
+        model.add(opening[home.id] + incoming <= home.storage_capacity_l)
+        model.add(sum(costs[home.id]) <= home.water_budget_paisa)
+        served = model.new_int_var(0, demand, f"served_{home.id}")
+        model.add(served <= opening[home.id] + incoming)
+        model.add(served >= min(policy.minimum_consumed_l, demand))
+        half = model.new_int_var(0, (demand + 1) // 2, f"half_{home.id}")
+        model.add(half <= served)
+        consumption.append(served)
+        first_half.append(half)
+        total_cost.extend(costs[home.id])
+
+    # Derive integer weights from configured household bounds so one litre
+    # of essential consumption outranks every possible lower-priority change.
+    max_cost = sum(home.water_budget_paisa for home in homes)
+    max_half = sum((home.occupants * home.essential_l_per_person + 1) // 2
+                   for home in homes)
+    fairness_weight = max_cost + 1
+    essential_weight = fairness_weight * max_half + max_cost + 1
+    if essential_weight * sum(home.occupants * home.essential_l_per_person
+                              for home in homes) >= 2**62:
+        raise ValueError("Configured objective exceeds safe integer range")
+    model.maximize(essential_weight * sum(consumption) +
+                   fairness_weight * sum(first_half) - sum(total_cost))
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = policy.max_seconds
+    solver.parameters.num_search_workers = 1
+    status = solver.solve(model)
+    label = solver.status_name(status)
+    if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return SolveResult(status=label, plan=None, objective=None, best_bound=None,
+                           wall_time_seconds=solver.wall_time)
+    moves = []
+    for source in sources:
+        if source.kind != "municipal" and solver.value(refills[source.id]):
+            moves.append(Transfer(source=municipality.id, destination=source.id,
+                                  litres=solver.value(refills[source.id])))
+    for source in sources:
+        slots = range(1, source.slots + 1) if source.kind == "tanker" else (None,)
+        for slot in slots:
+            for home in homes:
+                var = quantities.get((source.id, home.id, slot))
+                if var is not None and solver.value(var):
+                    moves.append(Transfer(source=source.id, destination=home.id,
+                                          litres=solver.value(var), slot=slot))
+    schedule = tuple(moves)
+    plan = Plan(plan_id=plan_id(environment.city.run_id, state.day, schedule),
+                run_id=environment.city.run_id, expected_day=state.day,
+                transfers=schedule, solver_status=label)
+    return SolveResult(status=label, plan=plan, objective=solver.objective_value,
+                       best_bound=solver.best_objective_bound,
+                       wall_time_seconds=solver.wall_time)

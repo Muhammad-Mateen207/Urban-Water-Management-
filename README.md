@@ -1,12 +1,12 @@
 # Urban Water Intelligence
 
-**Phase 3 · Offline baselines and interactive 3D city** | Agent Based Modelling, UET Lahore
+**Phase 4 · Constrained allocation and interactive 3D city** | Agent Based Modelling, UET Lahore
 
 *An Agentic AI-Based Framework for Equitable and Adaptive Urban Water Distribution Under Scarcity*
 
 Can supervised coordination improve essential water access and affordability during shortages? The planned simulator combines a fully 3D browser city, 100 persistent synthetic households and six AI roles. All comparisons require observed results. Nothing here connects to municipal infrastructure.
 
-**Explore the initial state.** FastAPI generates a seeded synthetic population across E-9, F-11 and I-8. The React Three Fiber client displays 100 selectable homes across 50 residential blocks, four parks, two school campuses and a six-building office district in Coastal City. The city displays the read-only Day 0 population. The commands below run the offline daily model and E1/E2 policies.
+**Explore the initial state.** FastAPI generates a seeded synthetic population across E-9, F-11 and I-8. The React Three Fiber client displays 100 selectable homes across 50 residential blocks, four parks, two school campuses and a six-building office district in Coastal City. The city displays the read-only Day 0 population. The commands below run the offline daily model, E1/E2 policies and constrained allocation candidate.
 
 ![Phase 1 city explorer with all three synthetic zones](docs/city-phase1.png)
 
@@ -89,6 +89,21 @@ try {
 ```
 
 See the [declared policy rules and metric denominators](data/provenance/baselines-v1.md).
+
+## Review a Phase 4 allocation candidate
+
+Run the integer optimizer on the Day 0 synthetic fixture. The JSON contains the solver status, bound, plan, independent review and projected metrics.
+
+```powershell
+Push-Location backend
+try {
+    .\.venv\Scripts\python.exe -m app.optimization.replay --seed 42 --scenario moderate
+} finally {
+    Pop-Location
+}
+```
+
+The [model and validator assumptions](data/provenance/optimization-v1.md) describe hard constraints and objective priorities.
 
 ## Verify locally or in Windows CI
 

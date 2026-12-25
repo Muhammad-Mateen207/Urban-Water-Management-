@@ -1,0 +1,11 @@
+# Phase 4 constrained allocation
+
+The CP-SAT model uses integer litres and integer paisa. It receives the same 100 household state, source settings, deterministic scenario event and road graph as the Phase 2 transition. It creates direct municipal, tanker and community deliveries, and municipal refills to tankers and community tanks. Refills precede deliveries when a candidate is rendered as a schedule. The optimization model assumes zero transit loss. The Phase 2 ledger still records explicit losses in prescribed fixtures.
+
+Hard constraints cover source opening stock plus actual admitted municipal inflow, daily withdrawals, reserves, destination capacity, refill limits and municipal refill origin, pipe limits by zone, household water budgets, source zone eligibility, tanker route range, one eligible household per ordered slot and vehicle capacity. A configured minimum essential consumption may make a case infeasible.
+
+The objective maximizes essential litres consumed first, then litres up to half of each household's essential demand, then minimizes household delivery charges. Integer weights are derived from the total household budget and maximum possible first-half consumption. This makes any gain of one higher-priority unit outweigh all possible changes in the lower-priority terms within the validated 100-household fixture. Oversized configurations are rejected before solving to protect integer arithmetic. This is a simple access proxy and has no claim of social optimality. It does not choose policies or alter the E1 and E2 objectives.
+
+The solver reports OPTIMAL only when proven. FEASIBLE is an incumbent with an unresolved bound. UNKNOWN, INFEASIBLE and MODEL_INVALID carry no plan. A separate validator recomputes source, route, refill, budget, stock and system balances before projecting outcomes with the Phase 2 engine. The empty schedule has an explicit FALLBACK label and still needs the later supervisor gate. No candidate from this phase changes the public city state.
+
+OR-Tools 9.15.6755 is pinned in backend/pyproject.toml and backend/uv.lock. Its Windows CPython 3.14 wheel and the CP-SAT status and time-limit API were checked against the official [package listing](https://pypi.org/project/ortools/9.15.6755/) and [solver documentation](https://developers.google.com/optimization/cp/cp_solver/).
