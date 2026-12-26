@@ -93,13 +93,22 @@ def check_proposal(role: str, raw: str, context: dict, evidence: list[dict],
 def run_slice(environment: Environment, state: State, provider: RoleProvider,
               max_requests: int = 8, max_completion_tokens: int = 7200,
               include_all: bool = False, review: Review | None = None,
-              min_interval_seconds: float = 0) -> dict:
+              min_interval_seconds: float = 0,
+              roles: tuple[str, ...] | None = None,
+              prior_messages: tuple[dict, ...] = (),
+              review_feedback: str = "",
+              prior_outcome: dict | None = None) -> dict:
     """Straight-line role exchange; no retry, approval, memory or commit."""
     if (not 1 <= max_requests <= 12 or max_completion_tokens < 1 or
             not 0 <= min_interval_seconds <= 60):
         raise ValueError("Invalid daily request or completion budget")
-    if include_all and review is None:
+    if include_all and review is None and roles is None:
         raise ValueError("Six-role slice requires an independent reviewed projection")
+    selected = roles if roles is not None else ALL_ROLES if include_all else SLICE_ROLES
+    if not selected or any(role not in ALL_ROLES for role in selected):
+        raise ValueError("Invalid selected roles")
+    if "fairness" in selected and review is None:
+        raise ValueError("Fairness requires independently reviewed projection")
     book = EvidenceBook(environment, state, review)
     context = {"run_id": environment.city.run_id, "context_id": state.context_id,
                "state_version": state.day, "day": state.day + 1,
@@ -109,14 +118,14 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
              "max_requests": max_requests, "requests_used": 0,
              "min_interval_seconds": min_interval_seconds,
              "max_completion_tokens": max_completion_tokens,
-             "reported_completion_tokens": 0, "messages": [], "calls": [],
+             "reported_completion_tokens": 0, "messages": list(prior_messages), "calls": [],
              "error": None, "water_committed": False}
     if isinstance(provider, GroqProvider) and not provider.api_key:
         trace["status"] = "blocked"
         trace["error"] = "missing_free_plan_key"
         return trace
     last_request_at = None
-    for role in ALL_ROLES if include_all else SLICE_ROLES:
+    for role in selected:
         if trace["requests_used"] >= max_requests:
             trace["error"] = "request_budget_exhausted"
             break
@@ -125,11 +134,12 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
             break
         profile = PROFILES[role]
         evidence = [book.read(role, tool) for tool in profile.tools]
-        prior = ([] if role == "coordinator" else trace["messages"][-1:]
+        prior = (trace["messages"][-1:] if role == "coordinator" and prior_messages else [] if role == "coordinator" else trace["messages"][-1:]
                  if role == "household" else trace["messages"][-2:]
                  if role == "tanker" else trace["messages"][:])
         request = {"context": context, "evidence": evidence,
-                   "prior_messages": prior}
+                   "prior_messages": prior, "review_feedback": review_feedback[:300],
+                   "prior_verified_outcome": prior_outcome}
         system = (f"Role: {profile.role}. Goal: {profile.goal} Backstory: {profile.backstory} "
                   f"Task: {profile.task} Input: {profile.input_context} "
                   "Return exactly one JSON object matching the supplied schema. "

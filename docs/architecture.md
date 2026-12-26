@@ -66,3 +66,7 @@ Each future profile requires a goal, backstory, task, input context, read-only t
 9. Audit results, update shared memory and publish ordered events. Reset starts a new run and invalidates prior approvals.
 
 The backend must stop on exhausted budgets or explicitly mark failures and fallback. Even a feasible fallback needs approval. No real-world control, paid inference or automatic alternate provider is allowed.
+
+## Phase 6 implemented workflow boundary
+
+The [versioned workflow](../data/provenance/workflow-v1.md) now runs E3/E4/E5 candidate routes through LangGraph, the common optimizer and independent validator. SQLite holds supervisor review records and atomically commits exactly one validated day per approved review. Rejected and modified reviews retain a reason for the next proposal. The REST API and ordered WebSocket events expose the run, public role messages, plan, decision and executed day to future frontend views. The city explorer has not yet been connected to these events; that is the Phase 7 gate.

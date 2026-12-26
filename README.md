@@ -145,6 +145,35 @@ The CLI returns a nonzero status on missing credentials, quota, network, provide
 
 The [Phase 5 verification record](docs/phase5-verification.md) shows one completed live three-role exchange. The optional six-role live path remains incomplete: the Free-tier limit stopped one run, and later paced runs rejected an out-of-bounds community proposal. `--roles all` applies a 35-second minimum interval between live requests; every invalid or rate-limited run stops without applying water.
 
+## Phase 6 local review workflow
+
+Start the backend using the command above, then create a **mock** E5 run and prepare one day. The candidate is uncommitted. Inspect the returned `pending.workflow` calls, public messages, policy, solver status, independent review and critic before any decision.
+
+```powershell
+$apiBase = 'http://127.0.0.1:8000/api/v1'
+$run = Invoke-RestMethod -Method Post -Uri "$apiBase/runs" -ContentType 'application/json' -Body '{"arm":"E5","mode":"mock","seed":42,"scenario":"moderate"}'
+$candidate = Invoke-RestMethod -Method Post -Uri "$apiBase/runs/$($run.run_id)/proposals" -ContentType 'application/json' -Body '{}'
+$candidate.pending.workflow | Format-List status,error,requests_used,revisions,policy,review,critic
+```
+
+After reviewing, submit `approve`, `reject` or `modify`. Rejection and modification require a reason and return the same day to proposal generation. An approval advances the day once and records actual execution and a source ledger. Use a fresh key for each distinct decision. Retrying the exact same request/key returns the original result.
+
+```powershell
+$decision = @{
+    review_id = $candidate.review_id
+    plan_id = $candidate.pending.plan.plan_id
+    expected_state_version = $candidate.day
+    idempotency_key = [guid]::NewGuid().ToString()
+    action = 'approve'
+    reason = ''
+} | ConvertTo-Json
+$result = Invoke-RestMethod -Method Post -Uri "$apiBase/runs/$($run.run_id)/decisions" -ContentType 'application/json' -Body $decision
+$executed = Invoke-RestMethod -Uri "$apiBase/runs/$($run.run_id)/days/$($result.day)"
+$events = Invoke-RestMethod -Uri "$apiBase/runs/$($run.run_id)/events?after=0"
+```
+
+Create a new run for reset. Use `"arm":"E3"` for one model decision maker, `"arm":"E4"` for one six-role round, or `"arm":"E5"` for bounded critic revisions. To opt into Groq Free-tier calls, set `"mode":"live"` only after checking your account is on the Free plan and the private environment key is present. There is no automatic approval or paid fallback. Local SQLite run files are ignored under `experiments/outputs`. The 3D explorer remains read-only at this gate. See [workflow provenance](data/provenance/workflow-v1.md) for policy limits and [Phase 6 verification](docs/phase6-verification.md) for observed results.
+
 ## Verify locally or in Windows CI
 
 ```powershell

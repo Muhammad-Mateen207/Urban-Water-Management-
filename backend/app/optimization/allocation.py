@@ -16,6 +16,10 @@ class Policy(Record):
     minimum_consumed_l: int = Field(default=0, ge=0)
     allow_tanker: bool = True
     allow_community: bool = True
+    municipal_cap_l_per_household: int | None = Field(default=None, ge=0, le=1000)
+    source_dispatch_caps: tuple[tuple[str, int], ...] = ()
+    source_refill_caps: tuple[tuple[str, int], ...] = ()
+    tanker_slot_caps: tuple[tuple[str, int], ...] = ()
 
 
 class Plan(Record):
@@ -52,6 +56,21 @@ def plan_id(run_id: str, day: int, moves: tuple[Transfer, ...],
 
 
 def optimize(environment: Environment, state: State, policy: Policy = Policy()) -> SolveResult:
+    caps = dict(policy.source_dispatch_caps)
+    refill_caps = dict(policy.source_refill_caps)
+    slot_caps = dict(policy.tanker_slot_caps)
+    if (len(caps) != len(policy.source_dispatch_caps) or
+            not caps.keys() <= environment.sources.keys() or
+            any(type(value) is not int or value < 0 for value in caps.values())):
+        raise ValueError("Invalid source dispatch policy")
+    if (len(refill_caps) != len(policy.source_refill_caps) or
+            any(key not in environment.sources or key == environment.municipal.id or
+                type(value) is not int or value < 0 for key, value in refill_caps.items()) or
+            len(slot_caps) != len(policy.tanker_slot_caps) or
+            any(key not in environment.sources or environment.sources[key].kind != "tanker" or
+                type(value) is not int or not 0 <= value <= environment.sources[key].slots
+                for key, value in slot_caps.items())):
+        raise ValueError("Invalid refill or slot policy")
     opening = dict(state.stocks)
     if (state.context_id != environment.context_id or state.day < 0 or
             len(opening) != len(state.stocks) or opening.keys() != environment.capacity.keys() or
@@ -81,6 +100,7 @@ def optimize(environment: Environment, state: State, policy: Policy = Policy()) 
         if source.kind == "community":
             limit = limit * calendar.storage_refill_percent // 100
         limit = min(limit, source.capacity - opening[source.id])
+        limit = min(limit, refill_caps.get(source.id, limit))
         refill = model.new_int_var(0, 0 if calendar.outage else limit,
                                    f"refill_{source.id}")
         refills[source.id] = refill
@@ -108,7 +128,7 @@ def optimize(environment: Environment, state: State, policy: Policy = Policy()) 
                     continue
                 if 2 * length > source.max_roundtrip_units:
                     continue
-                for slot in range(1, source.slots + 1):
+                for slot in range(1, slot_caps.get(source.id, source.slots) + 1):
                     amount = model.new_int_var(0, min(need, source.vehicle_l),
                                                f"{source.id}_{slot}_{home.id}")
                     used = model.new_bool_var(f"used_{source.id}_{slot}_{home.id}")
@@ -120,8 +140,11 @@ def optimize(environment: Environment, state: State, policy: Policy = Policy()) 
                     deliveries[home.id].append(amount)
                     costs[home.id].append(rate * amount)
             else:
+                cap = need
+                if source == municipality and policy.municipal_cap_l_per_household is not None:
+                    cap = min(cap, policy.municipal_cap_l_per_household)
                 amount = model.new_int_var(0, 0 if calendar.outage and source == municipality
-                                           else need, f"{source.id}_{home.id}")
+                                           else cap, f"{source.id}_{home.id}")
                 dispatch[source.id].append(amount)
                 quantities[(source.id, home.id, None)] = amount
                 deliveries[home.id].append(amount)
@@ -135,7 +158,8 @@ def optimize(environment: Environment, state: State, policy: Policy = Policy()) 
         outgoing = sum(dispatch[source.id])
         available = opening[source.id] + (admitted if source == municipality else
                                           refills[source.id])
-        model.add(outgoing <= source.withdrawal_limit)
+        model.add(outgoing <= min(source.withdrawal_limit,
+                                  caps.get(source.id, source.withdrawal_limit)))
         model.add(available - outgoing >= source.reserve)
     for zone, pipe_flows in pipe.items():
         model.add(sum(pipe_flows) <= environment.settings.pipe_limit_per_zone_l)
@@ -183,7 +207,7 @@ def optimize(environment: Environment, state: State, policy: Policy = Policy()) 
             moves.append(Transfer(source=municipality.id, destination=source.id,
                                   litres=solver.value(refills[source.id])))
     for source in sources:
-        slots = range(1, source.slots + 1) if source.kind == "tanker" else (None,)
+        slots = range(1, slot_caps.get(source.id, source.slots) + 1) if source.kind == "tanker" else (None,)
         for slot in slots:
             for home in homes:
                 var = quantities.get((source.id, home.id, slot))

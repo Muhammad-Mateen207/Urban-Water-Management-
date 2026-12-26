@@ -13,6 +13,7 @@
 
 # Local dependencies and build products
 .tools/
+.uv-cache/
 .venv/
 __pycache__/
 *.py[cod]
