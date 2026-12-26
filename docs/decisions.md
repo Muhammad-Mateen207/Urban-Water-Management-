@@ -38,3 +38,10 @@ Phase 2 uses a pure offline daily transition over immutable opening stocks. Inte
 - Bind a candidate plan to its opening day and stock fingerprint. The independent reviewer rejects same-day opening-stock changes. This is an offline stale-plan guard; a persisted versioned approval and exactly-once commit remain Phase 6 work.
 - Reject malformed opening balances before CP-SAT model construction. Preserve integer-litre and paisa units and explicit solver status.
 - Publish the small synthetic pilot as verification evidence with full local raw records and committed per-run summaries. Do not use it for a superiority or city measurement claim. Mark government policy controls and ancillary objective coverage as partial in the [audit](phase2-4-audit.md).
+
+## Phase 5 provider and role slice
+
+- Keep the runtime provider explicit. The deterministic mock runs offline; Groq requires a local Free-plan key and an explicit `--mode live`. A failed live request never becomes a mock success.
+- Give each role its own public Pydantic schema and read-only evidence allowlist. The backend stamps trusted run/day/role identity around model-owned fields. Independent semantic checks reject unsupported amounts, prices, references and claims before any later optimizer integration.
+- Use Groq's documented strict JSON-schema mode for the pinned default GPT-OSS 20B model, followed by Pydantic and state-bound checks. A named application User-Agent resolves the observed HTTP 403 from Python urllib's default header. Record HTTP status and a short redacted error message without retaining raw error bodies or keys.
+- Keep Phase 5 as a bounded communication fixture. The six-role projection remains uncommitted. Full LangGraph flow, review, exactly-once execution and frontend event integration stay in Phases 6–9. Track the four Phase 2–4 audit limits until resolved before final experiments.

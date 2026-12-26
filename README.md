@@ -1,6 +1,6 @@
 # Urban Water Intelligence
 
-**Phase 4 · Constrained allocation and interactive 3D city** | Agent Based Modelling, UET Lahore
+**Phase 5 · AI role communication slice and interactive 3D city** | Agent Based Modelling, UET Lahore
 
 *An Agentic AI-Based Framework for Equitable and Adaptive Urban Water Distribution Under Scarcity*
 
@@ -115,6 +115,34 @@ The [technical audit](docs/phase2-4-audit.md) records the requirement matrix, ac
 
 The command writes raw run records and a provenance manifest under ignored `experiments/outputs/phase2-4-audit/`. Committed per-run summaries are [baselines](docs/audit-phase2-4-baselines.csv) and [optimizer reviews](docs/audit-phase2-4-optimizer.csv). These are synthetic pilot observations, not final research comparisons. The city currently shows the backend's Day 0 snapshot; daily outcomes and allocation candidates are available through the offline commands above.
 
+## Run the Phase 5 role slice
+
+The backend has six separate role contracts. The first three exchange structured coordinator, household and tanker messages; `--roles all` also exercises government, community storage and fairness roles against an independently reviewed projected plan. Both commands produce proposals only. They do not approve or execute water allocations, and the 3D city still shows Day 0.
+
+For an offline fixture run, from the repository root:
+
+```powershell
+Push-Location backend
+try {
+    .\.venv\Scripts\python.exe -m app.agents.demo --mode mock --roles all --seed 42 --scenario moderate --out ../experiments/outputs/phase5-mock.json
+} finally {
+    Pop-Location
+}
+```
+
+For a genuine provider check, first confirm that your Groq account is on the **Free plan** and make `GROQ_API_KEY` available to the local Python process through a private environment variable. Keep its value out of commands, chat, files committed to Git and browser code. Then opt in explicitly:
+
+```powershell
+Push-Location backend
+try {
+    .\.venv\Scripts\python.exe -m app.agents.demo --mode live --roles first3 --seed 42 --scenario moderate --max-requests 3 --out ../experiments/outputs/phase5-live.json
+} finally {
+    Pop-Location
+}
+```
+
+The CLI returns a nonzero status on missing credentials, quota, network, provider or schema failure. It never switches a failed live call to mock. The local JSON records role messages, verified evidence, prompt hashes, usage when supplied, provider status and the explicit mode; it contains no credential. Live cost is recorded as unknown unless the provider reports it. The [role and provider contract](data/provenance/agents-v1.md) describes the checks and current integration boundary.
+
 ## Verify locally or in Windows CI
 
 ```powershell
@@ -149,4 +177,4 @@ npm.cmd --prefix frontend run test:e2e
 
 Keep credentials out of the browser, Git and logs. **Paid API budget is zero.** Leave the template blank. No inference occurs during setup or verification. Keep unpublished runs backed up separately because Git ignores their contents.
 
-See the [Phase 2–4 audit and readiness decision](docs/phase2-4-audit.md). Later phases require separate authorization.
+See the [Phase 2–4 audit](docs/phase2-4-audit.md) and [Phase 5 progress](docs/progress.md#phase-5--ai-communication-slice). Later phases require separate authorization.

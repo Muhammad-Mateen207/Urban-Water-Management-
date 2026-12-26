@@ -20,17 +20,14 @@ class PublicProposal(Record):
     public_rationale: str = Field(min_length=8, max_length=300)
 
 
-class Assignment(Record):
-    role: Literal["household", "tanker"]
-    task: str = Field(min_length=8, max_length=160)
-
-
 class CoordinatorProposal(PublicProposal):
     role: Literal["coordinator"] = "coordinator"
-    assignments: tuple[Assignment, ...] = Field(min_length=2, max_length=2)
+    household_task: str = Field(min_length=8, max_length=160)
+    tanker_task: str = Field(min_length=8, max_length=160)
     priority: Literal["essential_access", "affordability"]
     max_tanker_price_paisa_per_l: int = Field(ge=0, le=100)
     conflicts: tuple[str, ...] = Field(max_length=3)
+    revision_requests: tuple[str, ...] = Field(max_length=3)
 
 
 class GroupRequest(Record):
@@ -43,6 +40,7 @@ class HouseholdProposal(PublicProposal):
     role: Literal["household"] = "household"
     responds_to: str
     requests: tuple[GroupRequest, ...] = Field(min_length=1, max_length=3)
+    exception_household_ids: tuple[str, ...] = Field(max_length=10)
 
 
 class TankerOffer(Record):
@@ -55,7 +53,8 @@ class TankerOffer(Record):
 
 class TankerProposal(PublicProposal):
     role: Literal["tanker"] = "tanker"
-    responds_to: tuple[str, str]
+    coordinator_message_id: str
+    household_message_id: str
     offers: tuple[TankerOffer, ...] = Field(max_length=3)
 
 

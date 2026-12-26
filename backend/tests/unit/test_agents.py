@@ -1,6 +1,7 @@
 """Phase 5 role contracts, communication and provider boundary."""
 
 import json
+from io import BytesIO
 import os
 from pathlib import Path
 import subprocess
@@ -16,7 +17,7 @@ from app.agents.slice import check_proposal, run_slice
 from app.domain.water import defaults
 from app.optimization.allocation import optimize
 from app.providers.role_provider import (
-    GROQ_CHAT_URL, GroqProvider, MockProvider, ProviderFailure, ProviderResult,
+    GROQ_CHAT_URL, GroqProvider, MockProvider, ProviderFailure, ProviderResult, groq_schema,
 )
 from app.simulation.city import generate_snapshot
 from app.simulation.daily import Environment
@@ -57,9 +58,11 @@ def test_mock_exchange_uses_real_snapshot_without_water_mutation(scenario):
     assert trace["requests_used"] == len(trace["calls"]) == len(trace["messages"]) == 3
     assert all(call["provider_status"] == "mock" for call in trace["calls"])
     coordinator, household, tanker = trace["messages"]
+    assert coordinator["proposal"]["household_task"]
+    assert coordinator["proposal"]["tanker_task"]
     assert household["proposal"]["responds_to"] == coordinator["message_id"]
-    assert tanker["proposal"]["responds_to"] == (
-        coordinator["message_id"], household["message_id"])
+    assert tanker["proposal"]["coordinator_message_id"] == coordinator["message_id"]
+    assert tanker["proposal"]["household_message_id"] == household["message_id"]
     assert sum(r["essential_gap_l"] for r in household["proposal"]["requests"]) > 0
     assert len(tanker["proposal"]["offers"]) == 3
     assert trace["water_committed"] is False and state.stocks == before
@@ -128,7 +131,7 @@ def test_semantic_bounds_reject_false_household_need_and_tanker_capacity():
                        trace["calls"][1]["evidence"], prior, env, state)
     tanker = json.loads(json.dumps(trace["messages"][2]["proposal"]))
     tanker["offers"][0]["available_l"] += 1
-    with pytest.raises(ValueError, match="unbounded_tanker_offer"):
+    with pytest.raises(ValueError, match="unbounded_tanker_volume"):
         check_proposal("tanker", json.dumps(tanker), context,
                        trace["calls"][2]["evidence"], trace["messages"][:2], env, state)
 
@@ -183,18 +186,42 @@ def test_groq_adapter_sends_json_mode_and_records_reported_usage():
     result = provider.generate("coordinator", [{"role": "user", "content": "JSON please"}])
     sent, timeout = requests[0]
     body = json.loads(sent.data)
-    assert sent.full_url == GROQ_CHAT_URL and timeout == 20
-    assert body["response_format"] == {"type": "json_object"}
+    assert sent.full_url == GROQ_CHAT_URL and timeout == 45
+    assert body["response_format"]["type"] == "json_schema"
+    assert body["response_format"]["json_schema"]["strict"] is True
+    assert body["response_format"]["json_schema"]["schema"] == groq_schema("coordinator")
     assert body["reasoning_format"] == "hidden" and body["stream"] is False
-    assert body["max_completion_tokens"] == 450
+    assert body["max_completion_tokens"] == 1200
+    assert body["reasoning_effort"] == "low"
+    assert sent.get_header("User-agent") == "UrbanWaterIntelligence/0.1"
     assert result.prompt_tokens == 17 and result.completion_tokens == 3
     assert result.request_id == "req-local" and result.actual_cost_usd is None
     assert "test-secret" not in repr(result)
 
 
+def test_all_provider_schemas_require_every_object_field():
+    def check(node):
+        if isinstance(node, list):
+            for item in node:
+                check(item)
+        elif isinstance(node, dict):
+            if node.get("type") == "object":
+                assert node["additionalProperties"] is False
+                assert set(node["required"]) == set(node["properties"])
+            assert "default" not in node and "prefixItems" not in node
+            for value in node.values():
+                check(value)
+
+    for role in SCHEMAS:
+        check(groq_schema(role))
+
+
 @pytest.mark.parametrize("failure,expected", (
-    (HTTPError(GROQ_CHAT_URL, 429, "rate", {}, None), "rate_limited"),
-    (URLError("offline"), "timeout_or_network"),
+    (HTTPError(GROQ_CHAT_URL, 429, "rate", {}, None), "http_429_rate_limited"),
+    (HTTPError(GROQ_CHAT_URL, 401, "auth", {}, None), "http_401_unauthorized"),
+    (HTTPError(GROQ_CHAT_URL, 403, "access", {}, None), "http_403_forbidden"),
+    (URLError("offline"), "network_error"),
+    (TimeoutError(), "request_timeout"),
 ))
 def test_groq_errors_are_sanitized_and_never_trigger_mock(failure, expected):
     def opener(_request, timeout):
@@ -204,6 +231,20 @@ def test_groq_errors_are_sanitized_and_never_trigger_mock(failure, expected):
     with pytest.raises(ProviderFailure, match=expected) as caught:
         provider.generate("coordinator", [])
     assert "test-secret" not in str(caught.value)
+
+
+def test_provider_error_message_redacts_credentials():
+    body = json.dumps({"error": {"message":
+        "Bad request using Bearer gsk_demo in org_demo"}})
+
+    def opener(_request, timeout):
+        raise HTTPError(GROQ_CHAT_URL, 400, "bad request", {}, BytesIO(body.encode()))
+
+    with pytest.raises(ProviderFailure) as caught:
+        GroqProvider(api_key="gsk_demo", opener=opener).generate("coordinator", [])
+    assert caught.value.http_status == 400
+    assert caught.value.safe_message == "Bad request using Bearer [redacted] in [organization]"
+    assert "gsk_demo" not in caught.value.safe_message
 
 
 def test_missing_key_blocks_live_cli_without_network():

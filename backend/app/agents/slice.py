@@ -5,12 +5,13 @@ import json
 
 from pydantic import ValidationError
 
-from app.agents.contracts import (SCHEMAS, CommunityProposal, CoordinatorProposal,
+from app.agents.contracts import (SCHEMAS, CommunityProposal,
                                   FairnessProposal, GovernmentProposal, HouseholdProposal,
                                   TankerProposal)
 from app.agents.evidence import EvidenceBook
 from app.agents.roles import PROFILES
-from app.providers.role_provider import GroqProvider, ProviderFailure, RoleProvider
+from app.providers.role_provider import (MAX_COMPLETION_TOKENS, GroqProvider,
+                                         ProviderFailure, RoleProvider)
 from app.simulation.daily import Environment, State
 from app.validation.plan import Review
 
@@ -31,10 +32,7 @@ def check_proposal(role: str, raw: str, context: dict, evidence: list[dict],
     if len(set(proposal.evidence_refs)) != len(proposal.evidence_refs) or not set(
             proposal.evidence_refs).issubset(ids):
         raise ValueError("unverified_evidence_reference")
-    if isinstance(proposal, CoordinatorProposal):
-        if {assignment.role for assignment in proposal.assignments} != {"household", "tanker"}:
-            raise ValueError("invalid_task_assignment")
-    elif isinstance(proposal, HouseholdProposal):
+    if isinstance(proposal, HouseholdProposal):
         if len(prior) != 1 or proposal.responds_to != prior[0]["message_id"]:
             raise ValueError("invalid_message_reference")
         groups = {group["income_group"]: group for item in evidence
@@ -44,8 +42,11 @@ def check_proposal(role: str, raw: str, context: dict, evidence: list[dict],
                        request.essential_gap_l > groups[request.income_group]["essential_gap_l"]
                        for request in proposal.requests)):
             raise ValueError("unbounded_household_request")
+        if proposal.exception_household_ids:
+            raise ValueError("individual_exceptions_require_verified_household_evidence")
     elif isinstance(proposal, TankerProposal):
-        if len(prior) != 2 or tuple(item["message_id"] for item in prior) != proposal.responds_to:
+        if (len(prior) != 2 or proposal.coordinator_message_id != prior[0]["message_id"]
+                or proposal.household_message_id != prior[1]["message_id"]):
             raise ValueError("invalid_message_reference")
         source_evidence = next(item for item in evidence if item["evidence_id"] == "sources-v1")
         sources = {source["id"]: source for source in source_evidence["sources"]
@@ -56,14 +57,12 @@ def check_proposal(role: str, raw: str, context: dict, evidence: list[dict],
             source = sources.get(offer.source_id)
             if source is None or offer.zone not in source["zones"]:
                 raise ValueError("ineligible_tanker_offer")
-            available = min(max(0, source["opening_l"] - source["reserve_l"]),
-                            source["withdrawal_limit_l"],
-                            source["vehicle_l"] * source["slots"])
-            price = (source["price_paisa_per_l"] *
-                     source_evidence["tanker_price_percent"] + 99) // 100
-            if (offer.available_l > available or offer.slots > source["slots"]
-                    or offer.price_paisa_per_l != price):
-                raise ValueError("unbounded_tanker_offer")
+            if offer.available_l > source["max_offer_l"]:
+                raise ValueError("unbounded_tanker_volume")
+            if offer.slots > source["slots"]:
+                raise ValueError("unbounded_tanker_slots")
+            if offer.price_paisa_per_l != source["current_price_paisa_per_l"]:
+                raise ValueError("invalid_tanker_price")
     elif isinstance(proposal, GovernmentProposal):
         if len(set(proposal.priority_groups)) != len(proposal.priority_groups):
             raise ValueError("duplicate_government_priority")
@@ -88,7 +87,7 @@ def check_proposal(role: str, raw: str, context: dict, evidence: list[dict],
 
 
 def run_slice(environment: Environment, state: State, provider: RoleProvider,
-              max_requests: int = 8, max_completion_tokens: int = 2700,
+              max_requests: int = 8, max_completion_tokens: int = 7200,
               include_all: bool = False, review: Review | None = None) -> dict:
     """Straight-line role exchange; no retry, approval, memory or commit."""
     if not 1 <= max_requests <= 12 or max_completion_tokens < 1:
@@ -113,7 +112,7 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
         if trace["requests_used"] >= max_requests:
             trace["error"] = "request_budget_exhausted"
             break
-        if trace["reported_completion_tokens"] + 450 > max_completion_tokens:
+        if trace["reported_completion_tokens"] + MAX_COMPLETION_TOKENS > max_completion_tokens:
             trace["error"] = "completion_budget_exhausted"
             break
         profile = PROFILES[role]
@@ -122,18 +121,21 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
                  if role == "household" else trace["messages"][-2:]
                  if role == "tanker" else trace["messages"][:])
         request = {"context": context, "evidence": evidence,
-                   "prior_messages": prior, "expected_json_schema": SCHEMAS[role].model_json_schema()}
+                   "prior_messages": prior}
         system = (f"Role: {profile.role}. Goal: {profile.goal} Backstory: {profile.backstory} "
                   f"Task: {profile.task} Input: {profile.input_context} "
                   "Return exactly one JSON object matching the supplied schema. "
-                  "Give only a concise public rationale and evidence IDs. Do not give private reasoning. "
+                  "Keep public_rationale under 200 characters and each task under 120 characters. "
+                  "For tanker offers, use each operator's max_offer_l, slots and "
+                  "current_price_paisa_per_l from the verified source evidence. "
+                  "Give only concise public rationale and evidence IDs. Do not give private reasoning. "
                   "Never claim to execute or approve water deliveries.")
         messages = [{"role": "system", "content": system},
                     {"role": "user", "content": json.dumps(request, sort_keys=True)}]
         prompt_hash = sha256(json.dumps(messages, sort_keys=True).encode()).hexdigest()
         call = {"role": role, "prompt_hash": prompt_hash, "prompt_version": PROMPT_VERSION,
                 "schema_version": "role-v1", "sampling_temperature": 0.2,
-                "max_completion_tokens": 450, "evidence": evidence,
+                "max_completion_tokens": MAX_COMPLETION_TOKENS, "evidence": evidence,
                 "provider": "groq" if provider.mode == "live" else provider.mode,
                 "model": getattr(provider, "model", None),
                 "provider_status": "pending", "cached": False,
@@ -150,14 +152,34 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
                          "request_id": response.request_id})
             if response.completion_tokens is not None:
                 trace["reported_completion_tokens"] += response.completion_tokens
-            proposal = check_proposal(role, response.content, context, evidence, prior,
+            content = json.loads(response.content)
+            if not isinstance(content, dict) or set(content) & {
+                    "schema_version", "run_id", "context_id", "state_version", "day", "role"}:
+                raise ValueError("model_attempted_backend_fields")
+            stamped = {**content, "schema_version": "role-v1", "run_id": context["run_id"],
+                       "context_id": context["context_id"],
+                       "state_version": context["state_version"], "day": context["day"],
+                       "role": role}
+            proposal = check_proposal(role, json.dumps(stamped), context, evidence, prior,
                                       environment, state)
         except ProviderFailure as error:
             call["provider_status"] = "provider_error"
-            trace["error"] = str(error)
+            call["http_status"] = error.http_status
+            call["error_message"] = error.safe_message
+            trace["error"] = error.code
             break
-        except (ValidationError, ValueError, KeyError, TypeError, StopIteration):
+        except ValidationError as error:
             call["provider_status"] = "invalid_proposal"
+            call["validation_errors"] = [
+                {"field": ".".join(map(str, item["loc"])), "type": item["type"]}
+                for item in error.errors(include_input=False)[:8]]
+            trace["error"] = "invalid_structured_output"
+            break
+        except (ValueError, KeyError, TypeError, StopIteration) as error:
+            call["provider_status"] = "invalid_proposal"
+            call["validation_errors"] = [{"type": type(error).__name__,
+                                           "code": str(error)[:80] if type(error) is ValueError
+                                           else "invalid_structure"}]
             trace["error"] = "invalid_structured_output"
             break
         call["provider_status"] = provider.mode

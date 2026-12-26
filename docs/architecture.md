@@ -36,6 +36,10 @@ flowchart TD
 
 The numerical step preserves baseline decisions under common constraints. The critic's advice accompanies review and cannot authorize a plan. The [protocol](experiment_protocol.md) defines the differences between arms.
 
+## Phase 5 implemented boundary
+
+The backend now has six strict public role schemas, separate role profiles and bounded read-only evidence tools. A provider interface supports an explicitly labeled deterministic mock and an opt-in Groq Free-tier adapter. The coordinator, household and tanker roles exchange real structured messages in one straight-line slice; an optional six-role slice also reads an independently reviewed projected result for the fairness role. The backend stamps run, state and day identity and checks proposals against the frozen evidence. These messages are candidate advice only. LangGraph negotiation, previous-day memory, approval, persistence, event delivery and the operational city remain later gates. See [agent provenance](../data/provenance/agents-v1.md) and [Phase 5 verification](phase5-verification.md).
+
 ## Six role profiles
 
 | Role | Read-only evidence and task | Public output |

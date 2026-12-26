@@ -76,6 +76,12 @@ class EvidenceBook:
                 "withdrawal_limit_l": source.withdrawal_limit,
                 "refill_limit_l": source.refill_limit, "vehicle_l": source.vehicle_l,
                 "slots": source.slots, "price_paisa_per_l": source.price,
+                "max_offer_l": min(max(0, self.stocks[source.id] - source.reserve),
+                                   source.withdrawal_limit, source.vehicle_l * source.slots)
+                if source.kind == "tanker" else 0,
+                "current_price_paisa_per_l":
+                    (source.price * calendar.tanker_price_percent + 99) // 100
+                    if source.kind == "tanker" else source.price,
             })
         return {"evidence_id": EVIDENCE_IDS["source_summary"],
                 "day": calendar.day, "municipal_offer_l": calendar.offer_l,
