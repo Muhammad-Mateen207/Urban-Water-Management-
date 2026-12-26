@@ -1,4 +1,5 @@
 import { Canvas } from "@react-three/fiber";
+import { createPortal } from "react-dom";
 import { useRef, useState } from "react";
 import { Box, House, Map, Minus, Mouse, MouseLeft, MouseRight, PanelLeft, Pause, Plus, Rotate3D, Scan, Sun, Sunset, Tags } from "lucide-react";
 import { zones, type Household, type Snapshot, type Zone } from "../api/snapshot";
@@ -45,7 +46,7 @@ export default function Explorer({ data }: {data: Snapshot}) {
 
   return <main className="stage" ref={stage} tabIndex={0} aria-label="3D city map"
     onKeyDown={e => {
-      if (e.target instanceof HTMLInputElement || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLTextAreaElement || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === "Escape") { setSelected(null); setOpen(false); }
       const action = shortcuts[e.key];
       if (action) { e.preventDefault(); move(action); }
@@ -84,9 +85,9 @@ export default function Explorer({ data }: {data: Snapshot}) {
     {open ? <Inspector data={cityData} current={current} selected={selected} choose={choose} focus={focus} close={() => setOpen(false)}/>
       : <button className="surface reopen" onClick={() => setOpen(true)}><PanelLeft size={17}/>{selected?.id ?? "City overview"}</button>}
 
-    <Operations control={control} pipes={pipes} setPipes={setPipes} speed={speed} setSpeed={setSpeed}/>
+    {createPortal(<Operations control={control} pipes={pipes} setPipes={setPipes} speed={speed} setSpeed={setSpeed}/>, document.getElementById("control-slot")!)}
 
-    <div className="styleTools surface">
+    {createPortal(<div className="styleTools surface">
       <button title={evening ? "Daylight" : "Golden hour"} aria-label={evening ? "Daylight" : "Golden hour"}
         onClick={() => setEvening(!evening)}>
         {evening ? <Sun size={18}/> : <Sunset size={18}/>}<span>{evening ? "Daylight" : "Golden hour"}</span>
@@ -96,7 +97,7 @@ export default function Explorer({ data }: {data: Snapshot}) {
         {plan ? <Box size={18}/> : <Map size={18}/>}<span>{plan ? "3D view" : "Top view"}</span>
       </button>
       <button title="Zone labels" aria-label="Zone labels" aria-pressed={labels} onClick={() => setLabels(!labels)}><Tags size={18}/></button>
-    </div>
+    </div>, document.getElementById("view-slot")!)}
     <div className="cameraTools">
       <button className="surface orbit" title={orbiting ? "Pause orbit" : "Auto orbit"}
         aria-label={orbiting ? "Pause orbit" : "Auto orbit"} aria-pressed={orbiting}

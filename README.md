@@ -8,7 +8,7 @@ Can supervised coordination improve essential water access and affordability dur
 
 **Run a supervised day.** FastAPI owns a seeded synthetic population across E-9, F-11 and I-8, current stocks, plans and decisions. The React Three Fiber city displays 100 selectable homes, source structures, pipes and tanker routes in Coastal City. Open **Operations** to step a day, inspect role messages, review a feasible candidate and explicitly approve its execution. The map and metrics update from committed backend results.
 
-![Phase 7 city after one supervised synthetic day](docs/phase7-executed.png)
+![Operations header and unobstructed Phase 7 city](docs/operations-hud.png)
 
 ![Phase 1 city explorer with all three synthetic zones](docs/city-phase1.png)
 
@@ -50,6 +50,8 @@ npm.cmd --prefix frontend run build
 ```
 
 Open [the city](http://127.0.0.1:8000/) or [a different seed](http://127.0.0.1:8000/?seed=17). Stop the server with Ctrl+C. For development, keep the API running and use `npm.cmd --prefix frontend run dev` in a second terminal. The [Vite client](http://127.0.0.1:5173/) proxies the API locally.
+
+The day, mode and run status live in the header beside **Step day**, **Pause/Resume** and **Operations**. The view toggles share that header; the operations sheet opens on demand. If the page reports that the local API is an older build, stop the running FastAPI process and start it again with the command above. Uvicorn without `--reload` keeps its original route table in memory even after the source files change. Confirm [capabilities](http://127.0.0.1:8000/api/v1/config/capabilities) returns JSON, then use the page's automatic reconnect or Retry control. The initial Day 0 state needs this endpoint and `/api/v1/runs`; a 404 from either prevents a run from being created.
 
 - Click a house to inspect residents, income, budget, essential requirement, current storage and, after execution, delivered, consumed, unmet and spent amounts. Search an ID such as HH-027 to center the camera. On smaller screens, open City overview to search.
 - Drag to orbit, right-drag to pan and scroll to zoom. Use one finger to rotate or two to pan and pinch. On the focused map, use Q/E, arrow keys, +/− and Home.

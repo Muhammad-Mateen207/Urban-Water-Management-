@@ -5,8 +5,9 @@ test("supervised E5 run exposes six roles, revision history and executed tanker 
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
-  await expect(page.locator("canvas")).toBeVisible();
-  await expect.poll(async () => page.evaluate(() => localStorage.getItem("urban-water-current-run"))).not.toBeNull();
+  await expect(page.locator("canvas")).toBeVisible({timeout:15_000});
+  await expect(page.getByRole("button",{name:"Step day"})).toBeEnabled({timeout:30_000});
+  await expect.poll(async () => page.evaluate(() => localStorage.getItem("urban-water-current-run")),{timeout:30_000}).not.toBeNull();
   const initialId = await page.evaluate(() => localStorage.getItem("urban-water-current-run"));
   await page.getByRole("button",{name:"Operations"}).click();
   await page.getByRole("tab",{name:"configuration"}).click();
@@ -44,6 +45,7 @@ test("supervised E5 run exposes six roles, revision history and executed tanker 
   expect(after.latest.transfers.length).toBeGreaterThan(0);
   expect(Object.keys(after.latest.tanker_routes).length).toBeGreaterThan(0);
   await expect(page.locator(".deliveryBanner")).toContainText("Day 1 committed");
+  expect((await page.locator(".deliveryBanner").boundingBox())!.y).toBeGreaterThan((await page.locator(".appHeader").boundingBox())!.height);
   await page.getByRole("tab",{name:"overview"}).click();
   await expect(page.locator(".metricGrid")).toContainText(String(after.metrics.unmet_l));
   await page.screenshot({path:"test-results/phase7-executed.png"});

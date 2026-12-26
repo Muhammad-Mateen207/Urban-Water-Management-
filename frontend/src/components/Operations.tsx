@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Activity, ChevronDown, CircleCheck, Clock3, FlaskConical, Pause, Play, RotateCcw, Settings2, ShieldCheck, Users } from "lucide-react";
+import { Activity, AlertCircle, ChevronDown, CircleCheck, Pause, Play, RefreshCw, Settings2, ShieldCheck, Users } from "lucide-react";
 import { isWorking, useRun } from "../state/useRun";
 import type { RunEvent } from "../api/runs";
 
@@ -122,16 +122,17 @@ export function Operations({control, pipes, setPipes, speed, setSpeed}: {control
   const run = control.run;
   const pending = run?.pending;
   return <div className="opsDock">
-    <div className="opsBar surface"><div className="opsStatus"><Activity size={16}/><strong>Day {run?.day ?? 0}</strong><span>{run?.status ?? "connecting"}</span><small>{run?.mode ?? "—"}</small></div>
-      <button title="Step one day" onClick={()=>void control.step(requests,revisions)?.catch(()=>{})} disabled={!run || run.paused || isWorking(run) || Boolean(pending)}><Play size={15}/>Step day</button>
-      <button title={run?.paused ? "Resume simulation" : "Pause simulation"} onClick={()=>void control.pause(!run?.paused)?.catch(()=>{})} disabled={!run}><Pause size={15}/>{run?.paused ? "Resume" : "Pause"}</button>
-      <button aria-expanded={open} onClick={()=>setOpen(!open)}><Settings2 size={15}/>Operations <ChevronDown size={14}/></button></div>
-    {control.error && <div className="opsError surface" role="alert">{control.error}</div>}
+    <div className="opsBar"><div className="opsStatus" aria-live="polite"><span className={run ? "signal ready" : control.error ? "signal fault" : "signal waiting"}/><div><strong>Day {run?.day ?? 0}</strong><span>{run?.paused ? `${run.mode} · paused` : run ? `${run.mode} · ${run.status}` : control.error ? "API unavailable" : "connecting"}</span></div></div>
+      <button title="Step one day" aria-label="Step day" onClick={()=>void control.step(requests,revisions)?.catch(()=>{})} disabled={!run || run.paused || isWorking(run) || Boolean(pending)}><Play size={15}/><span>Step day</span></button>
+      <button title={run?.paused ? "Resume simulation" : "Pause simulation"} aria-label={run?.paused ? "Resume" : "Pause"} onClick={()=>void control.pause(!run?.paused)?.catch(()=>{})} disabled={!run}>{run?.paused ? <Play size={15}/> : <Pause size={15}/>}<span>{run?.paused ? "Resume" : "Pause"}</span></button>
+      <button className="opsOpen" aria-label="Operations" aria-expanded={open} onClick={()=>setOpen(!open)}><Settings2 size={15}/><span>Operations</span><ChevronDown size={14}/></button></div>
+    {control.error && <div className="opsToast surface" role="alert"><AlertCircle size={19}/><div><strong>{run ? "Simulation needs attention" : "Simulator API unavailable"}</strong><p>{control.error}</p></div><button aria-label="Retry simulation connection" title="Retry connection" onClick={control.retryConnection}><RefreshCw size={17}/></button></div>}
     {open && <section className="opsPanel surface" aria-label="Water operations">
       <div className="opsTabs" role="tablist">
         {([["overview",Activity],["agents",Users],["supervisor",ShieldCheck],["configuration",Settings2]] as const).map(([name,Icon]) => <button key={name} role="tab" aria-selected={view===name} onClick={()=>setView(name)}><Icon size={16}/>{name}</button>)}
       </div>
       <div className="opsHeadline"><strong>{view === "agents" ? "Agent control" : view[0]!.toUpperCase()+view.slice(1)}</strong><span>{control.connected ? "Event stream connected" : "Reconnecting · history polled"}</span></div>
+      {!run && <div className="opsConnection"><AlertCircle size={18}/><p>{control.error || "Connecting to the local simulation service…"}</p><button onClick={control.retryConnection}><RefreshCw size={15}/>Retry connection</button></div>}
       {view === "overview" && <Overview control={control}/>}
       {view === "agents" && <Agents control={control}/>}
       {view === "supervisor" && <Supervisor control={control}/>}
@@ -143,6 +144,5 @@ export function Operations({control, pipes, setPipes, speed, setSpeed}: {control
       </div>
     </section>}
     {control.lastCommit && <div className="deliveryBanner surface" role="status"><CircleCheck size={16}/>Day {control.lastCommit.day} committed · executed routes</div>}
-    {!control.connected && run && <div className="connectionFlag"><Clock3 size={12}/>Event stream reconnecting</div>}
   </div>;
 }

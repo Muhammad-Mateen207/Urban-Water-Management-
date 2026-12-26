@@ -15,6 +15,7 @@ export function useRun(seed: number) {
   const [connected, setConnected] = useState(false);
   const [error, setError] = useState("");
   const [lastCommit, setLastCommit] = useState<RunEvent | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const idRef = useRef("");
   const cursor = useRef(0);
 
@@ -41,6 +42,7 @@ export function useRun(seed: number) {
     let socket: WebSocket | null = null;
     let timer: ReturnType<typeof setInterval> | undefined;
     let retry: ReturnType<typeof setTimeout> | undefined;
+    let startupRetry: ReturnType<typeof setTimeout> | undefined;
     let active = "";
     const connect = () => {
       if (cancelled || !active) return;
@@ -67,13 +69,17 @@ export function useRun(seed: number) {
         if (cancelled) return;
         cursor.current = initial.at(-1)?.sequence ?? 0;
         setEvents(initial.slice(-500));
+        setError("");
         connect();
         timer = setInterval(() => { void getEvents(active, cursor.current).then(items => receive(active, items)).catch(() => setConnected(false)); }, 2500);
-      } catch (e) { if (!cancelled) setError(e instanceof Error ? e.message : "Run unavailable"); }
+      } catch (e) { if (!cancelled) {
+        setError(e instanceof Error ? e.message : "Run unavailable");
+        startupRetry = setTimeout(() => setAttempt(value => value + 1), 5000);
+      } }
     };
     void start();
-    return () => { cancelled = true; socket?.close(); clearInterval(timer); clearTimeout(retry); };
-  }, [seed, refresh, receive]);
+    return () => { cancelled = true; socket?.close(); clearInterval(timer); clearTimeout(retry); clearTimeout(startupRetry); };
+  }, [seed, refresh, receive, attempt]);
 
   const act = async (command: () => Promise<Run>) => {
     setError("");
@@ -99,5 +105,6 @@ export function useRun(seed: number) {
       await refresh(run.run_id);
     } catch (e) { setError(e instanceof Error ? e.message : "Decision failed"); throw e; }
   };
-  return {run, snapshot, events, history, decisions, capabilities, connected, error, lastCommit, step, pause, reset, review};
+  return {run, snapshot, events, history, decisions, capabilities, connected, error, lastCommit, step, pause, reset, review,
+    retryConnection: () => { setError(""); setAttempt(value => value + 1); }};
 }

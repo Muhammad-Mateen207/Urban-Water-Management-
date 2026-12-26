@@ -61,3 +61,9 @@ Phase 2 uses a pure offline daily transition over immutable opening stocks. Inte
 - Use one supervisor gate for E1–E5. E1/E2 are labeled offline rules; E3–E5 are explicitly mock or live. A structured modification changes bounded policy terms and requires a new optimization and independent review. It never edits stock or a transfer directly. Keep pause as a gate on starting a new day; it does not cancel a provider request already in flight.
 - Add source structures on dedicated procedural utility blocks and a schematic pipe layer. The visible tanker vehicles follow only the committed road paths recorded by the daily model. Visual speed changes replay time only. Preserve the original household coordinates and camera controls.
 - Keep the browser as a single supervised run. Matched cohorts, exports and the fifteen ground-truth cases remain Phase 8. A failed or incomplete Free-tier live call retains its status and never becomes a mock result.
+
+## Phase 7 interface repair
+
+- Keep the existing `Canvas`, scene geometry, materials, lighting and camera implementation. Place view toggles and the run dock in the application header. Keep the overview collapsible and camera tools at the viewport edge; show the operations sheet only when requested.
+- A 404 from Phase 7 capabilities or run routes is reported as an outdated local server. The client retries startup every five seconds and offers an immediate Retry action. A missing route cannot be fixed in the browser: restart the loopback Uvicorn process so it loads the current FastAPI routes.
+- Keep execution status and provider mode visible in the dock. Only backend run/snapshot/events update the day and water state; the error toast and UI controls do not invent deliveries. Preserve the human approval gate.

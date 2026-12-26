@@ -24,8 +24,12 @@ export type Capabilities = z.infer<typeof capabilitiesSchema>;
 const root = "/api/v1";
 
 async function request(path: string, options?: RequestInit) {
-  const response = await fetch(root + path, { ...options, ...(options?.body ? {headers:{"Content-Type":"application/json"}} : {}) });
-  const body = await response.json();
+  const response = await fetch(root + path, { ...options, signal: options?.signal ?? AbortSignal.timeout(20000), ...(options?.body ? {headers:{"Content-Type":"application/json"}} : {}) });
+  const body = await response.json().catch(() => ({})) as {detail?: unknown};
+  if (response.status === 404 && path === "/config/capabilities")
+    throw new Error("The local API is running an older build. Restart the FastAPI server to load simulation routes.");
+  if (response.status === 404 && path.startsWith("/runs"))
+    throw new Error("The simulation route is unavailable on this server. Restart the FastAPI server.");
   if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : `API error ${response.status}`);
   return body;
 }

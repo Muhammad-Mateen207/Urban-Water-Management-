@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { Box, CircleHelp, Database, X } from "lucide-react";
+import { CircleHelp, Database, X } from "lucide-react";
 import "@fontsource-variable/manrope";
 import "./style.css";
 import { fetchSnapshot, type Snapshot } from "./api/snapshot";
@@ -50,11 +50,13 @@ function App() {
   }, [attempt]);
   const loading = <div className="message" role="status">Loading the 3D city…</div>;
   return <>
-    <header>
-      <img src="/water.svg" width="33" height="38" alt=""/>
-      <h1>Urban Water Intelligence</h1>
-      <span className="mode"><Box size={17}/>City operations</span>
-      <span className="source"><Database size={15}/>Synthetic data</span>
+    <header className="appHeader">
+      <div className="brand"><img src="/water.svg" width="33" height="38" alt=""/>
+        <div><span className="brandEyebrow">COASTAL CITY / OPERATIONS</span><h1>Urban Water Intelligence</h1></div>
+      </div>
+      <div id="view-slot" className="headerViews"/>
+      <div id="control-slot" className="headerControls"/>
+      <span className="source"><Database size={15}/>Synthetic model</span>
       <Guide/>
     </header>
     {error ? <div className="message" role="alert"><h2>City unavailable</h2><p>{error}</p>
