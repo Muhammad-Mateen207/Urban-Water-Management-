@@ -157,6 +157,8 @@ def test_request_and_token_budgets_stop_cleanly():
     assert limited["requests_used"] == 1
     with pytest.raises(ValueError, match="budget"):
         run_slice(env, state, MockProvider(), max_requests=13)
+    with pytest.raises(ValueError, match="budget"):
+        run_slice(env, state, MockProvider(), min_interval_seconds=-1)
     too_few_tokens = run_slice(env, state, MockProvider(), max_completion_tokens=449)
     assert too_few_tokens["error"] == "completion_budget_exhausted"
     assert too_few_tokens["requests_used"] == 0

@@ -38,7 +38,7 @@ class EvidenceBook:
         if tool == "population_summary":
             return self.population_summary()
         if tool == "source_summary":
-            return self.source_summary()
+            return self.source_summary(role)
         if tool == "cost_summary":
             return self.cost_summary()
         if tool == "verified_metrics" and self.review is not None:
@@ -64,11 +64,15 @@ class EvidenceBook:
                 "zones": {zone: sum(h.zone == zone for h in homes)
                           for zone in ("E-9", "F-11", "I-8")}}
 
-    def source_summary(self) -> dict:
+    def source_summary(self, role: str = "coordinator") -> dict:
         calendar = events(self.environment.city.seed, self.state.day + 1,
                           self.environment.scenario, self.environment.settings)
         sources = []
         for source in self.environment.settings.sources:
+            if role == "tanker" and source.kind != "tanker":
+                continue
+            if role == "community" and source.kind != "community":
+                continue
             sources.append({
                 "id": source.id, "kind": source.kind, "zones": source.zones,
                 "opening_l": self.stocks[source.id], "capacity_l": source.capacity,
@@ -82,6 +86,14 @@ class EvidenceBook:
                 "current_price_paisa_per_l":
                     (source.price * calendar.tanker_price_percent + 99) // 100
                     if source.kind == "tanker" else source.price,
+                "min_protected_reserve_l": source.reserve,
+                "max_protected_reserve_l": self.stocks[source.id],
+                "max_withdrawal_l": min(source.withdrawal_limit,
+                                        max(0, self.stocks[source.id] - source.reserve)),
+                "max_refill_l": min(source.refill_limit *
+                                    (calendar.storage_refill_percent if source.kind == "community"
+                                     else 100) // 100,
+                                    source.capacity - self.stocks[source.id]),
             })
         return {"evidence_id": EVIDENCE_IDS["source_summary"],
                 "day": calendar.day, "municipal_offer_l": calendar.offer_l,

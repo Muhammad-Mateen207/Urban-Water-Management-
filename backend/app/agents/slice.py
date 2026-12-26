@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+from time import monotonic, sleep
 
 from pydantic import ValidationError
 
@@ -70,9 +71,12 @@ def check_proposal(role: str, raw: str, context: dict, evidence: list[dict],
         source_evidence = next(item for item in evidence if item["evidence_id"] == "sources-v1")
         source = next((item for item in source_evidence["sources"]
                        if item["id"] == proposal.source_id and item["kind"] == "community"), None)
-        if (source is None or proposal.protected_reserve_l < source["reserve_l"] or
-                proposal.protected_reserve_l > source["opening_l"]):
-            raise ValueError("invalid_community_reserve")
+        if source is None:
+            raise ValueError("invalid_community_source")
+        if proposal.protected_reserve_l < source["reserve_l"]:
+            raise ValueError("community_reserve_below_configured")
+        if proposal.protected_reserve_l > source["opening_l"]:
+            raise ValueError("community_reserve_above_opening")
         if (proposal.proposed_withdrawal_l > min(source["withdrawal_limit_l"],
                 max(0, source["opening_l"] - proposal.protected_reserve_l)) or
                 proposal.proposed_refill_l > min(
@@ -88,9 +92,11 @@ def check_proposal(role: str, raw: str, context: dict, evidence: list[dict],
 
 def run_slice(environment: Environment, state: State, provider: RoleProvider,
               max_requests: int = 8, max_completion_tokens: int = 7200,
-              include_all: bool = False, review: Review | None = None) -> dict:
+              include_all: bool = False, review: Review | None = None,
+              min_interval_seconds: float = 0) -> dict:
     """Straight-line role exchange; no retry, approval, memory or commit."""
-    if not 1 <= max_requests <= 12 or max_completion_tokens < 1:
+    if (not 1 <= max_requests <= 12 or max_completion_tokens < 1 or
+            not 0 <= min_interval_seconds <= 60):
         raise ValueError("Invalid daily request or completion budget")
     if include_all and review is None:
         raise ValueError("Six-role slice requires an independent reviewed projection")
@@ -101,6 +107,7 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
     trace = {"phase": 5, "mode": provider.mode, "status": "incomplete",
              "context": context, "prompt_version": PROMPT_VERSION,
              "max_requests": max_requests, "requests_used": 0,
+             "min_interval_seconds": min_interval_seconds,
              "max_completion_tokens": max_completion_tokens,
              "reported_completion_tokens": 0, "messages": [], "calls": [],
              "error": None, "water_committed": False}
@@ -108,6 +115,7 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
         trace["status"] = "blocked"
         trace["error"] = "missing_free_plan_key"
         return trace
+    last_request_at = None
     for role in ALL_ROLES if include_all else SLICE_ROLES:
         if trace["requests_used"] >= max_requests:
             trace["error"] = "request_budget_exhausted"
@@ -128,6 +136,9 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
                   "Keep public_rationale under 200 characters and each task under 120 characters. "
                   "For tanker offers, use each operator's max_offer_l, slots and "
                   "current_price_paisa_per_l from the verified source evidence. "
+                  "For community proposals, choose a listed community source and keep the "
+                  "protected reserve between min_protected_reserve_l and "
+                  "max_protected_reserve_l; use max_withdrawal_l and max_refill_l. "
                   "Give only concise public rationale and evidence IDs. Do not give private reasoning. "
                   "Never claim to execute or approve water deliveries.")
         messages = [{"role": "system", "content": system},
@@ -141,6 +152,12 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
                 "provider_status": "pending", "cached": False,
                 "actual_cost_usd": None}
         trace["calls"].append(call)
+        wait_seconds = max(0, last_request_at + min_interval_seconds - monotonic()) if (
+            last_request_at is not None and provider.mode == "live") else 0
+        call["rate_limit_wait_ms"] = round(wait_seconds * 1000, 3)
+        if wait_seconds:
+            sleep(wait_seconds)
+        last_request_at = monotonic()
         trace["requests_used"] += 1
         try:
             response = provider.generate(role, messages)

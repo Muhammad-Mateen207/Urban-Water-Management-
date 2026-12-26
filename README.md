@@ -143,6 +143,8 @@ try {
 
 The CLI returns a nonzero status on missing credentials, quota, network, provider or schema failure. It never switches a failed live call to mock. The local JSON records role messages, verified evidence, prompt hashes, usage when supplied, provider status and the explicit mode; it contains no credential. Live cost is recorded as unknown unless the provider reports it. The [role and provider contract](data/provenance/agents-v1.md) describes the checks and current integration boundary.
 
+The [Phase 5 verification record](docs/phase5-verification.md) shows one completed live three-role exchange. The optional six-role live path remains incomplete: the Free-tier limit stopped one run, and later paced runs rejected an out-of-bounds community proposal. `--roles all` applies a 35-second minimum interval between live requests; every invalid or rate-limited run stops without applying water.
+
 ## Verify locally or in Windows CI
 
 ```powershell

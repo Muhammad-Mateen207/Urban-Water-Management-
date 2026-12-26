@@ -21,6 +21,7 @@ def main() -> int:
     parser.add_argument("--scenario", choices=SCENARIOS, default="moderate")
     parser.add_argument("--max-requests", type=int, default=8)
     parser.add_argument("--roles", choices=("first3", "all"), default="first3")
+    parser.add_argument("--min-interval-seconds", type=float)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if not 0 <= args.seed < 2**31:
@@ -37,9 +38,13 @@ def main() -> int:
     if args.roles == "all" and (review is None or not review.feasible):
         parser.error("Six-role fixture requires a feasible independently reviewed projection")
     try:
+        interval = (35 if args.mode == "live" and args.roles == "all" else 0)
+        if args.min_interval_seconds is not None:
+            interval = args.min_interval_seconds
         trace = run_slice(environment, state, provider,
                           max_requests=args.max_requests,
-                          include_all=args.roles == "all", review=review)
+                          include_all=args.roles == "all", review=review,
+                          min_interval_seconds=interval)
     except ValueError as error:
         parser.error(str(error))
     if solved is not None:
