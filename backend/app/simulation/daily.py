@@ -1,6 +1,7 @@
 """Pure offline daily transition. No operation here commits a live plan."""
 from collections import Counter
 from dataclasses import asdict, dataclass, replace
+from hashlib import sha256
 from random import Random
 
 from app.domain.water import Scenario, Settings, Transfer
@@ -36,6 +37,7 @@ def events(seed: int, day: int, scenario: Scenario, settings: Settings):
 class State:
     day: int
     stocks: tuple[tuple[str, int], ...]
+    context_id: str
 
 
 @dataclass
@@ -88,6 +90,8 @@ class Environment:
         if len(self.homes) != len(city.households) or self.sources.keys() & self.homes.keys():
             raise ValueError("Account IDs must be unique")
         self.municipal = next(s for s in settings.sources if s.kind == "municipal")
+        identity = (city.model_dump_json() + settings.model_dump_json() + scenario).encode()
+        self.context_id = sha256(identity).hexdigest()
         self.capacity = {s.id: s.capacity for s in settings.sources}
         self.capacity.update({h.id: h.storage_capacity_l for h in city.households})
         self.roads = Roads(city.households)
@@ -98,11 +102,12 @@ class Environment:
         stocks = {s.id: max(s.reserve, s.opening // 2) if self.scenario == "combined" else s.opening
                   for s in self.sources.values()}
         stocks.update({h.id: h.opening_stock_l for h in self.homes.values()})
-        return State(0, tuple(sorted(stocks.items())))
+        return State(0, tuple(sorted(stocks.items())), self.context_id)
 
     def step(self, state: State, transfers: tuple[Transfer, ...] = ()) -> Day:
         stock = dict(state.stocks)
-        if (state.day < 0 or len(stock) != len(state.stocks) or stock.keys() != self.capacity.keys()
+        if (state.context_id != self.context_id or state.day < 0 or
+                len(stock) != len(state.stocks) or stock.keys() != self.capacity.keys()
                 or any(type(v) is not int or not 0 <= v <= self.capacity[k] for k,v in stock.items())):
             raise ValueError("Invalid opening state")
         calendar = events(self.city.seed, state.day + 1, self.scenario, self.settings)
@@ -192,5 +197,6 @@ class Environment:
         system = replace(totals, transfer_in=0, transfer_out=0)
         if system.residual():
             raise ArithmeticError("Unbalanced system")
-        return Day(State(calendar.day, tuple(sorted(stock.items()))), calendar, ledger, system,
+        return Day(State(calendar.day, tuple(sorted(stock.items())), self.context_id),
+                   calendar, ledger, system,
                    outcomes, tuple(transfers), dict(revenue), dict(operating), routes)

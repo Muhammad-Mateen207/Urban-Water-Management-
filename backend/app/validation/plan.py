@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from app.domain.water import Transfer
-from app.optimization.allocation import Plan, plan_id
+from app.optimization.allocation import Plan, plan_id, state_hash
 from app.simulation.daily import Day, Environment, State, events
 
 
@@ -17,15 +17,22 @@ class Review:
 def zero_delivery_fallback(environment: Environment, state: State) -> Plan:
     """An explicitly marked logistics fallback, still subject to later approval."""
     moves: tuple[Transfer, ...] = ()
-    return Plan(plan_id=plan_id(environment.city.run_id, state.day, moves),
+    fingerprint = state_hash(state)
+    return Plan(plan_id=plan_id(environment.city.run_id, state.day, moves, fingerprint),
                 run_id=environment.city.run_id, expected_day=state.day,
+                expected_state_hash=fingerprint,
                 transfers=moves, solver_status="FALLBACK")
 
 
 def validate(environment: Environment, state: State, plan: Plan) -> Review:
+    if state.context_id != environment.context_id:
+        return Review(False, "State belongs to another environment", None)
     if plan.run_id != environment.city.run_id or plan.expected_day != state.day:
         return Review(False, "Stale run or day", None)
-    if plan.plan_id != plan_id(plan.run_id, plan.expected_day, plan.transfers):
+    if plan.expected_state_hash != state_hash(state):
+        return Review(False, "Opening state changed", None)
+    if plan.plan_id != plan_id(plan.run_id, plan.expected_day, plan.transfers,
+                               plan.expected_state_hash):
         return Review(False, "Plan contents do not match ID", None)
     opening = dict(state.stocks)
     if (len(opening) != len(state.stocks) or opening.keys() != environment.capacity.keys()

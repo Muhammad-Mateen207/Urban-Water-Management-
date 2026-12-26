@@ -31,3 +31,10 @@ Phase 3 defines E1 as a fixed 75 L municipal quota in household ID order and E2 
 Phase 4 uses pinned OR-Tools CP-SAT with integer quantities, explicit time limit and reported status/bound. Objective weights derive from bounded inputs so essential consumption precedes first-half household access and cost. An independent validator recalculates transfer and ledger feasibility before any projected metrics. The public plan remains a candidate for a later review gate. See [optimization-v1](../data/provenance/optimization-v1.md).
 
 Phase 2 uses a pure offline daily transition over immutable opening stocks. Integer litres and paisa give exact balance checks. All refills are internal municipal transfers. Household consumption occurs after delivery and within-day storage checks. The reproducible fixture and synthetic logistics assumptions are documented in data/provenance/water-v1.md.
+
+## Phase 2–4 audit decisions
+
+- Bind `State` to the exact synthetic city, resource settings and scenario through a context hash. The day transition, optimizer and reviewer reject state from another environment, even when account IDs coincide.
+- Bind a candidate plan to its opening day and stock fingerprint. The independent reviewer rejects same-day opening-stock changes. This is an offline stale-plan guard; a persisted versioned approval and exactly-once commit remain Phase 6 work.
+- Reject malformed opening balances before CP-SAT model construction. Preserve integer-litre and paisa units and explicit solver status.
+- Publish the small synthetic pilot as verification evidence with full local raw records and committed per-run summaries. Do not use it for a superiority or city measurement claim. Mark government policy controls and ancillary objective coverage as partial in the [audit](phase2-4-audit.md).

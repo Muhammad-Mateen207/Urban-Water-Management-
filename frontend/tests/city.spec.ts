@@ -19,6 +19,9 @@ test("city opens with locally served assets and a synthetic population", async (
   await openMap(page);
   await expect(page.locator(".stats strong")).toHaveText(["100", String(data.households.reduce((n,h) => n+h.occupants,0))]);
   await expect(page.locator(".zone")).toHaveCount(3);
+  await button(page, "City guide").click();
+  await expect(page.getByRole("dialog")).toContainText("synthetic Day 0 snapshot");
+  await button(page, "Close guide").click();
   await expect(page.locator(".location").first()).toContainText("Coastal City");
   for (const [zone, count] of [["E-9", 34], ["F-11", 33], ["I-8", 33]] as const) {
     await button(page, "Focus " + zone).click();

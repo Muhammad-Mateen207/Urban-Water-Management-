@@ -103,7 +103,17 @@ try {
 }
 ```
 
-The [model and validator assumptions](data/provenance/optimization-v1.md) describe hard constraints and objective priorities.
+The [model and validator assumptions](data/provenance/optimization-v1.md) describe hard constraints and objective priorities. The plan remains a projection and is not applied to the city.
+
+## Phase 2–4 audit
+
+The [technical audit](docs/phase2-4-audit.md) records the requirement matrix, actual tests, defects, six-scenario E1/E2 pilot cohort and optimizer reviews. Reproduce its offline cohort from the repository root:
+
+```powershell
+.\backend\.venv\Scripts\python.exe scripts\audit_phase2_4.py
+```
+
+The command writes raw run records and a provenance manifest under ignored `experiments/outputs/phase2-4-audit/`. Committed per-run summaries are [baselines](docs/audit-phase2-4-baselines.csv) and [optimizer reviews](docs/audit-phase2-4-optimizer.csv). These are synthetic pilot observations, not final research comparisons. The city currently shows the backend's Day 0 snapshot; daily outcomes and allocation candidates are available through the offline commands above.
 
 ## Verify locally or in Windows CI
 
@@ -139,4 +149,4 @@ npm.cmd --prefix frontend run test:e2e
 
 Keep credentials out of the browser, Git and logs. **Paid API budget is zero.** Leave the template blank. No inference occurs during setup or verification. Keep unpublished runs backed up separately because Git ignores their contents.
 
-See the [Phase 1 acceptance checklist](docs/progress.md#phase-1-acceptance-checklist). Phase 2 requires separate authorization.
+See the [Phase 2–4 audit and readiness decision](docs/phase2-4-audit.md). Later phases require separate authorization.

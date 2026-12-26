@@ -23,6 +23,7 @@ class Plan(Record):
     plan_id: str
     run_id: str
     expected_day: int = Field(ge=0)
+    expected_state_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
     transfers: tuple[Transfer, ...]
     solver_status: Literal["OPTIMAL", "FEASIBLE", "FALLBACK"]
 
@@ -35,8 +36,16 @@ class SolveResult(Record):
     wall_time_seconds: float
 
 
-def plan_id(run_id: str, day: int, moves: tuple[Transfer, ...]) -> str:
-    content = f"{run_id}/{day}/" + "|".join(
+def state_hash(state: State) -> str:
+    content = f"{state.context_id}/{state.day}/" + "|".join(
+        f"{key}:{value}" for key, value in sorted(state.stocks)
+    )
+    return sha256(content.encode()).hexdigest()
+
+
+def plan_id(run_id: str, day: int, moves: tuple[Transfer, ...],
+            expected_state_hash: str) -> str:
+    content = f"{run_id}/{day}/{expected_state_hash}/" + "|".join(
         f"{m.source}>{m.destination}:{m.litres}:{m.loss_l}:{m.slot}" for m in moves
     )
     return sha256(content.encode()).hexdigest()[:24]
@@ -44,8 +53,11 @@ def plan_id(run_id: str, day: int, moves: tuple[Transfer, ...]) -> str:
 
 def optimize(environment: Environment, state: State, policy: Policy = Policy()) -> SolveResult:
     opening = dict(state.stocks)
-    if opening.keys() != environment.capacity.keys():
-        raise ValueError("State accounts differ from the city")
+    if (state.context_id != environment.context_id or state.day < 0 or
+            len(opening) != len(state.stocks) or opening.keys() != environment.capacity.keys() or
+            any(type(value) is not int or not 0 <= value <= environment.capacity[key]
+                for key, value in opening.items())):
+        raise ValueError("Invalid opening state for this city")
     calendar = events(environment.city.seed, state.day + 1,
                       environment.scenario, environment.settings)
     municipality = environment.municipal
@@ -179,8 +191,10 @@ def optimize(environment: Environment, state: State, policy: Policy = Policy()) 
                     moves.append(Transfer(source=source.id, destination=home.id,
                                           litres=solver.value(var), slot=slot))
     schedule = tuple(moves)
-    plan = Plan(plan_id=plan_id(environment.city.run_id, state.day, schedule),
+    fingerprint = state_hash(state)
+    plan = Plan(plan_id=plan_id(environment.city.run_id, state.day, schedule, fingerprint),
                 run_id=environment.city.run_id, expected_day=state.day,
+                expected_state_hash=fingerprint,
                 transfers=schedule, solver_status=label)
     return SolveResult(status=label, plan=plan, objective=solver.objective_value,
                        best_bound=solver.best_objective_bound,

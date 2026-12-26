@@ -6,7 +6,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.domain.water import Settings, Source, Transfer, defaults
-from app.optimization.allocation import Plan, Policy, optimize, plan_id
+from app.optimization.allocation import Plan, Policy, optimize, plan_id, state_hash
 from app.research.metrics import measure
 from app.simulation.city import generate_snapshot
 from app.simulation.daily import Environment
@@ -106,21 +106,30 @@ def test_stale_invalid_and_fabricated_plans_rejected():
     assert solved.plan is not None
     plan = solved.plan
     assert not validate(env, replace(state, day=1), plan).feasible
+    changed = dict(state.stocks)
+    changed["M1"] -= 1
+    altered_state = replace(state, stocks=tuple(sorted(changed.items())))
+    assert validate(env, altered_state, plan).reason == "Opening state changed"
     assert not validate(env, state, plan.model_copy(update={"plan_id": "fabricated"})).feasible
     bad = (Transfer(source="M1", destination="HH-999", litres=1),)
-    invalid = Plan(plan_id=plan_id(plan.run_id, state.day, bad), run_id=plan.run_id,
-                   expected_day=state.day, transfers=bad, solver_status="FEASIBLE")
+    fingerprint = state_hash(state)
+    invalid = Plan(plan_id=plan_id(plan.run_id, state.day, bad, fingerprint), run_id=plan.run_id,
+                   expected_day=state.day, expected_state_hash=fingerprint,
+                   transfers=bad, solver_status="FEASIBLE")
     assert not validate(env, state, invalid).feasible
     with pytest.raises(ValidationError):
         Plan.model_validate(plan.model_dump() | {"unknown": "field"})
     too_much = (Transfer(source="M1", destination="HH-001", litres=4),)
-    candidate = Plan(plan_id=plan_id(plan.run_id, 0, too_much), run_id=plan.run_id,
-                     expected_day=0, transfers=too_much, solver_status="FEASIBLE")
+    candidate = Plan(plan_id=plan_id(plan.run_id, 0, too_much, fingerprint), run_id=plan.run_id,
+                     expected_day=0, expected_state_hash=fingerprint,
+                     transfers=too_much, solver_status="FEASIBLE")
     assert not validate(env, state, candidate).feasible
     tight, tight_state = tiny(budget=4)
     costly = (Transfer(source="M1", destination="HH-001", litres=3),)
-    candidate = Plan(plan_id=plan_id(tight.city.run_id, 0, costly),
+    tight_hash = state_hash(tight_state)
+    candidate = Plan(plan_id=plan_id(tight.city.run_id, 0, costly, tight_hash),
                      run_id=tight.city.run_id, expected_day=0,
+                     expected_state_hash=tight_hash,
                      transfers=costly, solver_status="FEASIBLE")
     assert not validate(tight, tight_state, candidate).feasible
 
@@ -131,9 +140,35 @@ def test_tanker_slots_and_route_validator():
     state = env.initial()
     moves = (Transfer(source="V1", destination="HH-001", litres=10, slot=2),
              Transfer(source="V1", destination="HH-003", litres=10, slot=1))
-    plan = Plan(plan_id=plan_id(city.run_id, 0, moves), run_id=city.run_id,
-                expected_day=0, transfers=moves, solver_status="FEASIBLE")
+    fingerprint = state_hash(state)
+    plan = Plan(plan_id=plan_id(city.run_id, 0, moves, fingerprint), run_id=city.run_id,
+                expected_day=0, expected_state_hash=fingerprint,
+                transfers=moves, solver_status="FEASIBLE")
     assert not validate(env, state, plan).feasible
+
+
+def test_optimizer_and_review_reject_foreign_state():
+    first, state = tiny()
+    second, _ = tiny(municipal_l=4)
+    with pytest.raises(ValueError, match="Invalid opening state"):
+        optimize(second, state)
+    plan = optimize(first, state).plan
+    assert plan is not None
+    assert validate(second, state, plan).reason == "State belongs to another environment"
+
+
+@pytest.mark.parametrize("stocks", (
+    (("M1", -1),),
+    (("M1", 101),),
+    (("M1", True),),
+))
+def test_optimizer_rejects_malformed_opening_balances(stocks):
+    env, state = tiny()
+    changed = dict(state.stocks)
+    changed.update(stocks)
+    invalid = replace(state, stocks=tuple(sorted(changed.items())))
+    with pytest.raises(ValueError, match="Invalid opening state"):
+        optimize(env, invalid)
 
 
 def test_solver_assigns_bounded_tanker_trips():
@@ -163,6 +198,29 @@ def test_solver_assigns_bounded_tanker_trips():
     assert far_plan is not None
     assert all(move.destination == "HH-001" for move in far_plan.transfers
                if move.source == "V1")
+
+
+def test_zero_resource_solver_has_honest_metrics():
+    from app.research.metrics import measure
+    city = generate_snapshot(42, {"E-9": 34, "F-11": 33, "I-8": 33})
+    city = city.model_copy(update={"households": tuple(
+        home.model_copy(update={"opening_stock_l": 0, "water_budget_paisa": 0})
+        for home in city.households)})
+    municipal = Source(id="M1", kind="municipal", zones=("E-9", "F-11", "I-8"),
+                       capacity=1, opening=0, refill_limit=0,
+                       withdrawal_limit=0, price=1)
+    env = Environment(city, Settings(sources=(municipal,), external_offer_l=0))
+    state = env.initial()
+    solution = optimize(env, state)
+    assert solution.status == "OPTIMAL" and solution.plan is not None
+    assert solution.plan.transfers == ()
+    review = validate(env, state, solution.plan)
+    assert review.feasible and review.projected is not None
+    metrics = measure(env, review.projected)
+    assert metrics.unmet_l == metrics.essential_demand_l
+    assert metrics.access_gini is None
+    assert metrics.tanker_efficiency is None
+    assert metrics.community_use_fraction is None
 
 
 @pytest.mark.parametrize("scenario", ("normal", "severe", "price-shock", "combined"))

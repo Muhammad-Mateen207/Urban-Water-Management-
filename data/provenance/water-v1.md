@@ -24,4 +24,4 @@ Normal outage probability is 3%. Moderate shortage sets supply to 75% of normal.
 
 For each account, opening plus external inflow plus usable transfers in equals closing plus usable transfers out plus consumption plus losses plus explicit external outflow. Water-v1 has no export boundary flows, so outflow is zero. Summing the accounts cancels internal transfers. Retained stock and unadmitted external offers are separate from physical losses.
 
-The offline entry point accepts a prescribed schedule for arithmetic testing. The public city shows its initial snapshot. Policy selection, live approval and execution are later phase gates.
+The offline entry point accepts a prescribed schedule for arithmetic testing. State includes a fingerprint of its city, source settings and scenario; a transition rejects a state from another environment, even when account IDs match. The public city shows its initial snapshot. Policy selection, live approval and execution are later phase gates.

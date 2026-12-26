@@ -102,9 +102,10 @@ def test_finance_pipe_and_source_capacity_edges():
     h = env.homes["HH-001"].model_copy(update={"water_budget_paisa": 80})
     city = env.city.model_copy(update={"households": (h, *env.city.households[1:])})
     priced = Environment(city, env.settings)
-    assert priced.step(state,(move("V1",h.id,10,slot=1),)).households[h.id].remaining_budget_paisa == 0
+    priced_state = priced.initial()
+    assert priced.step(priced_state,(move("V1",h.id,10,slot=1),)).households[h.id].remaining_budget_paisa == 0
     with pytest.raises(ValueError, match="budget"):
-        priced.step(state,(move("V1",h.id,11,slot=1),))
+        priced.step(priced_state,(move("V1",h.id,11,slot=1),))
 
 
 def test_daily_shocks_and_routes():
@@ -121,8 +122,10 @@ def test_daily_shocks_and_routes():
     assert events(42, outage_day, "normal", env.settings).outage
     with pytest.raises(ValueError,match="outage"):
         env.step(replace(state, day=outage_day-1),(move("M1","C1",1),))
-    assert environment("price-shock").step(state,(move("V1","HH-001",1,slot=1),)).revenue_paisa["V1"] == 11
-    assert environment("storage").step(state,(move("M1","C1",3000),)).ledger["C1"].closing == 5000
+    price_shock = environment("price-shock")
+    assert price_shock.step(price_shock.initial(),(move("V1","HH-001",1,slot=1),)).revenue_paisa["V1"] == 11
+    storage = environment("storage")
+    assert storage.step(storage.initial(),(move("M1","C1",3000),)).ledger["C1"].closing == 5000
     assert dict(environment("combined").initial().stocks)["V1"] == 750
 
 
@@ -148,3 +151,40 @@ def test_published_cli_fixture_replays_in_fresh_processes():
     assert days[0]["system"] == dict(opening=52337, external=17280, transfer_in=0,
                                      transfer_out=0, closing=51531, consumed=18076,
                                      loss=10, outflow=0)
+
+
+def test_state_cannot_cross_seed_or_scenario():
+    original = environment()
+    state = original.initial()
+    other_city = generate_snapshot(43, {"E-9": 34, "F-11": 33, "I-8": 33})
+    other_seed = Environment(other_city, original.settings)
+    other_scenario = environment("severe")
+    for other in (other_seed, other_scenario):
+        with pytest.raises(ValueError, match="Invalid opening state"):
+            other.step(state)
+    assert original.step(state).state.context_id == original.context_id
+
+
+def test_zero_supply_zero_stock_and_full_household_store():
+    from app.domain.water import Source
+    city = generate_snapshot(42, {"E-9": 34, "F-11": 33, "I-8": 33})
+    empty_homes = tuple(home.model_copy(update={"opening_stock_l": 0})
+                        for home in city.households)
+    city = city.model_copy(update={"households": empty_homes})
+    municipal = Source(id="M1", kind="municipal", zones=("E-9", "F-11", "I-8"),
+                       capacity=100, opening=0, refill_limit=0,
+                       withdrawal_limit=100, price=1)
+    env = Environment(city, Settings(sources=(municipal,), external_offer_l=0))
+    start = env.initial()
+    day = env.step(start)
+    assert day.system.opening == day.system.external == day.system.closing == 0
+    assert all(out.consumed_l == 0 and out.unmet_l == out.demand_l
+               for out in day.households.values())
+    assert day.system.residual() == 0
+    home = city.households[0]
+    full = dict(start.stocks)
+    full["M1"] = 100
+    full[home.id] = home.storage_capacity_l
+    full_state = replace(start, stocks=tuple(sorted(full.items())))
+    with pytest.raises(ValueError, match="capacity"):
+        env.step(full_state, (move("M1", home.id, 1),))
