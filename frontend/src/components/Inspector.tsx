@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, ChevronRight, Crosshair, Droplets, House, MapPin, Search, Users, X } from "lucide-react";
 import { zones, type Household, type Snapshot, type Zone } from "../api/snapshot";
 import { accents } from "../city/model";
+import type { RunSnapshot } from "../api/runs";
 
 interface Props {
   data: Snapshot;
@@ -9,13 +10,15 @@ interface Props {
   choose: (home: Household | null) => void;
   focus: (homes: Household[]) => void;
   close: () => void;
+  current?: RunSnapshot | null;
 }
 
 export function Dot({ zone }: {zone: Zone}) {
   return <span className="dot" style={{ backgroundColor: accents[zone] }} />;
 }
 
-function Details({ home, focus }: {home: Household; focus: Props["focus"]}) {
+function Details({ home, focus, current }: {home: Household; focus: Props["focus"]; current: RunSnapshot | null | undefined}) {
+  const water = current?.household_state.find(item => item.id === home.id);
   return <div className="details">
     <h2>{home.id}</h2>
     <p className="location"><Dot zone={home.zone} />{home.zone}</p>
@@ -26,14 +29,20 @@ function Details({ home, focus }: {home: Household; focus: Props["focus"]}) {
       <dt>Daily water budget</dt><dd>PKR {home.water_budget_paisa / 100}</dd>
       <dt>Daily need per person</dt><dd>{home.essential_l_per_person} L</dd>
     </dl>
-    <div className="stock"><Droplets size={17} />Opening storage</div>
-    <strong>{home.opening_stock_l} L</strong> <span>of {home.storage_capacity_l} L</span>
-    <progress aria-label="Opening storage" max={home.storage_capacity_l} value={home.opening_stock_l} />
+    <div className="stock"><Droplets size={17} />{current?.day ? "Current storage" : "Opening storage"}</div>
+    <strong>{water?.current_stock_l ?? home.opening_stock_l} L</strong> <span>of {home.storage_capacity_l} L</span>
+    <progress aria-label={current?.day ? "Current storage" : "Opening storage"} max={home.storage_capacity_l} value={water?.current_stock_l ?? home.opening_stock_l} />
+    {water?.outcome && <div className="waterOutcome">
+      <strong>Day {current?.day} · {water.satisfaction}</strong>
+      <span>Essential need {water.essential_demand_l} L · consumed {water.outcome.consumed_l} L · unmet {water.outcome.unmet_l} L</span>
+      <span>Delivered {water.outcome.delivered_l} L · spent PKR {(water.outcome.spent_paisa / 100).toFixed(2)}</span>
+      <span>Received: {Object.entries(water.received_by_source_l).map(([source, litres]) => `${source} ${litres} L`).join(", ") || "none"}</span>
+    </div>}
     <button className="primary" onClick={() => focus([home])}><Crosshair size={17} />Focus on house</button>
   </div>;
 }
 
-export function Inspector({ data, selected, choose, focus, close }: Props) {
+export function Inspector({ data, selected, choose, focus, close, current }: Props) {
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState(false);
   const matches = data.households.filter(h => h.id.includes(query.trim().toUpperCase()));
@@ -68,7 +77,7 @@ export function Inspector({ data, selected, choose, focus, close }: Props) {
           : <h2>City overview</h2>}
         <button aria-label="Hide panel" className="icon" onClick={close}><X size={17}/></button>
       </div>
-      {selected ? <Details home={selected} focus={focus}/> : <>
+      {selected ? <Details home={selected} focus={focus} current={current}/> : <>
         <p className="location"><MapPin size={15}/>Coastal City</p>
         <div className="stats">
           <div><House size={18}/><strong>{data.households.length}</strong><span>Households</span></div>
@@ -81,7 +90,7 @@ export function Inspector({ data, selected, choose, focus, close }: Props) {
             <Dot zone={zone}/>{zone}<span>{homes.length}</span><ChevronRight size={15}/>
           </button>;
         })}
-        <div className="meta">Initial snapshot <span>Seed {data.seed}</span></div>
+        <div className="meta">{current?.day ? `Executed day ${current.day}` : "Initial snapshot"} <span>Seed {data.seed}</span></div>
       </>}
     </section>
   </aside>;

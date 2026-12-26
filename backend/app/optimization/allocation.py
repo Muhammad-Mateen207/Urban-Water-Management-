@@ -29,7 +29,7 @@ class Plan(Record):
     expected_day: int = Field(ge=0)
     expected_state_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
     transfers: tuple[Transfer, ...]
-    solver_status: Literal["OPTIMAL", "FEASIBLE", "FALLBACK"]
+    solver_status: Literal["OPTIMAL", "FEASIBLE", "FALLBACK", "RULES"]
 
 
 class SolveResult(Record):

@@ -1,12 +1,14 @@
 # Urban Water Intelligence
 
-**Phase 5 · AI role communication slice and interactive 3D city** | Agent Based Modelling, UET Lahore
+**Phase 7 · Supervised interactive 3D simulator** | Agent Based Modelling, UET Lahore
 
 *An Agentic AI-Based Framework for Equitable and Adaptive Urban Water Distribution Under Scarcity*
 
-Can supervised coordination improve essential water access and affordability during shortages? The planned simulator combines a fully 3D browser city, 100 persistent synthetic households and six AI roles. All comparisons require observed results. Nothing here connects to municipal infrastructure.
+Can supervised coordination improve essential water access and affordability during shortages? The simulator combines a fully 3D browser city, 100 persistent synthetic households, six AI roles and an independently validated daily water model. All comparisons require observed results. Nothing here connects to municipal infrastructure.
 
-**Explore the initial state.** FastAPI generates a seeded synthetic population across E-9, F-11 and I-8. The React Three Fiber client displays 100 selectable homes across 50 residential blocks, four parks, two school campuses and a six-building office district in Coastal City. The city displays the read-only Day 0 population. The commands below run the offline daily model, E1/E2 policies and constrained allocation candidate.
+**Run a supervised day.** FastAPI owns a seeded synthetic population across E-9, F-11 and I-8, current stocks, plans and decisions. The React Three Fiber city displays 100 selectable homes, source structures, pipes and tanker routes in Coastal City. Open **Operations** to step a day, inspect role messages, review a feasible candidate and explicitly approve its execution. The map and metrics update from committed backend results.
+
+![Phase 7 city after one supervised synthetic day](docs/phase7-executed.png)
 
 ![Phase 1 city explorer with all three synthetic zones](docs/city-phase1.png)
 
@@ -49,12 +51,15 @@ npm.cmd --prefix frontend run build
 
 Open [the city](http://127.0.0.1:8000/) or [a different seed](http://127.0.0.1:8000/?seed=17). Stop the server with Ctrl+C. For development, keep the API running and use `npm.cmd --prefix frontend run dev` in a second terminal. The [Vite client](http://127.0.0.1:5173/) proxies the API locally.
 
-- Click a house to inspect residents, income, budget, essential requirement and opening storage. Search an ID such as HH-027 to center the camera. On smaller screens, open City overview to search.
+- Click a house to inspect residents, income, budget, essential requirement, current storage and, after execution, delivered, consumed, unmet and spent amounts. Search an ID such as HH-027 to center the camera. On smaller screens, open City overview to search.
 - Drag to orbit, right-drag to pan and scroll to zoom. Use one finger to rotate or two to pan and pinch. On the focused map, use Q/E, arrow keys, +/− and Home.
-- Select a zone to focus. Top view and the label toggle give unobstructed access to roofs. Colors identify zones. There are no water satisfaction measurements at initialization.
+- Select a zone to focus. Top view and the label toggle give unobstructed access to roofs. Colors identify zones. After an approved day, rings indicate actual essential-demand status: green satisfied, amber partial and red unmet. Day 0 has no satisfaction outcome.
 - Selecting E-9, F-11 or I-8 outlines the houses in that zone and shows the count on the map. Clear the highlight with the close button.
 - For a demonstration, choose **Golden hour**, then **Auto orbit** above the compass. Drag on the map or press **Pause orbit** to take control. Search for `HH-027` to approach the house from the street. **Daylight** restores the original lighting and **Reset view** returns to the city.
 - The lighting presets, rooftop fittings, parked vehicles and shoreline are illustrative. Changing the lighting or moving the camera leaves the snapshot unchanged.
+- **Operations → Overview** shows executed metrics, zone outcomes and current source stocks. **Agents** shows six role profiles, progressive public messages, negotiation, provider status and archived candidates. **Supervisor** shows the current plan, validator result, critique and recorded decisions. Approve to commit once, or reject/modify with a reason; a modification sets bounded policy terms for re-optimization of the same day.
+- **Step day** prepares one candidate and leaves all stocks unchanged until an explicit approval. **Pause** blocks starting another day; **Resume** allows it. **Configuration** starts a fresh run with a chosen seed, scenario and E1–E5 arm. E1/E2 use offline rules; E3–E5 can use mock or explicitly selected Groq Free-tier calls when the server has a key. No live call happens by default. Requests and revisions are capped. Visual speed changes only route replay timing.
+- A committed event starts tanker route replay from the executed route record. Source structures can be selected to inspect their current stock, reserve and price. The pipe overlay is a schematic of the fictional network; it is not measured infrastructure. Reloading reconnects to the durable run and audit history.
 - Check [health](http://127.0.0.1:8000/api/v1/health) or read the [snapshot](http://127.0.0.1:8000/api/v1/snapshot). The optional seed is an integer from 0 through 2147483647, default 42. See [input assumptions](data/provenance/city-v1.md).
 
 ## Replay the Phase 2 daily water model
@@ -113,11 +118,11 @@ The [technical audit](docs/phase2-4-audit.md) records the requirement matrix, ac
 .\backend\.venv\Scripts\python.exe scripts\audit_phase2_4.py
 ```
 
-The command writes raw run records and a provenance manifest under ignored `experiments/outputs/phase2-4-audit/`. Committed per-run summaries are [baselines](docs/audit-phase2-4-baselines.csv) and [optimizer reviews](docs/audit-phase2-4-optimizer.csv). These are synthetic pilot observations, not final research comparisons. The city currently shows the backend's Day 0 snapshot; daily outcomes and allocation candidates are available through the offline commands above.
+The command writes raw run records and a provenance manifest under ignored `experiments/outputs/phase2-4-audit/`. Committed per-run summaries are [baselines](docs/audit-phase2-4-baselines.csv) and [optimizer reviews](docs/audit-phase2-4-optimizer.csv). These are synthetic pilot observations, not final research comparisons. The city also offers a single-run supervised interface; matched cohort experiments remain Phase 8.
 
 ## Run the Phase 5 role slice
 
-The backend has six separate role contracts. The first three exchange structured coordinator, household and tanker messages; `--roles all` also exercises government, community storage and fairness roles against an independently reviewed projected plan. Both commands produce proposals only. They do not approve or execute water allocations, and the 3D city still shows Day 0.
+The backend has six separate role contracts. The first three exchange structured coordinator, household and tanker messages; `--roles all` also exercises government, community storage and fairness roles against an independently reviewed projected plan. Both commands produce proposals only. They do not approve or execute water allocations. The browser now has a separate supervisor gate for executing a single run.
 
 For an offline fixture run, from the repository root:
 
@@ -172,7 +177,7 @@ $executed = Invoke-RestMethod -Uri "$apiBase/runs/$($run.run_id)/days/$($result.
 $events = Invoke-RestMethod -Uri "$apiBase/runs/$($run.run_id)/events?after=0"
 ```
 
-Create a new run for reset. Use `"arm":"E3"` for one model decision maker, `"arm":"E4"` for one six-role round, or `"arm":"E5"` for bounded critic revisions. To opt into Groq Free-tier calls, set `"mode":"live"` only after checking your account is on the Free plan and the private environment key is present. There is no automatic approval or paid fallback. Local SQLite run files are ignored under `experiments/outputs`. The 3D explorer remains read-only at this gate. See [workflow provenance](data/provenance/workflow-v1.md) for policy limits and [Phase 6 verification](docs/phase6-verification.md) for observed results.
+Use `"arm":"E3"` for one model decision maker, `"arm":"E4"` for one six-role round, or `"arm":"E5"` for bounded critic revisions. E1/E2 require `"mode":"offline"`. To opt into Groq Free-tier calls, set `"mode":"live"` only after checking your account is on the Free plan and the private environment key is present. There is no automatic approval or paid fallback. Local SQLite run files are ignored under `experiments/outputs`. The same workflow is now accessible from the city. See [workflow provenance](data/provenance/workflow-v1.md), [Phase 6 verification](docs/phase6-verification.md) and [Phase 7 verification](docs/phase7-verification.md).
 
 ## Verify locally or in Windows CI
 
@@ -201,11 +206,11 @@ npm.cmd --prefix frontend run test:e2e
 | [Architecture](docs/architecture.md) and [data dictionary](docs/data_dictionary.md) | Planned responsibilities, approval boundary, units and contracts |
 | [Research protocol](docs/experiment_protocol.md) | Matched comparisons, outcomes and evidence requirements |
 | [Defaults](backend/app/defaults.toml) and [.env.example](.env.example) | Local-only settings and empty backend placeholders |
-| `backend/app`, `frontend/src` | Snapshot API, synthetic generator, React explorer and procedural geometry |
+| `backend/app`, `frontend/src` | Run API, daily model, supervisor gate, React city and procedural geometry |
 | `data/{synthetic,provenance}`, `experiments/{configs,outputs,analysis}` | Future labeled inputs, frozen configurations and local results |
 | `backend/tests`, `frontend/tests`, `tests` | API, compile-time, browser and cross-repository checks |
 | [Decisions](docs/decisions.md), [progress](docs/progress.md), [verification record](docs/verification.md) | Rationale, next gate, commands and files |
 
-Keep credentials out of the browser, Git and logs. **Paid API budget is zero.** Leave the template blank. No inference occurs during setup or verification. Keep unpublished runs backed up separately because Git ignores their contents.
+Keep credentials out of the browser, Git and logs. **Paid API budget is zero.** Leave the template blank. The documented verifier uses only offline and mock modes; live inference requires explicit selection. Keep unpublished runs backed up separately because Git ignores their contents.
 
 See the [Phase 2–4 audit](docs/phase2-4-audit.md) and [Phase 5 progress](docs/progress.md#phase-5--ai-communication-slice). Later phases require separate authorization.

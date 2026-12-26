@@ -3,6 +3,7 @@
 from hashlib import sha256
 import json
 from time import monotonic, sleep
+from typing import Callable
 
 from pydantic import ValidationError
 
@@ -97,7 +98,8 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
               roles: tuple[str, ...] | None = None,
               prior_messages: tuple[dict, ...] = (),
               review_feedback: str = "",
-              prior_outcome: dict | None = None) -> dict:
+              prior_outcome: dict | None = None,
+              on_event: Callable[[str, dict], None] | None = None) -> dict:
     """Straight-line role exchange; no retry, approval, memory or commit."""
     if (not 1 <= max_requests <= 12 or max_completion_tokens < 1 or
             not 0 <= min_interval_seconds <= 60):
@@ -124,6 +126,16 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
         trace["status"] = "blocked"
         trace["error"] = "missing_free_plan_key"
         return trace
+    def publish(call: dict, message: dict | None = None) -> None:
+        if on_event is not None:
+            on_event("agent_call", call.copy())
+            if message is not None:
+                on_event("role_message", message.copy())
+
+    def latest(role_name: str) -> dict | None:
+        return next((item for item in reversed(trace["messages"])
+                     if item["from_role"] == role_name), None)
+
     last_request_at = None
     for role in selected:
         if trace["requests_used"] >= max_requests:
@@ -134,9 +146,14 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
             break
         profile = PROFILES[role]
         evidence = [book.read(role, tool) for tool in profile.tools]
-        prior = (trace["messages"][-1:] if role == "coordinator" and prior_messages else [] if role == "coordinator" else trace["messages"][-1:]
-                 if role == "household" else trace["messages"][-2:]
-                 if role == "tanker" else trace["messages"][:])
+        if role == "coordinator":
+            prior = trace["messages"][-1:] if prior_messages else []
+        elif role == "household":
+            prior = [item for item in (latest("coordinator"),) if item]
+        elif role == "tanker":
+            prior = [item for item in (latest("coordinator"), latest("household")) if item]
+        else:
+            prior = trace["messages"][:]
         request = {"context": context, "evidence": evidence,
                    "prior_messages": prior, "review_feedback": review_feedback[:300],
                    "prior_verified_outcome": prior_outcome}
@@ -151,6 +168,15 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
                   "max_protected_reserve_l; use max_withdrawal_l and max_refill_l. "
                   "Give only concise public rationale and evidence IDs. Do not give private reasoning. "
                   "Never claim to execute or approve water deliveries.")
+        if role == "tanker":
+            current_prices = {source["id"]: source["current_price_paisa_per_l"]
+                              for item in evidence if item["evidence_id"] == "sources-v1"
+                              for source in item["sources"] if source["kind"] == "tanker"}
+            system += (" Today's verified integer prices in paisa/L are " +
+                       json.dumps(current_prices, sort_keys=True) +
+                       ". Copy each offered source's listed price exactly. The current price "
+                       "already includes the scenario price adjustment; never use the base price "
+                       "or adjust it again.")
         messages = [{"role": "system", "content": system},
                     {"role": "user", "content": json.dumps(request, sort_keys=True)}]
         prompt_hash = sha256(json.dumps(messages, sort_keys=True).encode()).hexdigest()
@@ -194,6 +220,7 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
             call["http_status"] = error.http_status
             call["error_message"] = error.safe_message
             trace["error"] = error.code
+            publish(call)
             break
         except ValidationError as error:
             call["provider_status"] = "invalid_proposal"
@@ -201,6 +228,7 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
                 {"field": ".".join(map(str, item["loc"])), "type": item["type"]}
                 for item in error.errors(include_input=False)[:8]]
             trace["error"] = "invalid_structured_output"
+            publish(call)
             break
         except (ValueError, KeyError, TypeError, StopIteration) as error:
             call["provider_status"] = "invalid_proposal"
@@ -208,12 +236,14 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
                                            "code": str(error)[:80] if type(error) is ValueError
                                            else "invalid_structure"}]
             trace["error"] = "invalid_structured_output"
+            publish(call)
             break
         call["provider_status"] = provider.mode
         content = proposal.model_dump()
         message_id = sha256(json.dumps(content, sort_keys=True).encode()).hexdigest()[:16]
-        trace["messages"].append({"message_id": message_id, "from_role": role,
-                                  "proposal": content})
+        message = {"message_id": message_id, "from_role": role, "proposal": content}
+        trace["messages"].append(message)
+        publish(call, message)
     else:
         trace["status"] = "complete"
     if trace["error"]:

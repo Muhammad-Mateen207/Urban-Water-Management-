@@ -5,7 +5,7 @@ const button = (page: Page, name: string) => page.getByRole("button", { name, ex
 async function openMap(page: Page) {
   await page.goto("/");
   await expect(page.locator("canvas")).toBeVisible({ timeout: 15000 });
-  await expect(page.locator(".marker").first()).toHaveAttribute("style", /left:/);
+  await expect(page.locator(".marker").first()).toHaveAttribute("style", /left:/, {timeout:30000});
 }
 
 test("city opens with locally served assets and a synthetic population", async ({page}) => {

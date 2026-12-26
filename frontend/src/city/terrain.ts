@@ -74,7 +74,8 @@ export function cityModel(homes: Household[]) {
   const parks: Site[] = [[-36,0],[0,0],[36,0],[-18,-64]];
   const schools: Site[] = [[-54,-48],[54,-48]];
   const skyline: Site[] = [[-36,-64],[0,-64],[18,-64],[36,-64],[0,-80],[18,-80]];
-  for (const site of [...parks, ...schools, ...skyline]) sites.set(site.join(), site);
+  const utilities: Site[] = [[-72,-32],[-90,-16],[90,-16]];
+  for (const site of [...parks, ...schools, ...skyline, ...utilities]) sites.set(site.join(), site);
   const occupied = new Set(sites.keys());
   const blocks = [...sites.values()];
   blocks.forEach(([x, z], i) => {

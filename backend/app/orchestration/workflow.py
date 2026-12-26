@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TypedDict
+from typing import Callable, TypedDict
 from time import sleep
 
 from langgraph.graph import END, START, StateGraph
@@ -33,13 +33,17 @@ class Work(TypedDict, total=False):
     solver: dict | None
     provider_mode: str
     prior_outcome: dict | None
+    revision_roles: tuple[str, ...]
+    negotiation: list[dict]
 
 
 def prepare(environment: Environment, state: State, provider: RoleProvider,
             arm: str = "E5", max_requests: int = 10,
             max_revisions: int = 2, feedback: str = "",
             prior_outcome: dict | None = None,
-            live_interval_seconds: float = 35) -> dict:
+            live_interval_seconds: float = 35,
+            supervisor_changes: dict | None = None,
+            on_event: Callable[[str, dict], None] | None = None) -> dict:
     """Run one day to a pending human review, with explicit failure status."""
     if arm not in ("E3", "E4", "E5"):
         raise ValueError("Unsupported AI arm")
@@ -49,18 +53,24 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
         raise ValueError("Invalid live pacing interval")
     if state.context_id != environment.context_id:
         raise ValueError("Foreign state")
+    supervisor_changes = supervisor_changes or {}
+
+    def emit(kind: str, payload: dict) -> None:
+        if on_event is not None:
+            on_event(kind, payload)
 
     def initialize(work: Work) -> dict:
         return {"status": "running", "error": None, "messages": [], "calls": [],
                 "requests_used": 0, "completion_tokens": 0, "revisions": 0,
                 "feedback": feedback[:300], "provider_mode": provider.mode,
-                "prior_outcome": prior_outcome}
+                "prior_outcome": prior_outcome, "revision_roles": (),
+                "negotiation": []}
 
     def roles(work: Work) -> dict:
         # E3 gets one coordinator decision. E4/E5 have specialized stakeholder exchange.
         selected = ("coordinator",) if arm == "E3" else (
             ("coordinator", "household", "tanker", "government", "community")
-            if not work["revisions"] else ("coordinator",))
+            if not work["revisions"] else work["revision_roles"] or ("coordinator",))
         remaining = work["max_requests"] - work["requests_used"]
         if remaining <= 0:
             return {"status": "fallback", "error": "request_budget_exhausted"}
@@ -71,7 +81,7 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
                           roles=selected, prior_messages=tuple(work["messages"]),
                           review_feedback=work["feedback"], prior_outcome=prior_outcome,
                           min_interval_seconds=live_interval_seconds if provider.mode == "live"
-                          else 0)
+                          else 0, on_event=on_event)
         if (trace["error"] == "invalid_structured_output" and trace["calls"] and
                 trace["requests_used"] < remaining):
             failed_role = trace["calls"][-1]["role"]
@@ -84,7 +94,8 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
                               review_feedback=work["feedback"],
                               prior_outcome=prior_outcome,
                               min_interval_seconds=live_interval_seconds
-                              if provider.mode == "live" else 0)
+                              if provider.mode == "live" else 0,
+                              on_event=on_event)
             trace = {**retry, "calls": trace["calls"] + retry["calls"],
                      "requests_used": trace["requests_used"] + retry["requests_used"],
                      "reported_completion_tokens": trace["reported_completion_tokens"] +
@@ -102,10 +113,14 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
         coordinator = proposals.get("coordinator", {})
         conflicts = coordinator.get("conflicts", [])
         if conflicts:
+            emit("negotiation_issue", {"issue": str(conflicts[0])[:300],
+                                       "origin": "coordinator", "revision": work["revisions"]})
             return {"policy": Policy().model_dump(), "feedback": str(conflicts[0])[:300],
                     "status": "conflict" if arm == "E5" else "fallback",
                     "error": "unresolved_role_conflict"}
-        tanker_ceiling = coordinator.get("max_tanker_price_paisa_per_l", 100)
+        tanker_ceiling = supervisor_changes.get("max_tanker_price_paisa_per_l")
+        if tanker_ceiling is None:
+            tanker_ceiling = coordinator.get("max_tanker_price_paisa_per_l", 100)
         shock = events(environment.city.seed, state.day + 1, environment.scenario,
                        environment.settings).tanker_price_percent
         cheapest = min(((s.price * shock + 99) // 100 for s in environment.settings.sources
@@ -114,6 +129,15 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
         community = proposals.get("community", {})
         government = proposals.get("government", {})
         tanker = proposals.get("tanker", {})
+        household = proposals.get("household", {})
+        concerns = [request["income_group"] for request in household.get("requests", [])
+                    if request["affordability_concern"]]
+        issues = []
+        if any(offer["price_paisa_per_l"] > tanker_ceiling
+               for offer in tanker.get("offers", [])):
+            issues.append("Tanker offer exceeds the coordinator or supervisor price ceiling")
+        if concerns:
+            issues.append("Household affordability concern: " + ", ".join(concerns))
         caps = [(offer["source_id"], offer["available_l"])
                 for offer in tanker.get("offers", [])]
         slots = [(offer["source_id"], offer["slots"])
@@ -126,16 +150,25 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
                       if source.kind == "tanker" and source.id not in offered]
         if community:
             caps.append((community["source_id"], community["proposed_withdrawal_l"]))
-        policy = Policy(allow_tanker=tanker_ceiling >= cheapest,
-                        allow_community=True,
+        municipal_cap = supervisor_changes.get("municipal_cap_l_per_household")
+        if municipal_cap is None:
+            municipal_cap = government.get("municipal_cap_l_per_household")
+        policy = Policy(allow_tanker=tanker_ceiling >= cheapest and
+                        supervisor_changes.get("allow_tanker", True),
+                        allow_community=supervisor_changes.get("allow_community", True),
                         source_dispatch_caps=tuple(caps),
                         source_refill_caps=((community["source_id"],
                                              community["proposed_refill_l"]),)
                         if community else (),
                         tanker_slot_caps=tuple(slots),
-                        municipal_cap_l_per_household=government.get(
-                            "municipal_cap_l_per_household"))
-        return {"policy": policy.model_dump(), "error": None}
+                        municipal_cap_l_per_household=municipal_cap)
+        record = {"round": work["revisions"], "issues": issues,
+                  "roles_consulted": sorted(proposals),
+                  "accepted_policy": policy.model_dump(),
+                  "supervisor_changes": supervisor_changes}
+        emit("policy_negotiated", record)
+        return {"policy": policy.model_dump(), "error": None,
+                "negotiation": work["negotiation"] + [record]}
 
     def route_after_negotiate(work: Work) -> str:
         if (work["status"] == "conflict" and work["revisions"] < work["max_revisions"]
@@ -145,6 +178,9 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
 
     def solve(work: Work) -> dict:
         result = optimize(environment, state, Policy.model_validate(work["policy"]))
+        emit("optimizer_result", {"status": result.status, "objective": result.objective,
+                                  "best_bound": result.best_bound,
+                                  "wall_time_seconds": result.wall_time_seconds})
         if result.plan is None:
             fallback = zero_delivery_fallback(environment, state)
             return {"status": "fallback", "error": "solver_" + result.status.lower(),
@@ -155,6 +191,10 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
     def verify(work: Work) -> dict:
         from app.optimization.allocation import Plan
         review = validate(environment, state, Plan.model_validate(work["plan"]))
+        emit("plan_validated", {"plan_id": work["plan"]["plan_id"],
+                                "feasible": review.feasible, "reason": review.reason,
+                                "balance_residual_l": review.projected.system.residual()
+                                if review.projected else None})
         return {"review": {"feasible": review.feasible, "reason": review.reason,
                            "projected_day": review.projected.state.day if review.projected else None,
                            "balance_residual_l": review.projected.system.residual()
@@ -174,7 +214,8 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
             sleep(live_interval_seconds)
         trace = run_slice(environment, state, provider, max_requests=remaining,
                           roles=("fairness",), review=review,
-                          prior_messages=tuple(work["messages"]), prior_outcome=prior_outcome)
+                          prior_messages=tuple(work["messages"]), prior_outcome=prior_outcome,
+                          on_event=on_event)
         if trace["error"] == "invalid_structured_output" and trace["requests_used"] < remaining:
             if provider.mode == "live":
                 sleep(live_interval_seconds)
@@ -182,7 +223,7 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
                               max_requests=remaining - trace["requests_used"],
                               roles=("fairness",), review=review,
                               prior_messages=tuple(work["messages"]),
-                              prior_outcome=prior_outcome)
+                              prior_outcome=prior_outcome, on_event=on_event)
             trace = {**retry, "calls": trace["calls"] + retry["calls"],
                      "requests_used": trace["requests_used"] + retry["requests_used"],
                      "reported_completion_tokens": trace["reported_completion_tokens"] +
@@ -207,8 +248,13 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
     def revision(work: Work) -> dict:
         finding = (work["critic"]["proposal"]["findings"][0]
                    if work["status"] != "conflict" and work.get("critic") else work["feedback"])
+        target = "household" if "unmet" in finding.lower() else "tanker"
+        roles = (("coordinator", target) if work["max_requests"] >= 12 and
+                 work["requests_used"] + 3 <= work["max_requests"] else ("coordinator",))
+        emit("revision_requested", {"round": work["revisions"] + 1,
+                                    "feedback": finding[:300], "roles": roles})
         return {"revisions": work["revisions"] + 1,
-                "feedback": finding[:300], "status": "running"}
+                "revision_roles": roles, "feedback": finding[:300], "status": "running"}
 
     def gate(work: Work) -> dict:
         if work["status"] == "failed":

@@ -20,7 +20,7 @@ function Guide() {
       <p>Drag to orbit, right-drag to pan and scroll to zoom. On touch screens, drag with one finger or pan and pinch with two.</p>
       <p>With the map focused, use Q/E to orbit, arrows to pan, +/− to zoom and Home to reset.</p>
       <p>Try Golden hour and Auto orbit for a slow turn around the city or a focused house. Drag to stop. These visual controls leave the day and household records unchanged.</p>
-      <p>This city view shows a synthetic Day 0 snapshot. Daily water calculations and candidate plans are available through the offline research commands. The map has no executed allocation to display yet.</p>
+      <p>The city starts from a synthetic Day 0 snapshot. Open Operations to step a day, inspect role proposals and approve a validated plan. Households and vehicles update from committed backend events.</p>
     </dialog>
   </>;
 }
@@ -53,7 +53,7 @@ function App() {
     <header>
       <img src="/water.svg" width="33" height="38" alt=""/>
       <h1>Urban Water Intelligence</h1>
-      <span className="mode"><Box size={17}/>City explorer</span>
+      <span className="mode"><Box size={17}/>City operations</span>
       <span className="source"><Database size={15}/>Synthetic data</span>
       <Guide/>
     </header>

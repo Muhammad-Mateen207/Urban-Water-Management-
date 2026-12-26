@@ -3,7 +3,7 @@ import type { SnapshotIdentity } from "./contracts";
 
 export const zones = ["E-9", "F-11", "I-8"] as const;
 export type Zone = (typeof zones)[number];
-const household = z.strictObject({
+export const household = z.strictObject({
   id: z.string().regex(/^HH-\d{3}$/),
   zone: z.enum(zones),
   x: z.number(), z: z.number(),
@@ -29,8 +29,8 @@ const schema = z.strictObject({
 export type Household = z.infer<typeof household>;
 export type Snapshot = SnapshotIdentity & z.infer<typeof schema>;
 
-export async function fetchSnapshot(signal: AbortSignal): Promise<Snapshot> {
-  const seed = new URLSearchParams(location.search).get("seed");
+export async function fetchSnapshot(signal: AbortSignal, explicitSeed?: number): Promise<Snapshot> {
+  const seed = explicitSeed === undefined ? new URLSearchParams(location.search).get("seed") : String(explicitSeed);
   const query = seed === null ? "" : "?seed=" + encodeURIComponent(seed);
   const response = await fetch("/api/v1/snapshot" + query, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),

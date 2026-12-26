@@ -6,6 +6,8 @@ import { Dot, Inspector } from "../components/Inspector";
 import { Camera, centroid, type Action, type CameraRef } from "../city/Camera";
 import { Island } from "../city/Island";
 import { height } from "../city/model";
+import { useRun } from "../state/useRun";
+import { Operations } from "../components/Operations";
 
 const shortcuts: Record<string, Action> = {
   ArrowLeft: "west", ArrowRight: "east", ArrowUp: "north", ArrowDown: "south",
@@ -13,6 +15,9 @@ const shortcuts: Record<string, Action> = {
 };
 
 export default function Explorer({ data }: {data: Snapshot}) {
+  const control = useRun(data.seed);
+  const current = control.snapshot;
+  const cityData: Snapshot = current ? {...data, seed:current.seed, households:current.households} : data;
   const [selected, setSelected] = useState<Household | null>(null);
   const [activeZone, setActiveZone] = useState<Zone | null>(null);
   const [open, setOpen] = useState(() => window.innerWidth >= 900);
@@ -20,9 +25,12 @@ export default function Explorer({ data }: {data: Snapshot}) {
   const [plan, setPlan] = useState(false);
   const [evening, setEvening] = useState(false);
   const [orbiting, setOrbiting] = useState(false);
+  const [pipes,setPipes] = useState(false);
+  const [speed,setSpeed] = useState(1);
+  const [selectedSource,setSelectedSource] = useState<string | null>(null);
   const commands: CameraRef = useRef(null);
   const stage = useRef<HTMLDivElement>(null);
-  const homes = data.households;
+  const homes = cityData.households;
   const move = (action: Action) => {
     setOrbiting(false);
     commands.current?.(action);
@@ -49,7 +57,8 @@ export default function Explorer({ data }: {data: Snapshot}) {
       fallback={<div role="alert">WebGL 2 is unavailable. Enable browser graphics acceleration and reload.</div>}>
       <Camera commands={commands} stage={stage} onPlan={setPlan}
         orbiting={orbiting} stopOrbit={() => setOrbiting(false)}/>
-      <Island homes={homes} selected={selected} activeZone={activeZone} onSelect={choose} evening={evening}/>
+      <Island homes={homes} selected={selected} activeZone={activeZone} onSelect={choose} evening={evening}
+        current={current} pipes={pipes} deliveryEvent={control.lastCommit} speed={speed} onSourceSelect={setSelectedSource}/>
     </Canvas>
 
     <div className={labels && !selected ? "anchors" : "anchors muted"}>
@@ -67,9 +76,15 @@ export default function Explorer({ data }: {data: Snapshot}) {
       <span>{homes.filter(h => h.zone === activeZone).length} houses highlighted</span>
       <button aria-label="Clear zone highlight" onClick={() => setActiveZone(null)}>×</button>
     </div>}
+    {selectedSource && current?.sources.find(source=>source.id===selectedSource) && <div className="sourceInfo surface" role="status">
+      {(() => { const source=current.sources.find(item=>item.id===selectedSource)!; return <><strong>{source.id} · {source.kind}</strong><span>{source.current_stock_l.toLocaleString()} / {source.capacity.toLocaleString()} L · reserve {source.reserve} L · base price {source.price} paisa/L</span></>; })()}
+      <button aria-label="Close source details" onClick={()=>setSelectedSource(null)}>×</button>
+    </div>}
 
-    {open ? <Inspector data={data} selected={selected} choose={choose} focus={focus} close={() => setOpen(false)}/>
+    {open ? <Inspector data={cityData} current={current} selected={selected} choose={choose} focus={focus} close={() => setOpen(false)}/>
       : <button className="surface reopen" onClick={() => setOpen(true)}><PanelLeft size={17}/>{selected?.id ?? "City overview"}</button>}
+
+    <Operations control={control} pipes={pipes} setPipes={setPipes} speed={speed} setSpeed={setSpeed}/>
 
     <div className="styleTools surface">
       <button title={evening ? "Daylight" : "Golden hour"} aria-label={evening ? "Daylight" : "Golden hour"}

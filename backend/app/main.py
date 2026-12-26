@@ -5,17 +5,31 @@ from pathlib import Path
 import tomllib
 from typing import Annotated
 
-from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnect
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.simulation.city import Snapshot, generate_snapshot
-from app.persistence.runs import RunError, RunStore
+from app.persistence.runs import RunError, RunStore, SupervisorChanges
+from app.domain.water import defaults
+from app.simulation.daily import SCENARIOS
+from app.providers.role_provider import GroqProvider
 
 HERE = Path(__file__).resolve().parent
 DEFAULTS = tomllib.loads((HERE / "defaults.toml").read_text(encoding="utf-8"))
 PREFIX = DEFAULTS["service"]["api_prefix"]
 app = FastAPI(title="Urban Water Intelligence", docs_url=None, redoc_url=None)
+
+
+@app.middleware("http")
+async def local_origin_guard(request: Request, call_next):
+    if request.method not in ("GET", "HEAD", "OPTIONS"):
+        origin = request.headers.get("origin")
+        expected = str(request.base_url).rstrip("/")
+        if origin and origin != expected:
+            return JSONResponse({"detail": "Cross-origin mutation denied"}, status_code=403)
+    return await call_next(request)
 
 
 class SnapshotQuery(BaseModel):
@@ -41,6 +55,14 @@ class NewRun(BaseModel):
     mode: str = "mock"
 
 
+class ResetRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    seed: int | None = Field(default=None, ge=0, lt=2**31)
+    scenario: str | None = None
+    arm: str | None = None
+    mode: str | None = None
+
+
 class ProposalRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     max_requests: int = Field(default=10, ge=1, le=12)
@@ -55,6 +77,7 @@ class DecisionRequest(BaseModel):
     idempotency_key: str = Field(min_length=1, max_length=128)
     action: str
     reason: str = ""
+    changes: SupervisorChanges | None = None
 
 
 def run_store() -> RunStore:
@@ -68,6 +91,16 @@ def run_command(command):
         raise HTTPException(status_code=409, detail=str(error)) from None
 
 
+@app.get(f"{PREFIX}/config/capabilities")
+def capabilities():
+    provider = GroqProvider()
+    return {"scenarios": SCENARIOS, "arms": ("E1", "E2", "E3", "E4", "E5"),
+            "data_status": "synthetic", "provider_model": provider.model,
+            "groq_key_available": bool(provider.api_key),
+            "default_sources": [source.model_dump() for source in defaults().sources],
+            "maximum_requests_per_day": 12, "maximum_revisions": 2}
+
+
 @app.post(f"{PREFIX}/runs")
 def create_run(body: NewRun):
     return run_command(lambda: run_store().create(**body.model_dump()))
@@ -78,9 +111,47 @@ def get_run(run_id: str):
     return run_command(lambda: run_store().get(run_id))
 
 
+@app.get(f"{PREFIX}/runs/{{run_id}}/snapshot")
+def get_run_snapshot(run_id: str):
+    return run_command(lambda: run_store().snapshot(run_id))
+
+
+@app.get(f"{PREFIX}/runs/{{run_id}}/candidates")
+def get_candidates(run_id: str):
+    return run_command(lambda: run_store().candidates(run_id))
+
+
+@app.get(f"{PREFIX}/runs/{{run_id}}/decisions")
+def get_decisions(run_id: str):
+    return run_command(lambda: run_store().decisions(run_id))
+
+
 @app.post(f"{PREFIX}/runs/{{run_id}}/proposals")
 def propose_run(run_id: str, body: ProposalRequest):
     return run_command(lambda: run_store().propose(run_id, **body.model_dump()))
+
+
+@app.post(f"{PREFIX}/runs/{{run_id}}/step", status_code=202)
+def step_run(run_id: str, body: ProposalRequest, background_tasks: BackgroundTasks):
+    store = run_store()
+    started = run_command(lambda: store.start(run_id))
+    background_tasks.add_task(store.finish, run_id, **body.model_dump())
+    return started
+
+
+@app.post(f"{PREFIX}/runs/{{run_id}}/pause")
+def pause_run(run_id: str):
+    return run_command(lambda: run_store().pause(run_id))
+
+
+@app.post(f"{PREFIX}/runs/{{run_id}}/resume")
+def resume_run(run_id: str):
+    return run_command(lambda: run_store().resume(run_id))
+
+
+@app.post(f"{PREFIX}/runs/{{run_id}}/reset")
+def reset_run(run_id: str, body: ResetRequest):
+    return run_command(lambda: run_store().reset(run_id, **body.model_dump()))
 
 
 @app.post(f"{PREFIX}/runs/{{run_id}}/decisions")
@@ -100,6 +171,11 @@ def get_events(run_id: str, after: int = Query(default=0, ge=0)):
 
 @app.websocket(f"{PREFIX}/runs/{{run_id}}/events/ws")
 async def events_socket(socket: WebSocket, run_id: str, after: int = 0):
+    origin = socket.headers.get("origin")
+    expected = f"http://{socket.headers.get('host', '')}"
+    if origin and origin != expected:
+        await socket.close(code=1008)
+        return
     await socket.accept()
     try:
         store = run_store()

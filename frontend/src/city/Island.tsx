@@ -7,6 +7,28 @@ import { cityModel } from "./terrain";
 import { bodyShell, palmLeaf, textureFor } from "./materials";
 import { Coast } from "./Coast";
 import { accents } from "./model";
+import { Infrastructure } from "./Infrastructure";
+import type { RunEvent, RunSnapshot } from "../api/runs";
+
+function WaterStatus({city, homes}: {city: RunSnapshot; homes: Household[]}) {
+  const ref = useRef<InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const marker = new Object3D();
+    const palette = {satisfied:"#42c58a",partial:"#f5bd4c",unmet:"#ed6673",not_run:"#8a9aab"};
+    homes.forEach((home, index) => {
+      marker.position.set(home.x, .26, home.z);
+      marker.rotation.x = -Math.PI/2;
+      marker.updateMatrix();
+      ref.current!.setMatrixAt(index, marker.matrix);
+      ref.current!.setColorAt(index, new Color(palette[city.household_state[index]!.satisfaction]));
+    });
+    ref.current!.instanceMatrix.needsUpdate = true;
+    ref.current!.instanceColor!.needsUpdate = true;
+  }, [city, homes]);
+  return <instancedMesh ref={ref} args={[undefined,undefined,homes.length]} raycast={() => null} frustumCulled={false}>
+    <torusGeometry args={[3.9,.16,5,28]}/><meshBasicMaterial/>
+  </instancedMesh>;
+}
 
 function ZoneHighlight({ homes, zone }: { homes: Household[]; zone: Zone }) {
   const members = homes.filter(home => home.zone === zone);
@@ -89,9 +111,14 @@ interface Props {
   activeZone: Zone | null;
   evening: boolean;
   onSelect: (h: Household) => void;
+  current?: RunSnapshot | null;
+  pipes?: boolean;
+  deliveryEvent?: RunEvent | null;
+  speed?: number;
+  onSourceSelect?: (id:string)=>void;
 }
 
-export function Island({ homes, selected, activeZone, onSelect, evening }: Props) {
+export function Island({ homes, selected, activeZone, onSelect, evening, current, pipes=false, deliveryEvent=null, speed=1, onSourceSelect=()=>{} }: Props) {
   const {m, blocks} = useMemo(() => cityModel(homes), [homes]);
   const [hover, setHover] = useState<Household | null>(null);
   const ref = useRef<InstancedMesh>(null);
@@ -117,6 +144,8 @@ export function Island({ homes, selected, activeZone, onSelect, evening }: Props
       shadow-camera-left={-80} shadow-camera-right={80} shadow-camera-top={80}
       shadow-camera-bottom={-80} shadow-camera-far={250} />
     <Coast blocks={blocks} evening={evening}/>
+    <Infrastructure city={current ?? null} pipes={pipes} event={deliveryEvent} speed={speed} onSelect={onSourceSelect}/>
+    {current && current.day > 0 && <WaterStatus city={current} homes={homes}/>}
     {activeZone && <ZoneHighlight homes={homes} zone={activeZone}/>}
     {(Object.keys(m) as Shape[]).map(shape => (shape !== "pool" || evening) && <Batch key={shape} shape={shape}
       parts={m[shape].parts} evening={evening && (shape === "litWindow" || shape === "lamp")}/>)}
