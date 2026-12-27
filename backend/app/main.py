@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.api.lab import router as lab_router, LabError
 from app.simulation.city import Snapshot, generate_snapshot
 from app.persistence.runs import RunError, RunStore, SupervisorChanges
 from app.domain.water import defaults
@@ -207,6 +208,14 @@ async def events_socket(socket: WebSocket, run_id: str, after: int = 0):
         return
     except RunError:
         await socket.close()
+
+
+@app.exception_handler(LabError)
+async def lab_error(request: Request, exc: LabError):
+    return JSONResponse(status_code=409, content={"detail": str(exc)})
+
+
+app.include_router(lab_router, prefix=PREFIX)
 
 
 dist = HERE.parents[1] / "frontend/dist"

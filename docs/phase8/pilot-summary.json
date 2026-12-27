@@ -1,0 +1,722 @@
+{
+  "id": "7be867b6793d4c92ae0e2fad40c8d67c",
+  "created": "2026-12-27T12:18:37.392792+00:00",
+  "version": {
+    "protocol": "pilot-v1",
+    "git": "f5b6ac96c196cf270c168312faca1d8729aa55c3",
+    "source": "c3f26575ae13336e3e5f3838ca1f2d51f01fbf7bdd84571d51236112e1b9d97d",
+    "locks": {
+      "backend/uv.lock": "908d6164d8d87c82008b583eef462990cff945b53869334a1dc83c748ce5ea93",
+      "frontend/package-lock.json": "de5a2fb588347933bb16db9f1eb965571e2952fa82a625363a09aa6142bc53c1"
+    },
+    "dataset": "city-v1",
+    "counts": {
+      "E-9": 34,
+      "F-11": 33,
+      "I-8": 33
+    },
+    "prompt": "phase7.5-role-v2",
+    "model": "openai/gpt-oss-20b",
+    "solver": "9.15.6755",
+    "solver_seed": 1,
+    "workers": 1,
+    "objective": "essential litres, first half of need, then minimum paisa",
+    "inputs": "synthetic",
+    "review": "research projections only / explicit live review"
+  },
+  "config": {
+    "arms": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5"
+    ],
+    "scenarios": [
+      "moderate"
+    ],
+    "seeds": [
+      17,
+      42,
+      73
+    ],
+    "days": 7,
+    "provider": "mock",
+    "requests": 12,
+    "revisions": 2,
+    "work": 0.3,
+    "seconds": 10,
+    "free_confirmed": false
+  },
+  "status": "complete",
+  "analysis": {
+    "groups": [
+      {
+        "scenario": "moderate",
+        "arm": "E1",
+        "mode": "offline",
+        "completed": 3,
+        "planned": 3,
+        "attempted": 21,
+        "failures": 0,
+        "fallbacks": 0,
+        "statuses": {},
+        "unmet": {
+          "n": 3,
+          "mean": 14926.952380952382,
+          "sd": 808.283218868709,
+          "interval": null
+        },
+        "burden": {
+          "n": 3,
+          "mean": 0.00018059320363529463,
+          "sd": 0.000004167361124572442,
+          "interval": null
+        },
+        "daily": [
+          4914.666666666667,
+          12142.666666666666,
+          15980,
+          17301.333333333332,
+          17915.666666666668,
+          18107,
+          18127.333333333332
+        ],
+        "unmet_fraction": 0.5805436561699976,
+        "unmet_fraction_n": 3,
+        "access_gini": 0.28155615640662796,
+        "access_gini_n": 3,
+        "satisfaction_gap": 0.05933816497948585,
+        "satisfaction_gap_n": 3,
+        "expenditure_paisa": 6136.857142857143,
+        "expenditure_paisa_n": 3,
+        "tanker_capacity_utilization": 0,
+        "tanker_capacity_utilization_n": 3,
+        "tanker_efficiency": null,
+        "tanker_efficiency_n": 0,
+        "community_use_fraction": 0,
+        "community_use_fraction_n": 3,
+        "community_capacity_utilization": 0.3333333333333333,
+        "community_capacity_utilization_n": 3,
+        "physical_loss_l": 0,
+        "physical_loss_l_n": 3,
+        "calls": null,
+        "valid": null,
+        "invalid": null,
+        "messages": null,
+        "provider_errors": null,
+        "solver_errors": 0,
+        "revisions": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost": null,
+        "latency_ms": null,
+        "compute_ms": 2790.331,
+        "wait_ms": null,
+        "solver_ms": 0,
+        "latency_sample": 0,
+        "latency_median_ms": null,
+        "latency_p95_ms": null,
+        "completion_rate": 1,
+        "failure_rate": 0,
+        "fallback_rate": null,
+        "valid_rate": null
+      },
+      {
+        "scenario": "moderate",
+        "arm": "E2",
+        "mode": "offline",
+        "completed": 3,
+        "planned": 3,
+        "attempted": 21,
+        "failures": 0,
+        "fallbacks": 0,
+        "statuses": {},
+        "unmet": {
+          "n": 3,
+          "mean": 6507.047619047619,
+          "sd": 808.7206618131735,
+          "interval": null
+        },
+        "burden": {
+          "n": 3,
+          "mean": 0.0006427063818820575,
+          "sd": 0.00001747281484530493,
+          "interval": null
+        },
+        "daily": [
+          766.6666666666666,
+          3389.3333333333335,
+          5510.333333333333,
+          6100.333333333333,
+          7599,
+          11178.666666666666,
+          11005
+        ],
+        "unmet_fraction": 0.2527254082284329,
+        "unmet_fraction_n": 3,
+        "access_gini": 0.15770589522091444,
+        "access_gini_n": 3,
+        "satisfaction_gap": 0.04877899909381216,
+        "satisfaction_gap_n": 3,
+        "expenditure_paisa": 21851.904761904763,
+        "expenditure_paisa_n": 3,
+        "tanker_capacity_utilization": 0.056623015873015874,
+        "tanker_capacity_utilization_n": 3,
+        "tanker_efficiency": 1,
+        "tanker_efficiency_n": 3,
+        "community_use_fraction": 0.5820894365576509,
+        "community_use_fraction_n": 3,
+        "community_capacity_utilization": 0.30522222222222223,
+        "community_capacity_utilization_n": 3,
+        "physical_loss_l": 0,
+        "physical_loss_l_n": 3,
+        "calls": null,
+        "valid": null,
+        "invalid": null,
+        "messages": null,
+        "provider_errors": null,
+        "solver_errors": 0,
+        "revisions": null,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost": null,
+        "latency_ms": null,
+        "compute_ms": 3954.143,
+        "wait_ms": null,
+        "solver_ms": 0,
+        "latency_sample": 0,
+        "latency_median_ms": null,
+        "latency_p95_ms": null,
+        "completion_rate": 1,
+        "failure_rate": 0,
+        "fallback_rate": null,
+        "valid_rate": null
+      },
+      {
+        "scenario": "moderate",
+        "arm": "E3",
+        "mode": "mock",
+        "completed": 3,
+        "planned": 3,
+        "attempted": 21,
+        "failures": 0,
+        "fallbacks": 0,
+        "statuses": {
+          "OPTIMAL": 9,
+          "FEASIBLE": 12
+        },
+        "unmet": {
+          "n": 3,
+          "mean": 5555.238095238095,
+          "sd": 964.6377064794349,
+          "interval": null
+        },
+        "burden": {
+          "n": 3,
+          "mean": 0.0007091646830390839,
+          "sd": 0.00002776176921966526,
+          "interval": null
+        },
+        "daily": [
+          766.6666666666666,
+          766.6666666666666,
+          766.6666666666666,
+          5039.333333333333,
+          9795.666666666666,
+          10826,
+          10925.666666666666
+        ],
+        "unmet_fraction": 0.2156188880717347,
+        "unmet_fraction_n": 3,
+        "access_gini": 0.104706520745368,
+        "access_gini_n": 3,
+        "satisfaction_gap": 0.03937558626704151,
+        "satisfaction_gap_n": 3,
+        "expenditure_paisa": 24094.380952380954,
+        "expenditure_paisa_n": 3,
+        "tanker_capacity_utilization": 0.07515079365079365,
+        "tanker_capacity_utilization_n": 3,
+        "tanker_efficiency": 1,
+        "tanker_efficiency_n": 3,
+        "community_use_fraction": 0.590329508369302,
+        "community_use_fraction_n": 3,
+        "community_capacity_utilization": 0.2147936507936508,
+        "community_capacity_utilization_n": 3,
+        "physical_loss_l": 0,
+        "physical_loss_l_n": 3,
+        "calls": 21,
+        "valid": 21,
+        "invalid": 0,
+        "messages": 21,
+        "provider_errors": 0,
+        "solver_errors": 0,
+        "revisions": 0,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost": null,
+        "latency_ms": null,
+        "compute_ms": 24801.022,
+        "wait_ms": null,
+        "solver_ms": 22356.0129,
+        "latency_sample": 0,
+        "latency_median_ms": null,
+        "latency_p95_ms": null,
+        "completion_rate": 1,
+        "failure_rate": 0,
+        "fallback_rate": 0,
+        "valid_rate": 1
+      },
+      {
+        "scenario": "moderate",
+        "arm": "E4",
+        "mode": "mock",
+        "completed": 3,
+        "planned": 3,
+        "attempted": 21,
+        "failures": 0,
+        "fallbacks": 0,
+        "statuses": {
+          "OPTIMAL": 3,
+          "FEASIBLE": 18
+        },
+        "unmet": {
+          "n": 3,
+          "mean": 6453.666666666667,
+          "sd": 762.5669369526411,
+          "interval": null
+        },
+        "burden": {
+          "n": 3,
+          "mean": 0.0007187729335708769,
+          "sd": 0.00001593578579901612,
+          "interval": null
+        },
+        "daily": [
+          766.6666666666666,
+          4042,
+          7119,
+          8060.333333333333,
+          7934,
+          8195,
+          9058.666666666666
+        ],
+        "unmet_fraction": 0.25066703346290076,
+        "unmet_fraction_n": 3,
+        "access_gini": 0.13934554681489958,
+        "access_gini_n": 3,
+        "satisfaction_gap": 0.08450287497817473,
+        "satisfaction_gap_n": 3,
+        "expenditure_paisa": 24426.285714285714,
+        "expenditure_paisa_n": 3,
+        "tanker_capacity_utilization": 0.09212301587301587,
+        "tanker_capacity_utilization_n": 3,
+        "tanker_efficiency": 1,
+        "tanker_efficiency_n": 3,
+        "community_use_fraction": 0.9453333333333334,
+        "community_use_fraction_n": 3,
+        "community_capacity_utilization": 0.09699999999999999,
+        "community_capacity_utilization_n": 3,
+        "physical_loss_l": 0,
+        "physical_loss_l_n": 3,
+        "calls": 126,
+        "valid": 126,
+        "invalid": 0,
+        "messages": 126,
+        "provider_errors": 0,
+        "solver_errors": 0,
+        "revisions": 0,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost": null,
+        "latency_ms": null,
+        "compute_ms": 68584.85,
+        "wait_ms": null,
+        "solver_ms": 65867.24130000001,
+        "latency_sample": 0,
+        "latency_median_ms": null,
+        "latency_p95_ms": null,
+        "completion_rate": 1,
+        "failure_rate": 0,
+        "fallback_rate": 0,
+        "valid_rate": 1
+      },
+      {
+        "scenario": "moderate",
+        "arm": "E5",
+        "mode": "mock",
+        "completed": 3,
+        "planned": 3,
+        "attempted": 21,
+        "failures": 0,
+        "fallbacks": 0,
+        "statuses": {
+          "OPTIMAL": 9,
+          "FEASIBLE": 54
+        },
+        "unmet": {
+          "n": 3,
+          "mean": 6453.666666666667,
+          "sd": 762.5669369526411,
+          "interval": null
+        },
+        "burden": {
+          "n": 3,
+          "mean": 0.0007187729335708769,
+          "sd": 0.00001593578579901612,
+          "interval": null
+        },
+        "daily": [
+          766.6666666666666,
+          4042,
+          7119,
+          8060.333333333333,
+          7934,
+          8195,
+          9058.666666666666
+        ],
+        "unmet_fraction": 0.25066703346290076,
+        "unmet_fraction_n": 3,
+        "access_gini": 0.13934554681489958,
+        "access_gini_n": 3,
+        "satisfaction_gap": 0.08450287497817473,
+        "satisfaction_gap_n": 3,
+        "expenditure_paisa": 24426.285714285714,
+        "expenditure_paisa_n": 3,
+        "tanker_capacity_utilization": 0.09212301587301587,
+        "tanker_capacity_utilization_n": 3,
+        "tanker_efficiency": 1,
+        "tanker_efficiency_n": 3,
+        "community_use_fraction": 0.9453333333333334,
+        "community_use_fraction_n": 3,
+        "community_capacity_utilization": 0.09699999999999999,
+        "community_capacity_utilization_n": 3,
+        "physical_loss_l": 0,
+        "physical_loss_l_n": 3,
+        "calls": 252,
+        "valid": 252,
+        "invalid": 0,
+        "messages": 252,
+        "provider_errors": 0,
+        "solver_errors": 0,
+        "revisions": 42,
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost": null,
+        "latency_ms": null,
+        "compute_ms": 200800.013,
+        "wait_ms": null,
+        "solver_ms": 194507.34590000001,
+        "latency_sample": 0,
+        "latency_median_ms": null,
+        "latency_p95_ms": null,
+        "completion_rate": 1,
+        "failure_rate": 0,
+        "fallback_rate": 0,
+        "valid_rate": 1
+      }
+    ],
+    "pairs": [
+      {
+        "scenario": "moderate",
+        "contrast": "E2 − E1",
+        "metric": "unmet_l",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": -8419.904761904761,
+        "sd": 129.70219683546384,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E2 − E1",
+        "metric": "affordability_fraction",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0.00046211317824676283,
+        "sd": 0.000021442949431049414,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E3 − E1",
+        "metric": "unmet_l",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": -9371.714285714286,
+        "sd": 405.0225239390509,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E3 − E1",
+        "metric": "affordability_fraction",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0.0005285714794037893,
+        "sd": 0.000023623776094138927,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E4 − E1",
+        "metric": "unmet_l",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": -8473.285714285714,
+        "sd": 46.64302122045056,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E4 − E1",
+        "metric": "affordability_fraction",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0.0005381797299355822,
+        "sd": 0.000012853411848505006,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E5 − E1",
+        "metric": "unmet_l",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": -8473.285714285714,
+        "sd": 46.64302122045056,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E5 − E1",
+        "metric": "affordability_fraction",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0.0005381797299355822,
+        "sd": 0.000012853411848505006,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E3 − E2",
+        "metric": "unmet_l",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": -951.8095238095239,
+        "sd": 281.2190058507791,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E3 − E2",
+        "metric": "affordability_fraction",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0.00006645830115702639,
+        "sd": 0.000044941999648254015,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E4 − E2",
+        "metric": "unmet_l",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": -53.380952380952294,
+        "sd": 142.86295226283013,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E4 − E2",
+        "metric": "affordability_fraction",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0.00007606655168881941,
+        "sd": 0.000033029015955572826,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E5 − E2",
+        "metric": "unmet_l",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": -53.380952380952294,
+        "sd": 142.86295226283013,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E5 − E2",
+        "metric": "affordability_fraction",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0.00007606655168881941,
+        "sd": 0.000033029015955572826,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E4 − E3",
+        "metric": "unmet_l",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 898.4285714285716,
+        "sd": 424.02375270395237,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E4 − E3",
+        "metric": "affordability_fraction",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0.00000960825053179301,
+        "sd": 0.00001624417433550032,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E5 − E3",
+        "metric": "unmet_l",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 898.4285714285716,
+        "sd": 424.02375270395237,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E5 − E3",
+        "metric": "affordability_fraction",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0.00000960825053179301,
+        "sd": 0.00001624417433550032,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E5 − E4",
+        "metric": "unmet_l",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0,
+        "sd": 0,
+        "interval": null,
+        "dz": null
+      },
+      {
+        "scenario": "moderate",
+        "contrast": "E5 − E4",
+        "metric": "affordability_fraction",
+        "seeds": [
+          17,
+          42,
+          73
+        ],
+        "n": 3,
+        "mean": 0,
+        "sd": 0,
+        "interval": null,
+        "dz": null
+      }
+    ]
+  }
+}

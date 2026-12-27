@@ -43,7 +43,8 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
             prior_outcome: dict | None = None,
             live_interval_seconds: float = 35,
             supervisor_changes: dict | None = None,
-            on_event: Callable[[str, dict], None] | None = None) -> dict:
+            on_event: Callable[[str, dict], None] | None = None,
+            pilot_limits: tuple[float, float] | None = None) -> dict:
     """Run one day to a pending human review, with explicit failure status."""
     if arm not in ("E3", "E4", "E5"):
         raise ValueError("Unsupported AI arm")
@@ -164,6 +165,8 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
                         if community else (),
                         tanker_slot_caps=tuple(slots),
                         municipal_cap_l_per_household=municipal_cap)
+        if pilot_limits:
+            policy = Policy.model_validate({**policy.model_dump(), "max_seconds": pilot_limits[0]})
         record = {"round": work["revisions"], "issues": issues,
                   "roles_consulted": sorted(proposals),
                   "tanker_price_ceiling_paisa_per_l": tanker_ceiling,
@@ -182,7 +185,13 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
         return "optimize"
 
     def solve(work: Work) -> dict:
-        result = optimize(environment, state, Policy.model_validate(work["policy"]))
+        policy = Policy.model_validate(work["policy"])
+        if pilot_limits is None:
+            result = optimize(environment, state, policy)
+        else:
+            seconds, work_limit = pilot_limits
+            policy = Policy.model_validate({**policy.model_dump(), "max_seconds": seconds})
+            result = optimize(environment, state, policy, deterministic_limit=work_limit)
         emit("optimizer_result", {"status": result.status, "objective": result.objective,
                                   "best_bound": result.best_bound,
                                   "wall_time_seconds": result.wall_time_seconds})

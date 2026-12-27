@@ -55,7 +55,8 @@ def plan_id(run_id: str, day: int, moves: tuple[Transfer, ...],
     return sha256(content.encode()).hexdigest()[:24]
 
 
-def optimize(environment: Environment, state: State, policy: Policy = Policy()) -> SolveResult:
+def optimize(environment: Environment, state: State, policy: Policy = Policy(), *,
+             deterministic_limit: float | None = None) -> SolveResult:
     caps = dict(policy.source_dispatch_caps)
     refill_caps = dict(policy.source_refill_caps)
     slot_caps = dict(policy.tanker_slot_caps)
@@ -196,6 +197,11 @@ def optimize(environment: Environment, state: State, policy: Policy = Policy()) 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = policy.max_seconds
     solver.parameters.num_search_workers = 1
+    if deterministic_limit is not None:
+        if not 0 < deterministic_limit <= 10:
+            raise ValueError("Invalid deterministic solver limit")
+        solver.parameters.random_seed = 1
+        solver.parameters.max_deterministic_time = deterministic_limit
     status = solver.solve(model)
     label = solver.status_name(status)
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):

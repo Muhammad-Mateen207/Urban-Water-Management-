@@ -88,3 +88,11 @@ Phase 2 uses a pure offline daily transition over immutable opening stocks. Inte
 - Keep the original public critic statement, revision records, independent metrics and human exception decision separately auditable. The owner approved only the specified second day. Feasibility and human acceptance do not establish equity.
 - Use an explicit offline legend and gold diamonds for rule-based proposals. Direct self-references appear as prior recommendations in the inspector, outside the inter-role edge count.
 - Preserve the five-second solver limit, baseline rules, stakeholder influence and objectives during this gate. The ten-second diagnostic is a separate trial. Freeze execution budgets, failure accounting and research policy before collecting formal results.
+
+## Phase 8 · Developmental laboratory
+
+- Use a local single-worker SQLite queue isolated from operations. Keep every attempt and its public evidence. Stop a trajectory after a failed, rejected or interrupted attempt. Resume only admissible independent work under the same frozen inputs.
+- Reuse the existing E1/E2 policy engines and E3–E5 workflow. Keep the city solver defaults. Lab defaults use one worker, seed 1, 0.30 deterministic work and a 10-second safety cap. This is a proposed formal setting.
+- Use validated offline and mock projections for development only. A live lab proposal requires an explicit human decision bound to its review, plan, version and idempotency key. It cannot commit an operational day.
+- Preserve the original objectives and advisory group signals. The additional tie-break and E6 remain proposals. The [approval gate](phase8-protocol.md) covers human supervision, effects, inference budgets, seed precision and failure handling.
+- Use SVG for printable local charts, the existing React shell for comparison, and standard-library CSV, JSON and ZIP for traceability. No new runtime dependency or paid service.

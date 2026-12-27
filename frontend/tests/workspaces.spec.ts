@@ -95,7 +95,9 @@ test("supervised playback, workspaces, committed layers and history",async ({pag
   await expect(page.locator(".sheet summary").first()).toContainText("plan committed");
   await capture("history");
   await visit("Research lab");
-  await expect(page.getByText("Awaiting Phase 8")).toBeVisible();
+  await expect(page.getByRole("button",{name:"Launch pilot"})).toBeEnabled();
+  await expect(page.getByTestId("workload")).toHaveText("105");
+  expect((await run()).day).toBe(1);
   await capture("lab");
   await visit("Approval center");
   expect((await run()).day).toBe(1);

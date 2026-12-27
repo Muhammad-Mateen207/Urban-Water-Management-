@@ -1,4 +1,4 @@
-# Evaluation plan · No results yet
+# Evaluation plan · Formal collection pending
 
 The research proposal asks whether supervised coordination improves access and affordability. The architecture document specifies the daily cycle. The lecture requires a single-agent comparison and original evidence. The [manifest](source/SHA256SUMS) identifies these private sources. Follow [blueprint §6](Urban_Water_Intelligence_Blueprint.md) for detailed case designs and definitions. Improvement and novelty remain hypotheses.
 
@@ -33,6 +33,6 @@ Live plans require human approval. Match the declared review policy across arms.
 
 Use N/A for undefined ratios and all-zero Gini. Record numerators and denominators. Track task success, invalid proposals, errors, violations, revisions, latency with human wait separated, calls, retries, per-role tokens and actual cost or unknown.
 
-Later create 15 versioned fixtures, five each for standard, boundary or unavailable, and adversarial or invalid cases. Test E3 and E5 on matched applicable inputs. Separate deterministic rejections from agent behaviour. A supplemental blinded 1–5 judge may score explanations against verified facts with a fixed rubric, recorded model and prompt, plus manual spot checks.
+The [Phase 8 pilot protocol](phase8-protocol.md) governs development. The lab implements 15 versioned fixtures, five each for standard, boundary or unavailable, and adversarial or invalid cases. E3, E4 and E5 use matched mock inputs in the lab. Separate deterministic rejections from agent behaviour. A supplemental blinded 1–5 judge may score explanations against verified facts with a fixed rubric, recorded model and prompt, plus manual spot checks.
 
 Preserve immutable CSV and JSON evidence for household, tanker and storage days, ledgers, proposed and executed plans, decisions, solver status, public communications, usage, exceptions, fixtures, run summaries and failures. Include seeds, scenario, dataset, Git and lockfile revisions, provider, model, sampling settings and prompt/schema versions. Exclude authentication data and private reasoning. Verify literature independently before making paper claims. Synthetic inputs support controlled comparisons only.

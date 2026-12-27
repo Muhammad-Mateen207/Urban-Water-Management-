@@ -1,0 +1,56 @@
+import { expect, test } from "@playwright/test";
+
+test("matched pilot, interruption, outcomes, evidence and ground truth", async ({page})=>{
+  test.setTimeout(240000);
+  const errors:string[]=[];
+  page.on("pageerror",error=>errors.push(error.message));
+  await page.goto("/#lab");
+  const lab=page.locator(".laboratory");
+  const button=(name:string)=>lab.getByRole("button",{name,exact:true});
+  await expect(lab.getByTestId("workload")).toHaveText("105",{timeout:30000});
+  const current=await page.evaluate(()=>localStorage.getItem("urban-water-current-run"));
+  expect(current).toBeTruthy();
+  await lab.getByLabel("Inference").selectOption("live");
+  await expect(lab.getByRole("alert")).toContainText("100 requested calls");
+  await expect(button("Launch pilot")).toBeDisabled();
+  await lab.getByLabel("Inference").selectOption("mock");
+  await lab.getByLabel("Seeds, comma separated").fill("42");
+  await lab.getByLabel("Days per run").fill("2");
+  await expect(lab.getByTestId("workload")).toHaveText("10");
+  await button("Launch pilot").click();
+  await button("Pause pilot").click({timeout:25000});
+  await expect(button("Resume pilot")).toBeVisible({timeout:30000});
+  const id=await lab.getByLabel("Saved pilot").inputValue();
+  await page.reload();
+  await button("Run ledger").click({timeout:30000});
+  await expect(lab.getByLabel("Saved pilot")).toHaveValue(id);
+  await button("Resume pilot").click();
+  await expect(lab.locator(".labStatus strong")).toHaveText("complete",{timeout:140000});
+  await expect(lab.locator("tbody tr")).toHaveCount(10);
+  await lab.getByLabel("Filter Mode").selectOption("E5");
+  await expect(lab.locator("tbody tr")).toHaveCount(2);
+  await expect(lab.locator(".labDetail")).toContainText('"water_balance_residual_l": 0');
+  const report=await (await page.request.get("/api/v1/lab/pilots/"+id)).json();
+  await button("Comparison").click();
+  await expect(lab.getByRole("img")).toBeVisible();
+  await expect(lab.locator(".barList>div")).toHaveCount(5);
+  await expect(lab.locator(".barList strong").last()).toHaveText(
+    report.analysis.groups[4].unmet.mean.toLocaleString("en-US",{maximumFractionDigits:4}));
+  await lab.getByLabel("Comparison metric").selectOption({label:"Income burden · %"});
+  await expect(lab.locator(".barList strong").last()).toHaveText(
+    (100*report.analysis.groups[4].burden.mean).toLocaleString("en-US",{maximumFractionDigits:4}));
+  const archive=page.waitForEvent("download");
+  await button("Export pilot").click();
+  expect((await archive).suggestedFilename()).toContain(id);
+  await button("Protocol").click();
+  await expect(lab.locator("pre").first()).toContainText(report.manifest.version.source);
+  await button("Ground truth").click();
+  const response=page.waitForResponse(r=>r.url().endsWith("/lab/cases")&&r.request().method()==="POST");
+  await button("Evaluate 15 cases").click();
+  expect((await response).status()).toBe(200);
+  await expect(lab.getByText("45 / 45 passed")).toBeVisible({timeout:30000});
+  await button("A5 E5").click();
+  await expect(lab.locator(".labDetail")).toContainText('"rejected": true');
+  expect(await page.evaluate(()=>localStorage.getItem("urban-water-current-run"))).toBe(current);
+  expect(errors).toEqual([]);
+});

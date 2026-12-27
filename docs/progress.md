@@ -215,3 +215,14 @@ The original Free-plan evidence is preserved. Six roles generated live Day 1 and
 - Clarified rule-based marker attribution and advisory critique. No experimental semantics were changed. Historical solver timeouts, incumbent variability, advisory equity policy and limited objective coverage remain documented. See the [final verification and captures](phase7.5-verification.md).
 
 **Next step** — await the owner's Phase 8 decision. Do not advance the live run.
+
+## Phase 8 · Research Laboratory development
+
+**Ready for owner verification. Formal collection and Phase 9 remain blocked.**
+
+- Added isolated pilot scheduling and recovery, immutable block matching, E1–E5 projections, independent checks, human-gated live reviews, a five-view laboratory, matched analytics, 15 versioned fixtures and checksummed local archives.
+- Repeated a seven-day moderate pilot for seeds 17, 42 and 73. E1/E2 were offline and E3–E5 mock. Both batches completed 105 arm-days. Each had 11,130 balanced account-days, 21 optimal and 84 feasible solver outcomes. No plan or projection differed between batches. The mock E5 revisions produced the same outcomes as E4. No fresh Groq results or charges.
+- All 127 backend tests, 13 browser tests, dependency checks, typecheck and build passed. 45/45 mock and guard checks passed. Inspected nine desktop captures. Raw evidence stays under the ignored experiments/outputs/lab-v1 folder.
+- The formal cohort, equity and objective policy, supervision, E6, solver settings and Free-tier workload await the owner's decisions. Multi-batch live analysis, human review consistency, limits and variance require confirmation. No formal data, operational city approval or Phase 9 work was started.
+
+**Next step** — review the [protocol](phase8-protocol.md), [audit](phase8-audit.md) and [verification evidence](phase8-verification.md). Obtain explicit research decisions before any formal collection.

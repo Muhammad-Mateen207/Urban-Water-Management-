@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5"
+  ],
+  "scenarios": [
+    "moderate"
+  ],
+  "seeds": [
+    17,
+    42,
+    73
+  ],
+  "days": 7,
+  "provider": "mock",
+  "requests": 12,
+  "revisions": 2,
+  "work": 0.3,
+  "seconds": 10,
+  "free_confirmed": false
+}

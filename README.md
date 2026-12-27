@@ -1,6 +1,6 @@
 # Urban Water Intelligence
 
-**Phase 7.5 · Supervised interactive 3D simulator** | Agent Based Modelling, UET Lahore
+**Phase 8 · Supervised 3D simulator and research laboratory** | Agent Based Modelling, UET Lahore
 
 *An Agentic AI-Based Framework for Equitable and Adaptive Urban Water Distribution Under Scarcity*
 
@@ -10,7 +10,7 @@ Can supervised coordination improve essential water access and affordability dur
 
 ![Coastal City with the supervised Day 1 outcome](docs/phase7.5/after/1440-city.png)
 
-**Explore the workspaces.** Choose the scenario, seed, duration and strategy in Configuration. Auto start prepares the next day and waits for explicit approval. In AI operations select a role, inspect the decision timeline or replay a committed day. Orange diamonds in Map layers identify proposed household destinations. Analytics shows committed outcomes only. Audit trail searches prior runs and their decisions. Research lab describes the planned protocol and does not launch experiments.
+**Explore the workspaces.** Choose the scenario, seed, duration and strategy in Configuration. Auto start prepares the next day and waits for explicit approval. In AI operations select a role, inspect the decision timeline or replay a committed day. Orange diamonds in Map layers identify proposed household destinations. Analytics shows committed outcomes only. Audit trail searches prior runs and their decisions. Research lab runs isolated synthetic pilots. Formal collection is gated.
 
 ![Role diagram and public recommendations](docs/phase7.5/after/1440-agents.png)
 
@@ -126,7 +126,7 @@ The [technical audit](docs/phase2-4-audit.md) records the requirement matrix, ac
 .\backend\.venv\Scripts\python.exe scripts\audit_phase2_4.py
 ```
 
-The command writes raw run records and a provenance manifest under ignored `experiments/outputs/phase2-4-audit/`. Committed per-run summaries are [baselines](docs/audit-phase2-4-baselines.csv) and [optimizer reviews](docs/audit-phase2-4-optimizer.csv). These are synthetic pilot observations, not final research comparisons. The city also offers a single-run supervised interface; matched cohort experiments remain Phase 8.
+The command writes raw run records and a provenance manifest under ignored `experiments/outputs/phase2-4-audit/`. Committed per-run summaries are [baselines](docs/audit-phase2-4-baselines.csv) and [optimizer reviews](docs/audit-phase2-4-optimizer.csv). These are synthetic pilot observations, not final research comparisons. The city retains its single-run supervised interface. Matched developmental pilots use a separate laboratory database.
 
 ## Run the Phase 5 role slice
 
@@ -186,6 +186,21 @@ $events = Invoke-RestMethod -Uri "$apiBase/runs/$($run.run_id)/events?after=0"
 ```
 
 Use `"arm":"E3"` for one model decision maker, `"arm":"E4"` for one six-role round, or `"arm":"E5"` for bounded critic revisions. E1/E2 require `"mode":"offline"`. To opt into Groq Free-tier calls, set `"mode":"live"` only after checking your account is on the Free plan and the private environment key is present. There is no automatic approval or paid fallback. Local SQLite run files are ignored under `experiments/outputs`. The same workflow is now accessible from the city. See [workflow provenance](data/provenance/workflow-v1.md), [Phase 6 verification](docs/phase6-verification.md) and [Phase 7 verification](docs/phase7-verification.md).
+
+## Research Laboratory
+
+With the server running, open [Research lab](http://127.0.0.1:8000/#lab). **Design** defaults to three seeds, seven days, moderate shortage and E1–E5 with mock inference. Review the estimate and choose **Launch pilot**. E1 and E2 are deterministic. The lab projects validated outcomes in an isolated database. Nothing advances a city run.
+
+![Matched pilot and allocation modes](docs/phase8/1440-design.png)
+
+- **Run ledger** filters attempts and shows failures, projections, decisions and public communications. Pause takes effect at an attempt boundary. Select the saved ID to resume. A live proposal awaits human review and a reason. A decision leaves the pilot paused. Never start live work without confirming Groq Free access and quota.
+- **Comparison** shows seed means, daily curves, matched pairs and diagnostic totals. Outcomes require complete runs. Inspect incomplete trajectories separately. **Protocol** exposes frozen settings and input hashes.
+- **Ground truth** evaluates 15 versioned synthetic cases against three mock workflows. Click a result to inspect its evidence. Export the case suite separately.
+- **Export pilot** creates a unique ZIP in the ignored local folder `experiments/outputs/lab-v1` and a browser download. Back up the whole folder privately. Run one local API process per lab database. A server restart can interrupt a job. Never launch two servers against the same lab store.
+
+Check a complete ZIP with `backend\.venv\Scripts\python.exe scripts/verify_pilot.py path-to-pilot.zip`. Add `--repeat path-to-second.zip` to compare the same inputs, plans and projections. The verifier uses the Python standard library. Browser tests use an isolated laboratory folder. Set `$env:UWI_NATIVE_GPU="1"` to use Chrome's native graphics path on supported hosts. The default remains software rendering.
+
+Read the [proposed research protocol](docs/phase8-protocol.md), [audit](docs/phase8-audit.md) and [verification evidence](docs/phase8-verification.md) before interpretation. No formal research collection is approved.
 
 ## Verify locally or in Windows CI
 

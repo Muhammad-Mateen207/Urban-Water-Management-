@@ -331,7 +331,8 @@ class RunStore:
                 db.execute("UPDATE runs SET status=? WHERE id=?", (stage, run_id))
             self._event(db, run_id, day, kind, payload)
 
-    def _baseline_candidate(self, environment: Environment, state: State, arm: str) -> dict:
+    @staticmethod
+    def _baseline_candidate(environment: Environment, state: State, arm: str) -> dict:
         selected = fixed_rules if arm == "E1" else traditional_abm
         policy_day = selected(environment, state)
         fingerprint = state_hash(state)

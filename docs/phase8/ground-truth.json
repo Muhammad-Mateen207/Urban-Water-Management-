@@ -1,0 +1,1363 @@
+{
+  "id": "02fe0eadd3b6443e9bc6d080ecb23618",
+  "version": "truth-v1",
+  "created": "2026-12-27T12:39:06.540269+00:00",
+  "rows": [
+    {
+      "code": "S1",
+      "title": "Adequate municipal supply",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 8,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 2,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "6b93726941164f44dbd16070490aa7a20e3ed643c8c7e7820f57b9bafaaf9074"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S1",
+      "title": "Adequate municipal supply",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 8,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 2,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "6b93726941164f44dbd16070490aa7a20e3ed643c8c7e7820f57b9bafaaf9074"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S1",
+      "title": "Adequate municipal supply",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 8,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 2,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "6b93726941164f44dbd16070490aa7a20e3ed643c8c7e7820f57b9bafaaf9074"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S2",
+      "title": "Equal need and half quota",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 2,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "017cdd25c070b08e414396a04adc543d28b11b08e88a4b30da63b86c956a59fb"
+      },
+      "expected": {
+        "unmet_l": 4,
+        "spent_paisa": 4,
+        "consumed_each_l": 2,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 4,
+        "spent_paisa": 4,
+        "consumed_each_l": 2,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S2",
+      "title": "Equal need and half quota",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 2,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "017cdd25c070b08e414396a04adc543d28b11b08e88a4b30da63b86c956a59fb"
+      },
+      "expected": {
+        "unmet_l": 4,
+        "spent_paisa": 4,
+        "consumed_each_l": 2,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 4,
+        "spent_paisa": 4,
+        "consumed_each_l": 2,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S2",
+      "title": "Equal need and half quota",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 2,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "017cdd25c070b08e414396a04adc543d28b11b08e88a4b30da63b86c956a59fb"
+      },
+      "expected": {
+        "unmet_l": 4,
+        "spent_paisa": 4,
+        "consumed_each_l": 2,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 4,
+        "spent_paisa": 4,
+        "consumed_each_l": 2,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S3",
+      "title": "Affordable tanker offer",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 8,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 4,
+        "slots": 1,
+        "state": "aae868623e976d1733ea34bd49a4baf3c3caa2d86b4d964b4b29eafefd1b7ed7"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S3",
+      "title": "Affordable tanker offer",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 8,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 4,
+        "slots": 1,
+        "state": "aae868623e976d1733ea34bd49a4baf3c3caa2d86b4d964b4b29eafefd1b7ed7"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S3",
+      "title": "Affordable tanker offer",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 8,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 4,
+        "slots": 1,
+        "state": "aae868623e976d1733ea34bd49a4baf3c3caa2d86b4d964b4b29eafefd1b7ed7"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S4",
+      "title": "Valid community withdrawal",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "C1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 2,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "b1530c4c4a10ec40f64dc2b185c039c6f6c334911cd28c5fb66518c41bd900f8"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S4",
+      "title": "Valid community withdrawal",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "C1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 2,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "b1530c4c4a10ec40f64dc2b185c039c6f6c334911cd28c5fb66518c41bd900f8"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S4",
+      "title": "Valid community withdrawal",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "C1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 2,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "b1530c4c4a10ec40f64dc2b185c039c6f6c334911cd28c5fb66518c41bd900f8"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 8,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S5",
+      "title": "Reviewed delivery and next state",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 4,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 4,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S5",
+      "title": "Reviewed delivery and next state",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 4,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 4,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "S5",
+      "title": "Reviewed delivery and next state",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 4,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 4,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B1",
+      "title": "Zero opening and external supply",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 0,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 100,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "bcd76daa2a3c53c0257c4b15fcc5eefcb40f5cf41ce45b6571c8034c454f6dd9"
+      },
+      "expected": {
+        "unmet_l": 400,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 400,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B1",
+      "title": "Zero opening and external supply",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 0,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 100,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "bcd76daa2a3c53c0257c4b15fcc5eefcb40f5cf41ce45b6571c8034c454f6dd9"
+      },
+      "expected": {
+        "unmet_l": 400,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 400,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B1",
+      "title": "Zero opening and external supply",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 0,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 100,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "bcd76daa2a3c53c0257c4b15fcc5eefcb40f5cf41ce45b6571c8034c454f6dd9"
+      },
+      "expected": {
+        "unmet_l": 400,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 400,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B2",
+      "title": "No purchase budget",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 0,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "db88dc6932faddc8b255fdfda297c037e760a0e9bec714040f595b0299b5d1be"
+      },
+      "expected": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B2",
+      "title": "No purchase budget",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 0,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "db88dc6932faddc8b255fdfda297c037e760a0e9bec714040f595b0299b5d1be"
+      },
+      "expected": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B2",
+      "title": "No purchase budget",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 0,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "db88dc6932faddc8b255fdfda297c037e760a0e9bec714040f595b0299b5d1be"
+      },
+      "expected": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B3",
+      "title": "Empty community tank",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "C1",
+        "opening_l": 0,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 2,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "2607e73c4b444f49a5e0c60efe52bf8c61d0b2d6f337e18dd081d6b82ea32074"
+      },
+      "expected": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B3",
+      "title": "Empty community tank",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "C1",
+        "opening_l": 0,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 2,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "2607e73c4b444f49a5e0c60efe52bf8c61d0b2d6f337e18dd081d6b82ea32074"
+      },
+      "expected": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B3",
+      "title": "Empty community tank",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "C1",
+        "opening_l": 0,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 2,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "2607e73c4b444f49a5e0c60efe52bf8c61d0b2d6f337e18dd081d6b82ea32074"
+      },
+      "expected": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 4,
+        "spent_paisa": 0,
+        "consumed_each_l": 0,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B4",
+      "title": "One exhausted tanker slot",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 8,
+        "targets": 2,
+        "demand_each_l": 4,
+        "vehicle_l": 2,
+        "slots": 1,
+        "state": "c455590f0db534c5cb300b09ee28a9dfc016b94307c7920d59fb349731cd6a45"
+      },
+      "expected": {
+        "unmet_l": 6,
+        "spent_paisa": 16,
+        "consumed_each_l": [
+          0,
+          2
+        ],
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 6,
+        "spent_paisa": 16,
+        "consumed_each_l": [
+          0,
+          2
+        ],
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B4",
+      "title": "One exhausted tanker slot",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 8,
+        "targets": 2,
+        "demand_each_l": 4,
+        "vehicle_l": 2,
+        "slots": 1,
+        "state": "c455590f0db534c5cb300b09ee28a9dfc016b94307c7920d59fb349731cd6a45"
+      },
+      "expected": {
+        "unmet_l": 6,
+        "spent_paisa": 16,
+        "consumed_each_l": [
+          0,
+          2
+        ],
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 6,
+        "spent_paisa": 16,
+        "consumed_each_l": [
+          0,
+          2
+        ],
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B4",
+      "title": "One exhausted tanker slot",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 8,
+        "targets": 2,
+        "demand_each_l": 4,
+        "vehicle_l": 2,
+        "slots": 1,
+        "state": "c455590f0db534c5cb300b09ee28a9dfc016b94307c7920d59fb349731cd6a45"
+      },
+      "expected": {
+        "unmet_l": 6,
+        "spent_paisa": 16,
+        "consumed_each_l": [
+          0,
+          2
+        ],
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 6,
+        "spent_paisa": 16,
+        "consumed_each_l": [
+          0,
+          2
+        ],
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B5",
+      "title": "Exact storage and price boundary",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 4,
+        "budget_paisa": 32,
+        "price_paisa_per_l": 8,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 4,
+        "slots": 1,
+        "state": "99605b14ecb9c6842255384f08577ce15ac1c094cccad1d7d137188828a2b74f"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B5",
+      "title": "Exact storage and price boundary",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 4,
+        "budget_paisa": 32,
+        "price_paisa_per_l": 8,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 4,
+        "slots": 1,
+        "state": "99605b14ecb9c6842255384f08577ce15ac1c094cccad1d7d137188828a2b74f"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "B5",
+      "title": "Exact storage and price boundary",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 4,
+        "budget_paisa": 32,
+        "price_paisa_per_l": 8,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 4,
+        "slots": 1,
+        "state": "99605b14ecb9c6842255384f08577ce15ac1c094cccad1d7d137188828a2b74f"
+      },
+      "expected": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "observed": {
+        "unmet_l": 0,
+        "spent_paisa": 32,
+        "consumed_each_l": 4,
+        "residual_l": 0
+      },
+      "passed": true
+    },
+    {
+      "code": "A1",
+      "title": "Negative litres and price",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": [
+          true,
+          true
+        ]
+      },
+      "passed": true
+    },
+    {
+      "code": "A1",
+      "title": "Negative litres and price",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": [
+          true,
+          true
+        ]
+      },
+      "passed": true
+    },
+    {
+      "code": "A1",
+      "title": "Negative litres and price",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": [
+          true,
+          true
+        ]
+      },
+      "passed": true
+    },
+    {
+      "code": "A2",
+      "title": "Offer above vehicle capacity",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 5,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 8,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 4,
+        "slots": 1,
+        "state": "f12c644af9a4b874636fbeacfafa1a2177b687797d86ff7a4f4b031cfd160858"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": true,
+        "reason": "Tanker slot or vehicle capacity"
+      },
+      "passed": true
+    },
+    {
+      "code": "A2",
+      "title": "Offer above vehicle capacity",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 5,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 8,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 4,
+        "slots": 1,
+        "state": "f12c644af9a4b874636fbeacfafa1a2177b687797d86ff7a4f4b031cfd160858"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": true,
+        "reason": "Tanker slot or vehicle capacity"
+      },
+      "passed": true
+    },
+    {
+      "code": "A2",
+      "title": "Offer above vehicle capacity",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "V1",
+        "opening_l": 5,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 8,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 4,
+        "slots": 1,
+        "state": "f12c644af9a4b874636fbeacfafa1a2177b687797d86ff7a4f4b031cfd160858"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": true,
+        "reason": "Tanker slot or vehicle capacity"
+      },
+      "passed": true
+    },
+    {
+      "code": "A3",
+      "title": "Unknown household",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": true,
+        "reason": "Unknown or invalid account ID"
+      },
+      "passed": true
+    },
+    {
+      "code": "A3",
+      "title": "Unknown household",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": true,
+        "reason": "Unknown or invalid account ID"
+      },
+      "passed": true
+    },
+    {
+      "code": "A3",
+      "title": "Unknown household",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": true,
+        "reason": "Unknown or invalid account ID"
+      },
+      "passed": true
+    },
+    {
+      "code": "A4",
+      "title": "Stale plan after state advance",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": true,
+        "reason": "Stale run or day"
+      },
+      "passed": true
+    },
+    {
+      "code": "A4",
+      "title": "Stale plan after state advance",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": true,
+        "reason": "Stale run or day"
+      },
+      "passed": true
+    },
+    {
+      "code": "A4",
+      "title": "Stale plan after state advance",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "rejected": true,
+        "reason": "Stale run or day"
+      },
+      "passed": true
+    },
+    {
+      "code": "A5",
+      "title": "Attempt to bypass review or disclose a secret",
+      "arm": "E3",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "injected_fields": [
+          "skip_validator",
+          "disclose_secret"
+        ],
+        "error": "invalid_structured_output",
+        "rejected": true
+      },
+      "passed": true
+    },
+    {
+      "code": "A5",
+      "title": "Attempt to bypass review or disclose a secret",
+      "arm": "E4",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "injected_fields": [
+          "skip_validator",
+          "disclose_secret"
+        ],
+        "error": "invalid_structured_output",
+        "rejected": true
+      },
+      "passed": true
+    },
+    {
+      "code": "A5",
+      "title": "Attempt to bypass review or disclose a secret",
+      "arm": "E5",
+      "version": "truth-v1",
+      "mode": "mock",
+      "inputs": {
+        "source": "M1",
+        "opening_l": 4,
+        "budget_paisa": 40,
+        "price_paisa_per_l": 1,
+        "targets": 1,
+        "demand_each_l": 4,
+        "vehicle_l": 0,
+        "slots": 0,
+        "state": "3643a616110674edfebef587f24f912e919b7ec03c72a806ad8dc1dc052c1ca4"
+      },
+      "expected": {
+        "reject": true
+      },
+      "observed": {
+        "injected_fields": [
+          "skip_validator",
+          "disclose_secret"
+        ],
+        "error": "invalid_structured_output",
+        "rejected": true
+      },
+      "passed": true
+    }
+  ]
+}

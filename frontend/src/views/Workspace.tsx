@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { CircleCheck, FlaskConical, Radio } from "lucide-react";
+import { Laboratory } from "./Laboratory";
 import { Collaboration, dayOf } from "./Collaboration";
 import { Configuration, Supervisor, armNames, type Control } from "../components/Operations";
 import type { Route } from "../components/Navigation";
@@ -175,7 +176,7 @@ function Archive({run}:{run:Run}) {
 export default function Workspace({route,control,limits}:{route:Exclude<Route,"city">;control:Control;limits:ReactNode}) {
   const run=control.run;
   return <div className={"workspacePage "+route} role="region" aria-label={titles[route]}><div className="pageInner">
-    <div className="pageTitle"><h1>{titles[route]}</h1><span><Radio size={15}/>{control.connected?"Connected":"Reconnecting"} · {run?.arm} / {run?.scenario} / {run?.mode}</span></div>
+    <div className="pageTitle"><h1>{titles[route]}</h1>{route==="lab"?<span><FlaskConical size={16}/>Synthetic · development pilots only</span>:<span><Radio size={15}/>{control.connected?"Connected":"Reconnecting"} · {run?.arm} / {run?.scenario} / {run?.mode}</span>}</div>
     {!run?<p>{control.error||"Loading run…"}</p>:<>
       {route==="configuration" && <div className="split"><Configuration control={control} expanded/><section className="sheet">
         <h2>Daily workflow limits</h2><p>Maximum provider requests and critic revisions per proposal in this browser session.</p>
@@ -187,7 +188,7 @@ export default function Workspace({route,control,limits}:{route:Exclude<Route,"c
       {route==="supervisor" && <div className="split"><Review control={control}/><Supervisor key={run.review_id} control={control}/></div>}
       {route==="overview" && <Analytics control={control}/>}
       {route==="history" && <Archive run={run}/>}
-      {route==="lab" && <section className="labPlan"><FlaskConical size={42}/><h2>Awaiting Phase 8</h2><p>Planned research protocol</p><ol>{["Freeze scenarios and seeds","Match E1–E5 initial conditions","Evaluate 15 ground-truth cases","Compare outcomes and export evidence"].map(label=><li key={label}>{label}</li>)}</ol></section>}
+      {route==="lab" && <Laboratory/>}
     </>}
   </div></div>;
 }
