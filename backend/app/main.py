@@ -53,6 +53,7 @@ class NewRun(BaseModel):
     scenario: str = "moderate"
     arm: str = "E5"
     mode: str = "mock"
+    duration: int | None = Field(default=None, ge=1, le=3650)
 
 
 class ResetRequest(BaseModel):
@@ -61,6 +62,7 @@ class ResetRequest(BaseModel):
     scenario: str | None = None
     arm: str | None = None
     mode: str | None = None
+    duration: int | None = Field(default=None, ge=1, le=3650)
 
 
 class ProposalRequest(BaseModel):
@@ -99,6 +101,16 @@ def capabilities():
             "groq_key_available": bool(provider.api_key),
             "default_sources": [source.model_dump() for source in defaults().sources],
             "maximum_requests_per_day": 12, "maximum_revisions": 2}
+
+
+@app.get(f"{PREFIX}/runs")
+def list_runs():
+    return run_store().archive()
+
+
+@app.get(f"{PREFIX}/runs/{{run_id}}/trends")
+def run_trends(run_id: str):
+    return run_command(lambda: run_store().trends(run_id))
 
 
 @app.post(f"{PREFIX}/runs")

@@ -225,3 +225,34 @@ def test_coordinator_conflict_takes_bounded_revision_route(resolve, expected_sta
     assert outcome["status"] == expected_status
     assert outcome["review"]["feasible"]
     assert environment.initial().day == 0
+
+
+@pytest.mark.parametrize("corrected", [True, False])
+def test_community_reserve_correction_is_bounded(corrected):
+    class StorageProvider:
+        mode = "mock"
+        attempts = 0
+
+        def generate(self, role, messages):
+            response = MockProvider().generate(role, messages)
+            if role != "community":
+                return response
+            self.attempts += 1
+            if self.attempts == 2:
+                feedback = json.loads(messages[-1]["content"])["review_feedback"]
+                assert "unbounded_community_request" in feedback
+                if corrected:
+                    return response
+            proposal = json.loads(response.content)
+            # The previous maximum withdrawal is now one litre too high.
+            proposal["protected_reserve_l"] += 1
+            return replace(response, content=json.dumps(proposal))
+
+    env = Environment(generate_snapshot(42, {"E-9": 34, "F-11": 33, "I-8": 33}),
+                      defaults(), "moderate")
+    provider = StorageProvider()
+    outcome = prepare(env, env.initial(), provider, arm="E5", max_revisions=0)
+    assert provider.attempts == 2
+    assert outcome["status"] == ("pending_review" if corrected else "pending_fallback_review")
+    assert outcome["calls"][4]["provider_status"] == "invalid_proposal"
+    assert outcome["requests_used"] == (7 if corrected else 6)

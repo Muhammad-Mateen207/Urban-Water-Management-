@@ -17,7 +17,7 @@ from app.providers.role_provider import (MAX_COMPLETION_TOKENS, GroqProvider,
 from app.simulation.daily import Environment, State
 from app.validation.plan import Review
 
-PROMPT_VERSION = "phase5-role-v1"
+PROMPT_VERSION = "phase7.5-role-v2"
 SLICE_ROLES = ("coordinator", "household", "tanker")
 ALL_ROLES = (*SLICE_ROLES, "government", "community", "fairness")
 
@@ -163,11 +163,24 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
                   "Keep public_rationale under 200 characters and each task under 120 characters. "
                   "For tanker offers, use each operator's max_offer_l, slots and "
                   "current_price_paisa_per_l from the verified source evidence. "
-                  "For community proposals, choose a listed community source and keep the "
-                  "protected reserve between min_protected_reserve_l and "
-                  "max_protected_reserve_l; use max_withdrawal_l and max_refill_l. "
                   "Give only concise public rationale and evidence IDs. Do not give private reasoning. "
                   "Never claim to execute or approve water deliveries.")
+        if role == "community":
+            limits = []
+            for tank in evidence[0]["sources"]:
+                reserve = tank["min_protected_reserve_l"]
+                opening = tank["opening_l"]
+                limits.append(
+                    f'{tank["id"]}: opening {opening}, reserve {reserve}..{opening}, '
+                    f'withdrawal 0..{tank["max_withdrawal_l"]} at reserve {reserve}, '
+                    f'refill 0..{tank["max_refill_l"]}.')
+            system += (
+                " Choose ONE listed tank. Integer litres only. "
+                + " ".join(limits)
+                + " For each litre of extra protected reserve reduce the available opening "
+                "stock by one. Check protected_reserve_l + proposed_withdrawal_l <= opening_l. "
+                "Refill cannot fund withdrawal. Ignore tanker and municipal offer limits. "
+                "Use sources-v1 as evidence.")
         if role == "tanker":
             current_prices = {source["id"]: source["current_price_paisa_per_l"]
                               for item in evidence if item["evidence_id"] == "sources-v1"
@@ -191,11 +204,21 @@ def run_slice(environment: Environment, state: State, provider: RoleProvider,
         wait_seconds = max(0, last_request_at + min_interval_seconds - monotonic()) if (
             last_request_at is not None and provider.mode == "live") else 0
         call["rate_limit_wait_ms"] = round(wait_seconds * 1000, 3)
+        if on_event:
+            on_event("context_received", {
+                "role": role, "task": profile.task,
+                "tools": [item["evidence_id"] for item in evidence],
+                "inputs": [{"sender": item["from_role"], "message_id": item["message_id"]}
+                           for item in prior],
+                "previous_day": prior_outcome.get("day") if prior_outcome else None,
+            })
         if wait_seconds:
             sleep(wait_seconds)
         last_request_at = monotonic()
         trace["requests_used"] += 1
         try:
+            if on_event:
+                on_event("agent_started", {"role": role, "provider": provider.mode})
             response = provider.generate(role, messages)
             call.update({"provider": response.provider, "model": response.model,
                          "prompt_tokens": response.prompt_tokens,

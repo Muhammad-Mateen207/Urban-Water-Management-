@@ -26,7 +26,7 @@ function makeCoast(blocks: Site[]) {
   const colors = [];
   const indices: number[] = [];
   const stride = width + 1;
-  const grass = new Color("#91a74e"), sand = new Color("#f2d195"), wet = new Color("#c49c69");
+  const grass = new Color("#9dad74"), sand = new Color("#e7d6b6"), wet = new Color("#c49c69");
   for (let i = 0; i < position.count; i++) {
     const d = distance(position.getX(i), position.getZ(i), blocks);
     const noise = variation(i);
@@ -82,7 +82,7 @@ const fragment = `
     float crest=noise(p*vec2(1.94,11.)+ripple*1.7);
     float cloud=noise(p*.091)*.64+noise(p*.28)*.36;
     float depth=smoothstep(-2.,17.,shore+cloud*3.);
-    vec3 water=mix(vec3(.14,.76,.65),vec3(.016,.29,.45),depth);
+    vec3 water=mix(vec3(.55,.72,.60),vec3(.20,.385,.335),depth);
     water*=.7+.44*cloud+.19*ripple+.11*crest;
     float line=shore+ripple*.62+crest*.33;
     float wash=1.-smoothstep(.26,1.04,abs(line-.57));
@@ -90,7 +90,7 @@ const fragment = `
     float sparkle=smoothstep(.77,.99,ripple*.65+crest*.35);
     float path=1.-smoothstep(0.,41.,abs(p.x*.62+p.y+34.+6.*cloud));
     water=mix(water,water*vec3(.53,.48,.7)+vec3(.75,.32,.11)*path*path*(ripple+.18),evening);
-    water+=vec3(1.,.96,.86)*(sparkle*(.36+path)+.09*path*ripple);
+    water+=vec3(1.,.96,.86)*(sparkle*(.22+path)+.09*path*ripple);
     gl_FragColor=vec4(mix(water,vec3(.87,.99,1.),wash*(.42+.46*crest)+swell*.37*ripple),1.);
     #include <colorspace_fragment>
   }`;

@@ -3,14 +3,14 @@ import { expect, test } from "@playwright/test";
 test("capture the Phase 7 audit states from a supervised mock run", async ({ page }) => {
   test.setTimeout(180_000);
   await page.goto("/");
-  await expect(page.locator("canvas")).toBeVisible();
+  await expect(page.locator("canvas")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Step day" })).toBeEnabled({ timeout: 30_000 });
-  await page.screenshot({ path: "../docs/phase7-audit-city.png" });
+  await page.screenshot({ path: "test-results/phase7-audit-city.png" });
 
   await page.getByRole("button", { name: "Operations" }).click();
   await page.getByRole("tab", { name: "configuration" }).click();
   await page.getByLabel("Scenario").selectOption("combined");
-  await page.screenshot({ path: "../docs/phase7-audit-configuration.png" });
+  await page.screenshot({ path: "test-results/phase7-audit-configuration.png" });
   await Promise.all([
     page.waitForEvent("load"),
     page.getByRole("button", { name: "Start new run with these settings" }).click(),
@@ -22,7 +22,7 @@ test("capture the Phase 7 audit states from a supervised mock run", async ({ pag
   const before = await (await page.request.get(url + "/snapshot")).json();
 
   await page.getByRole("button", { name: "Step day" }).click();
-  await page.screenshot({ path: "../docs/phase7-audit-active.png" });
+  await page.screenshot({ path: "test-results/phase7-audit-active.png" });
   await expect.poll(async () => (await (await page.request.get(url)).json()).status, { timeout: 45_000 }).toBe("pending_review");
   const pending = await (await page.request.get(url)).json();
   expect((await (await page.request.get(url + "/snapshot")).json()).stocks).toEqual(before.stocks);
@@ -33,10 +33,10 @@ test("capture the Phase 7 audit states from a supervised mock run", async ({ pag
   await page.getByRole("button", { name: "Operations" }).click();
   await page.getByRole("tab", { name: "agents" }).click();
   await expect(page.locator(".messageRecord")).toHaveCount(pending.pending.workflow.messages.length, { timeout: 30_000 });
-  await page.screenshot({ path: "../docs/phase7-audit-agents.png" });
+  await page.screenshot({ path: "test-results/phase7-audit-agents.png" });
   await page.getByRole("tab", { name: "supervisor" }).click();
   await expect(page.getByRole("button", { name: "Approve and execute" })).toBeEnabled();
-  await page.screenshot({ path: "../docs/phase7-audit-review.png" });
+  await page.screenshot({ path: "test-results/phase7-audit-review.png" });
 
   await page.getByRole("button", { name: "Approve and execute" }).click();
   await expect.poll(async () => (await (await page.request.get(url)).json()).day, { timeout: 30_000 }).toBe(1);
@@ -46,9 +46,9 @@ test("capture the Phase 7 audit states from a supervised mock run", async ({ pag
   expect(after.metrics.water_balance_residual_l).toBe(0);
   await expect(page.locator(".deliveryBanner")).toContainText("Day 1 committed");
   await page.getByRole("button", { name: "Operations" }).click();
-  await page.screenshot({ path: "../docs/phase7-audit-delivery-start.png" });
+  await page.screenshot({ path: "test-results/phase7-audit-delivery-start.png" });
   await page.waitForTimeout(1800);
-  await page.screenshot({ path: "../docs/phase7-audit-delivery-progress.png" });
+  await page.screenshot({ path: "test-results/phase7-audit-delivery-progress.png" });
 
   const home = after.latest.transfers.find((item: { destination: string }) => item.destination.startsWith("HH-"))?.destination;
   expect(home).toBeTruthy();
@@ -56,5 +56,5 @@ test("capture the Phase 7 audit states from a supervised mock run", async ({ pag
   await page.getByPlaceholder("Search household ID").press("Enter");
   await expect(page.locator(".details h2")).toHaveText(home);
   await expect(page.locator(".waterOutcome")).toContainText("consumed");
-  await page.screenshot({ path: "../docs/phase7-audit-household.png" });
+  await page.screenshot({ path: "test-results/phase7-audit-household.png" });
 });

@@ -81,6 +81,7 @@ class RunStore:
                 );
             """)
             for table, column, definition in (
+                    ("runs", "duration", "INTEGER"),
                     ("runs", "paused", "INTEGER NOT NULL DEFAULT 0"),
                     ("runs", "override_json", "TEXT NOT NULL DEFAULT '{}'"),
                     ("events", "created_at", "TEXT NOT NULL DEFAULT ''")):
@@ -126,19 +127,39 @@ class RunStore:
             raise RunError("Invalid run configuration")
 
     def create(self, *, seed: int = 42, scenario: str = "moderate",
-               arm: str = "E5", mode: str = "mock") -> dict:
+               arm: str = "E5", mode: str = "mock", duration: int | None = None) -> dict:
+        self._check_duration(duration)
         self._check_config(seed=seed, scenario=scenario, arm=arm, mode=mode)
         run_id = uuid4().hex
         city = generate_snapshot(seed, COUNTS).model_copy(update={"run_id": run_id})
         environment = Environment(city, defaults(), scenario)
         state = environment.initial()
         with self.connect() as db:
-            db.execute("INSERT INTO runs(id,seed,scenario,arm,mode,day,state_json,status) "
-                       "VALUES(?,?,?,?,?,?,?,?)",
-                       (run_id, seed, scenario, arm, mode, 0, encode(asdict(state)), "ready"))
+            db.execute("INSERT INTO runs(id,seed,scenario,arm,mode,day,state_json,status,duration) "
+                       "VALUES(?,?,?,?,?,?,?,?,?)",
+                       (run_id, seed, scenario, arm, mode, 0, encode(asdict(state)), "ready", duration))
             self._event(db, run_id, 0, "run_created", {"arm": arm, "mode": mode,
-                                                         "scenario": scenario, "seed": seed})
+                                                         "scenario": scenario, "seed": seed, "duration": duration})
         return self.get(run_id)
+
+    @staticmethod
+    def _check_duration(duration: int | None):
+        if duration is not None and (type(duration) is not int or duration < 1 or duration > 3650):
+            raise RunError("Choose a duration of 1 to 3650 days")
+
+    def archive(self) -> list[dict]:
+        with self.connect() as db:
+            return [dict(row) for row in db.execute(
+                "SELECT id AS run_id, seed, scenario, arm, mode, day, status, duration "
+                "FROM runs ORDER BY rowid DESC")]
+
+    def trends(self, run_id: str) -> list[dict]:
+        with self.connect() as db:
+            self._row(db, run_id)
+            return [{"day": row["day"], "metrics": json.loads(row["metrics"] or "{}")}
+                    for row in db.execute(
+                        "SELECT day, json_extract(result_json, '$.metrics') AS metrics "
+                        "FROM days WHERE run_id=? ORDER BY day", (run_id,))]
 
     def get(self, run_id: str) -> dict:
         with self.connect() as db:
@@ -146,7 +167,7 @@ class RunStore:
             return {"run_id": run_id, "seed": row["seed"], "scenario": row["scenario"],
                     "arm": row["arm"], "mode": row["mode"], "day": row["day"],
                     "state": json.loads(row["state_json"]), "status": row["status"],
-                    "paused": bool(row["paused"]),
+                    "paused": bool(row["paused"]), "duration": row["duration"],
                     "supervisor_changes": json.loads(row["override_json"]),
                     "pending": json.loads(row["pending_json"]) if row["pending_json"] else None,
                     "review_id": row["review_id"], "feedback": row["feedback"]}
@@ -196,7 +217,7 @@ class RunStore:
                     "scenario": row["scenario"], "arm": row["arm"], "mode": row["mode"],
                     "dataset": environment.city.dataset, "data_status": "synthetic",
                     "day": state.day, "state_version": state.day,
-                    "status": row["status"], "paused": bool(row["paused"]),
+                    "status": row["status"], "paused": bool(row["paused"]), "duration": row["duration"],
                     "review_id": row["review_id"],
                     "households": [home.model_dump() for home in environment.city.households],
                     "sources": [{**source.model_dump(), "current_stock_l": stock[source.id],
@@ -244,6 +265,8 @@ class RunStore:
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = self._row(db, run_id)
+            if row["duration"] is not None and row["day"] >= row["duration"]:
+                raise RunError("Run duration reached")
             if (row["pending_json"] or row["paused"] or
                     row["status"] not in ("ready", "needs_revision", "failed")):
                 raise RunError("Run is not ready for a new day")
@@ -279,7 +302,8 @@ class RunStore:
 
     def reset(self, run_id: str, *, seed: int | None = None,
               scenario: str | None = None, arm: str | None = None,
-              mode: str | None = None) -> dict:
+              mode: str | None = None, duration: int | None = None) -> dict:
+        self._check_duration(duration)
         with self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
             row = self._row(db, run_id)
@@ -293,7 +317,7 @@ class RunStore:
             db.execute("UPDATE runs SET status='stopped',pending_json=NULL,review_id=NULL "
                        "WHERE id=?", (run_id,))
             self._event(db, run_id, row["day"], "run_stopped", {})
-        return self.create(**config)
+        return self.create(**config, duration=duration if duration is not None else row["duration"])
 
     def _progress(self, run_id: str, day: int, kind: str, payload: dict) -> None:
         with self.connect() as db:
@@ -380,6 +404,10 @@ class RunStore:
                                  feedback=feedback, prior_outcome=prior_outcome,
                                  supervisor_changes=supervisor_changes,
                                  on_event=progress)
+            if result.get("plan") and (result.get("review") or {}).get("feasible"):
+                projected = validate(environment, state, Plan.model_validate(result["plan"])).projected
+                if projected:
+                    result["projected_metrics"] = asdict(measure(environment, projected))
         except Exception as error:
             with self.connect() as db:
                 db.execute("BEGIN IMMEDIATE")

@@ -10,33 +10,39 @@ import { accents } from "./model";
 import { Infrastructure } from "./Infrastructure";
 import type { RunEvent, RunSnapshot } from "../api/runs";
 
-function WaterStatus({city, homes}: {city: RunSnapshot; homes: Household[]}) {
+export type Layer = "satisfaction"|"storage"|"budget"|"off";
+function WaterStatus({city, homes,layer}: {layer:Layer;city: RunSnapshot; homes: Household[]}) {
   const ref = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
     const marker = new Object3D();
-    const palette = {satisfied:"#42c58a",partial:"#f5bd4c",unmet:"#ed6673",not_run:"#8a9aab"};
+    const palette = {satisfied:"#40916C",partial:"#CA8A04",unmet:"#bd342f",not_run:"#8a9aab"};
     homes.forEach((home, index) => {
       marker.position.set(home.x, .26, home.z);
       marker.rotation.x = -Math.PI/2;
       marker.updateMatrix();
       ref.current!.setMatrixAt(index, marker.matrix);
-      ref.current!.setColorAt(index, new Color(palette[city.household_state[index]!.satisfaction]));
+      const water=city.household_state[index]!;
+      const fraction=layer==="storage" ? water.current_stock_l/home.storage_capacity_l :
+        home.water_budget_paisa && water.outcome ? water.outcome.remaining_budget_paisa/home.water_budget_paisa : null;
+      const shade=layer==="satisfaction"?palette[water.satisfaction]:fraction==null?palette.not_run:
+        fraction<=0?palette.unmet:fraction<.5?palette.partial:palette.satisfied;
+      ref.current!.setColorAt(index,new Color(shade));
     });
     ref.current!.instanceMatrix.needsUpdate = true;
     ref.current!.instanceColor!.needsUpdate = true;
-  }, [city, homes]);
+  }, [city, homes,layer]);
   return <instancedMesh ref={ref} args={[undefined,undefined,homes.length]} raycast={() => null} frustumCulled={false}>
     <torusGeometry args={[3.9,.16,5,28]}/><meshBasicMaterial/>
   </instancedMesh>;
 }
 
-function ZoneHighlight({ homes, zone }: { homes: Household[]; zone: Zone }) {
-  const members = homes.filter(home => home.zone === zone);
+function Highlight({ homes, zone }: { homes: Household[]; zone?: Zone }) {
+  const members = zone ? homes.filter(home => home.zone === zone) : homes;
   const ref = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
     const marker = new Object3D();
     members.forEach((home, index) => {
-      marker.position.set(home.x, 0.28, home.z);
+      marker.position.set(home.x, zone ? .28 : 7, home.z);
       marker.rotation.set(-Math.PI / 2, 0, 0);
       marker.updateMatrix();
       ref.current!.setMatrixAt(index, marker.matrix);
@@ -46,8 +52,8 @@ function ZoneHighlight({ homes, zone }: { homes: Household[]; zone: Zone }) {
   }, [members]);
   return <instancedMesh ref={ref} args={[undefined, undefined, members.length]}
     raycast={() => null} frustumCulled={false}>
-    <torusGeometry args={[4.35, 0.12, 5, 32]}/>
-    <meshBasicMaterial color={accents[zone]}/>
+    {zone ? <torusGeometry args={[4.35, 0.12, 5, 32]}/> : <octahedronGeometry args={[1.15]}/>}
+    <meshBasicMaterial color={zone ? accents[zone] : '#E85D04'}/>
   </instancedMesh>;
 }
 
@@ -106,19 +112,22 @@ function Batch({ parts, shape, evening }: { parts: Part[]; shape: Shape; evening
 }
 
 interface Props {
+  proposedHomes: Household[];
   homes: Household[];
   selected: Household | null;
   activeZone: Zone | null;
   evening: boolean;
   onSelect: (h: Household) => void;
   current?: RunSnapshot | null;
+  layer: Layer;
+  routes: boolean;
   pipes?: boolean;
   deliveryEvent?: RunEvent | null;
   speed?: number;
   onSourceSelect?: (id:string)=>void;
 }
 
-export function Island({ homes, selected, activeZone, onSelect, evening, current, pipes=false, deliveryEvent=null, speed=1, onSourceSelect=()=>{} }: Props) {
+export function Island({ proposedHomes, layer, routes, homes, selected, activeZone, onSelect, evening, current, pipes=false, deliveryEvent=null, speed=1, onSourceSelect=()=>{} }: Props) {
   const {m, blocks} = useMemo(() => cityModel(homes), [homes]);
   const [hover, setHover] = useState<Household | null>(null);
   const ref = useRef<InstancedMesh>(null);
@@ -144,9 +153,10 @@ export function Island({ homes, selected, activeZone, onSelect, evening, current
       shadow-camera-left={-80} shadow-camera-right={80} shadow-camera-top={80}
       shadow-camera-bottom={-80} shadow-camera-far={250} />
     <Coast blocks={blocks} evening={evening}/>
-    <Infrastructure city={current ?? null} pipes={pipes} event={deliveryEvent} speed={speed} onSelect={onSourceSelect}/>
-    {current && current.day > 0 && <WaterStatus city={current} homes={homes}/>}
-    {activeZone && <ZoneHighlight homes={homes} zone={activeZone}/>}
+    <Infrastructure routes={routes} city={current ?? null} pipes={pipes} event={deliveryEvent} speed={speed} onSelect={onSourceSelect}/>
+    {current && layer!=="off" && (current.day>0 || layer==="storage") && <WaterStatus layer={layer} city={current} homes={homes}/>}
+    {proposedHomes.length>0 && <Highlight homes={proposedHomes}/>}
+    {activeZone && <Highlight homes={homes} zone={activeZone}/>}
     {(Object.keys(m) as Shape[]).map(shape => (shape !== "pool" || evening) && <Batch key={shape} shape={shape}
       parts={m[shape].parts} evening={evening && (shape === "litWindow" || shape === "lamp")}/>)}
     <instancedMesh ref={ref} args={[undefined, undefined, homes.length]}
@@ -172,11 +182,11 @@ export function Island({ homes, selected, activeZone, onSelect, evening, current
         {[-1, 1].map(sign => <group key={sign}>
           <mesh position={[sign * 3.08, 0, 0]}>
             <boxGeometry args={[0.14, 0.15, 5.6]} />
-            <meshBasicMaterial color={i === 0 ? "#146aff" : "#48deff"} />
+            <meshBasicMaterial color={i === 0 ? "#1B4332" : "#90dbb1"} />
           </mesh>
           <mesh position={[0, 0, sign * 2.75]}>
             <boxGeometry args={[6.3, 0.15, 0.14]} />
-            <meshBasicMaterial color={i === 0 ? "#146aff" : "#48deff"} />
+            <meshBasicMaterial color={i === 0 ? "#1B4332" : "#90dbb1"} />
           </mesh>
         </group>)}
       </group>)}

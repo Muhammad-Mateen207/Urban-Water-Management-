@@ -73,3 +73,12 @@ Phase 2 uses a pure offline daily transition over immutable opening stocks. Inte
 - Keep the audit's two-day E1–E5 API cohort separate from research experiments. Its automated approval is a test protocol, and E3–E5 outputs are mock. Preserve the raw local traces and publish only the small labeled summary and screenshots.
 - Retain the community-role semantic bound. The capped live E5 attempt failed it twice; do not clamp the model's output, substitute mock responses or claim that a full live E5 day completed.
 - Mark the Phase 7 gate conditionally ready for Phase 8 planning, with full live E5, enforceable government group priority, baseline sensitivity, optimization objectives and dynamic municipal/community visuals recorded as unresolved acceptance or research concerns. Phase 8 still requires explicit user approval.
+
+## Phase 7.5 · Supervised workspaces and event evidence
+
+- Keep one active run session, cursor and mounted map across the seven workspaces. Hash navigation permits direct local links without introducing a router dependency.
+- Use Warm Alabaster, Paper and Sand as surfaces, Pine and Moss for infrastructure, Gold for cautions and Vermilion for agent activity and proposed interventions. Instrument Sans Variable and Space Mono ship locally through pinned Fontsource packages.
+- Draw links from supplied message IDs. New calls report context receipt and processing start. Earlier records can establish fewer links. Replay advances only a display cursor. The public rationale is a model statement and may differ from measured results.
+- Show proposal metrics only after the backend independently validates a projected day. Use static diamonds for potential recipients and animate only committed transfers. Keep pending, rejected and historical states separate.
+- Enforce optional duration at atomic work reservation. Existing records keep the original unbounded horizon. Auto start has no decision authority. The live supervisor confirms each action.
+- Keep group priorities and affordability concerns visible as advisory inputs. Preserve the existing optimizer and comparator definitions for protocol review before experiments.

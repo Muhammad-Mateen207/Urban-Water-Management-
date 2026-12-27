@@ -1,8 +1,10 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { CircleHelp, Database, X } from "lucide-react";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/instrument-sans/index.css";
+import "@fontsource/space-mono/latin-400.css";
 import "./style.css";
+import "./workspaces.css";
 import { fetchSnapshot, type Snapshot } from "./api/snapshot";
 
 const Explorer = lazy(() => import("./views/Explorer"));
@@ -17,7 +19,7 @@ function Guide() {
       <button className="icon" aria-label="Close guide" onClick={() => modal.current?.close()}><X size={18}/></button>
       <h2 id="guide-title">Explore the city</h2>
       <p>Choose a building or search an ID such as HH-027 to inspect its starting household profile. Select a zone to zoom in.</p>
-      <p>Drag to orbit, right-drag to pan and scroll to zoom. On touch screens, drag with one finger or pan and pinch with two.</p>
+      <p>On touch screens, drag with one finger or pan and pinch with two.</p>
       <p>With the map focused, use Q/E to orbit, arrows to pan, +/− to zoom and Home to reset.</p>
       <p>Try Golden hour and Auto orbit for a slow turn around the city or a focused house. Drag to stop. These visual controls leave the day and household records unchanged.</p>
       <p>The city starts from a synthetic Day 0 snapshot. Open Operations to step a day, inspect role proposals and approve a validated plan. Households and vehicles update from committed backend events.</p>
@@ -51,8 +53,12 @@ function App() {
   const loading = <div className="message" role="status">Loading the 3D city…</div>;
   return <>
     <header className="appHeader">
-      <div className="brand"><img src="/water.svg" width="33" height="38" alt=""/>
-        <div><span className="brandEyebrow">COASTAL CITY / OPERATIONS</span><h1>Urban Water Intelligence</h1></div>
+      <div className="brand"><svg className="watermark" width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+          <path fill="currentColor" d="M2 6h9v19a10 10 0 0 0 20 0V6h9v19a19 19 0 0 1-38 0z"/>
+          <path fill="currentColor" d="M16 6h10v19a5 5 0 0 1-10 0z"/>
+          <circle fill="var(--signal)" cx="35.5" cy="6" r="5"/>
+        </svg>
+        <div><span className="brandEyebrow">Coastal City / Simulation</span><h1>Urban Water Intelligence</h1></div>
       </div>
       <div id="view-slot" className="headerViews"/>
       <div id="control-slot" className="headerControls"/>

@@ -173,3 +173,50 @@ def test_api_exposes_versioned_run_and_rejects_cross_origin(tmp_path, monkeypatc
     paused = client.post(f"/api/v1/runs/{run_id}/pause")
     assert paused.status_code == 200 and paused.json()["paused"]
     assert client.post(f"/api/v1/runs/{run_id}/step", json={}).status_code == 409
+
+
+@pytest.mark.parametrize("arm", ["E1", "E2", "E3", "E4", "E5"])
+def test_duration_history_and_projection(tmp_path, monkeypatch, arm):
+    db = store(tmp_path)
+    monkeypatch.setattr(main, "run_store", lambda: db)
+    with TestClient(main.app) as client:
+        path = "/api/v1/runs"
+        config = {"arm": arm, "mode": "offline" if arm in ("E1", "E2") else "mock",
+                  "duration": 1}
+        assert client.post(path, json={**config, "duration": 0}).status_code == 422
+        run_id = client.post(path, json=config).json()["run_id"]
+        url = path + "/" + run_id
+        assert client.get(url + "/trends").json() == []
+        assert client.post(url + "/step", json={}).status_code == 202
+        candidate = client.get(url).json()
+        expected = candidate["pending"]["workflow"]["projected_metrics"]
+        assert client.get(url + "/trends").json() == []
+        assert client.post(url + "/decisions", json=approval(candidate)).status_code == 200
+        assert client.get(url + "/trends").json() == [{"day": 1, "metrics": expected}]
+        assert expected["water_balance_residual_l"] == 0
+        assert client.post(url + "/step", json={}).status_code == 409
+        assert client.get(path).json()[0]["day"] == 1
+        assert client.get(path).json()[0]["duration"] == 1
+
+
+def test_context_links_only_reference_prior_public_messages(tmp_path):
+    db = store(tmp_path)
+    run_id = db.create(arm="E5")["run_id"]
+    db.propose(run_id)
+    seen = {}
+    active = None
+    for event in db.events(run_id):
+        data = event["payload"]
+        if event["kind"] == "context_received":
+            active = data["role"]
+            assert data["task"] and data["tools"]
+            for item in data["inputs"]:
+                assert seen[item["message_id"]] == item["sender"]
+            if active == "household":
+                assert data["inputs"][0]["sender"] == "coordinator"
+        elif event["kind"] == "agent_started":
+            assert active == data["role"]
+        elif event["kind"] == "role_message":
+            assert active == data["from_role"]
+            seen[data["message_id"]] = active
+    assert len(set(seen.values())) == 6

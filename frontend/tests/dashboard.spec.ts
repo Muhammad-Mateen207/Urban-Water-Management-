@@ -5,9 +5,11 @@ test("stale API route shows a useful status and automatically recovers", async (
   await page.route("**/api/v1/config/capabilities", route => stale
     ? route.fulfill({status:404, contentType:"application/json", body:'{"detail":"Not Found"}'})
     : route.continue());
+  const unavailable=page.waitForResponse(r=>r.url().endsWith("/api/v1/config/capabilities") && r.status()===404);
   await page.goto("/");
+  await unavailable;
   await expect(page.locator("canvas")).toBeVisible({timeout:15_000});
-  await expect(page.getByRole("alert")).toContainText("older build");
+  await expect(page.getByRole("alert")).toContainText("older build",{timeout:30_000});
   const toast = (await page.locator(".opsToast").boundingBox())!;
   const header = (await page.locator(".appHeader").boundingBox())!;
   expect(toast.y).toBeGreaterThan(header.y + header.height);
@@ -37,6 +39,8 @@ test("header dock and viewport controls remain usable at desktop and narrow widt
     await page.getByRole("button",{name:"Operations"}).click();
     await expect(page.getByRole("tab",{name:"overview"})).toBeVisible();
     const panel = (await page.locator(".opsPanel").boundingBox())!;
+    const playback = (await page.locator(".cityBar").boundingBox())!;
+    expect(panel.y + panel.height).toBeLessThanOrEqual(playback.y);
     expect(panel.x).toBeGreaterThanOrEqual(0);
     expect(panel.x + panel.width).toBeLessThanOrEqual(width + 1);
     await page.getByRole("button",{name:"Operations"}).click();

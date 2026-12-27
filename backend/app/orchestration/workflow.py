@@ -87,11 +87,13 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
             failed_role = trace["calls"][-1]["role"]
             if provider.mode == "live":
                 sleep(live_interval_seconds)
+            errors = trace["calls"][-1].get("validation_errors", [])
+            correction = f"Correct {failed_role} proposal: {errors[:2]}. "
             retry = run_slice(environment, state, provider,
                               max_requests=remaining - trace["requests_used"],
                               roles=selected[selected.index(failed_role):],
                               prior_messages=tuple(trace["messages"]),
-                              review_feedback=work["feedback"],
+                              review_feedback=correction + work["feedback"],
                               prior_outcome=prior_outcome,
                               min_interval_seconds=live_interval_seconds
                               if provider.mode == "live" else 0,
@@ -164,6 +166,9 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
                         municipal_cap_l_per_household=municipal_cap)
         record = {"round": work["revisions"], "issues": issues,
                   "roles_consulted": sorted(proposals),
+                  "tanker_price_ceiling_paisa_per_l": tanker_ceiling,
+                  "advisory_priority_groups": government.get("priority_groups", []),
+                  "affordability_concerns": concerns,
                   "accepted_policy": policy.model_dump(),
                   "supervisor_changes": supervisor_changes}
         emit("policy_negotiated", record)

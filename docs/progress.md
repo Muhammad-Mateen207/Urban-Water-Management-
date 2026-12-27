@@ -192,3 +192,15 @@ An isolated API audit ran E1–E5 in four matched scenario/seed blocks for two d
 A new capped Free-plan live E5 attempt reached four validated roles (coordinator, household, tanker, government), then rejected two community responses above verified withdrawal/refill bounds. Six genuine requests, no HTTP 429, **zero committed days** and no fairness call; the fallback candidate was not approved. Its ignored local trace is preserved. Live multi-day E5, enforceable government group priority, broad objective coverage, E1 scenario sensitivity and dynamic municipal/community flow visuals remain outstanding. The original private documents and earlier experiment outputs were preserved; audit scripts now refuse to overwrite their v1 evidence.
 
 **Exact next gate:** user review of the Phase 7 audit and a decision on remaining Phase 7 gaps. Do not begin Phase 8 until separately approved.
+
+### Phase 7.5 · Interactive city and agent workspaces
+
+**Redesign PASS across verification runs. Conditional readiness for the next gate.** See the [verification matrix and screenshots](phase7.5-verification.md) and [live audit](phase7.5-audit.md).
+
+Implemented the light visual identity, persistent navigation, city layers and day timeline, run setup, six-role event diagram, recorded replay, decision review, committed analytics, searchable audit history and a read-only lab outline. Added optional server-enforced horizons, an archive and trends API, projection evidence, message links between role inputs and outputs, and bounded community proposal corrections. Removed the three gesture hints. Hidden workspaces suspend map rendering.
+
+119 backend tests, typecheck and production build passed. All 12 Playwright cases passed across the full attempt and focused reruns. The first full pass had three failures. Two mock attempts produced solver UNKNOWN and remained unapproved. The final supervised mock E5 run completed both days with zero balance residuals. Visually reviewed seven workspaces at three desktop sizes plus inspectors, playback and delivery frames.
+
+The original Free-plan evidence is preserved. Six roles generated live Day 1 and Day 2 proposals. The owner approved Day 1 only. The second proposal is independently feasible, the critic requested revision, and the plan remains pending. Government priorities and affordability concerns are advisory. Baseline sensitivity, optimizer coverage and resource variability remain documented research limitations.
+
+**Next gate** — owner review of Phase 7.5. A decision on the pending live plan is separate from approval to begin Phase 8.

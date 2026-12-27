@@ -1,6 +1,6 @@
 # Urban Water Intelligence
 
-**Phase 7 · Supervised interactive 3D simulator** | Agent Based Modelling, UET Lahore
+**Phase 7.5 · Supervised interactive 3D simulator** | Agent Based Modelling, UET Lahore
 
 *An Agentic AI-Based Framework for Equitable and Adaptive Urban Water Distribution Under Scarcity*
 
@@ -8,7 +8,13 @@ Can supervised coordination improve essential water access and affordability dur
 
 **Run a supervised day.** FastAPI owns a seeded synthetic population across E-9, F-11 and I-8, current stocks, plans and decisions. The React Three Fiber city displays 100 selectable homes, source structures, pipes and tanker routes in Coastal City. Open **Operations** to step a day, inspect role messages, review a feasible candidate and explicitly approve its execution. The map and metrics update from committed backend results.
 
-![Operations header and unobstructed Phase 7 city](docs/operations-hud.png)
+![Coastal City with the supervised Day 1 outcome](docs/phase7.5/after/1440-city.png)
+
+**Explore the workspaces.** Choose the scenario, seed, duration and strategy in Configuration. Auto start prepares the next day and waits for explicit approval. In AI operations select a role, inspect the decision timeline or replay a committed day. Orange diamonds in Map layers identify proposed household destinations. Analytics shows committed outcomes only. Audit trail searches prior runs and their decisions. Research lab describes the planned protocol and does not launch experiments.
+
+![Role diagram and public recommendations](docs/phase7.5/after/1440-agents.png)
+
+See the [Phase 7.5 verification and screenshots](docs/phase7.5-verification.md) and [live review record](docs/phase7.5-audit.md).
 
 ![Phase 1 city explorer with all three synthetic zones](docs/city-phase1.png)
 

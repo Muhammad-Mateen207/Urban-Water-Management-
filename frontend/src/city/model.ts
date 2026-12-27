@@ -13,7 +13,7 @@ export function variation(key: number) {
 }
 
 export const accents: Record<Zone, string> = {
-  "E-9": "#ee8052", "F-11": "#138c82", "I-8": "#5274df",
+  "E-9": "#CA8A04", "F-11": "#40916C", "I-8": "#1B4332",
 };
 
 export const floors = (i: number) => {
