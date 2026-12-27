@@ -78,7 +78,7 @@ def test_matching_residuals_history_and_archives(store):
 
 def test_protocol_caps_and_provider_guard(store):
     api = TestClient(app)
-    for patch in ({"formal": True}, {"arms": ["E6"]}, {"days": 0}, {"seeds": [1,1]},
+    for patch in ({"formal": True}, {"arms": ["E7"]}, {"days": 0}, {"seeds": [1,1]},
                   {"requests": 13}, {"revisions": 3}, {"work": 0}):
         assert api.post(BASE+"/pilots", json={**CFG, **patch}).status_code == 422
     for patch in (dict(arms=["E5"], provider="live", free_confirmed=True),
@@ -129,7 +129,7 @@ def test_live_review_gate_with_provider_double(store, monkeypatch):
     assert pending["status"] == "review" and pending["resolved"] == 0
     assert pending["rows"][0]["metrics"] == {}
     raw = pending["raw"][0]
-    req = ReviewRequest(review_id=raw["review_id"], plan_id=raw["workflow"]["plan"]["plan_id"],
+    req = ReviewRequest(reviewer="R-101", review_id=raw["review_id"], plan_id=raw["workflow"]["plan"]["plan_id"],
                         action="approve", reason="Test gate only", version=0, idempotency_key=uuid4().hex)
     for bad in ({"version":1},{"plan_id":"bad"},{"review_id":"stale"},{"reason":"offline-test-sentinel"}):
         with pytest.raises(LabError):
@@ -188,3 +188,127 @@ def test_matched_seed_statistics(store):
     assert pair["dz"] == pytest.approx(2/2.5**.5)
     assert pair["interval"] == pytest.approx([2-2.776/2**.5,2+2.776/2**.5])
     assert compare(cfg,rows[:-1])["pairs"][0]["interval"] is None
+
+
+def test_optimizer_control_is_offline_and_reproducible(store, monkeypatch):
+    def forbidden(*args, **kwargs):
+        pytest.fail("E6 must not invoke LangGraph or inference")
+    monkeypatch.setattr("app.research.evaluation.prepare", forbidden)
+    cfg = Pilot(**{**CFG, "arms":["E6"], "provider":"live", "days":1})
+    assert cfg.workload()["live_cap"] == 0 and cfg.workload()["solves"] == 1
+    results = []
+    for _ in range(2):
+        bid = store.launch(cfg)
+        store.start(bid)
+        result = finished(store, bid)
+        record = result["raw"][0]
+        assert record["mode"] == "offline" and record["workflow"]["calls"] == []
+        assert record["workflow"]["messages"] == [] and record["workflow"]["review"]["feasible"]
+        assert record["projection"]["metrics"]["water_balance_residual_l"] == 0
+        assert result["analysis"]["groups"][0]["mode"] == "offline"
+        assert result["analysis"]["groups"][0]["solver_ms"] > 0
+        results.append(record["projection"])
+    assert results[0] == results[1]
+
+
+@pytest.mark.parametrize("signal", ["priority", "affordability"])
+def test_bounded_tie_changes_allocation_without_changing_primary_levels(signal):
+    from app.research.cases import fixture
+    from app.optimization.allocation import EquitySignals, optimize
+    from app.validation.plan import validate
+    from app.simulation.daily import Environment
+    from pydantic import ValidationError
+    # A single 1-paisa litre, two identical 4 L demands. Either can buy it.
+    base = fixture(("tie","tie","M1",1,1,2,0))
+    homes = tuple(h.model_copy(update={"income_group": group}) for h,group in
+                  zip(base.city.households, ["Lower","Middle"]+["Higher"]*98, strict=True))
+    env = Environment(base.city.model_copy(update={"households":homes}),base.settings)
+    state = env.initial()
+    before = optimize(env,state,deterministic_limit=.3)
+    assert before.status == "OPTIMAL"
+    recipient = before.plan.transfers[0].destination
+    winner = homes[0] if recipient == homes[0].id else homes[1]
+    other = homes[1] if winner == homes[0] else homes[0]
+    signals = (EquitySignals(priority=other.income_group) if signal=="priority" else
+               EquitySignals(concerns=(winner.income_group,)))
+    evidence = []
+    after = optimize(env,state,deterministic_limit=.3,equity=signals,
+                     observe=lambda kind,payload:evidence.append((kind,payload)))
+    assert after.plan.transfers[0].destination == other.id
+    assert after.objective == before.objective
+    assert evidence[-1][1]["applied"] and evidence[-1][1]["after"] > evidence[-1][1]["before"]
+    for solution in (before,after):
+        day = validate(env,state,solution.plan).projected
+        assert day.system.residual() == 0
+        assert sum(h.spent_paisa for h in day.households.values()) == 1
+        assert sum(h.unmet_l for h in day.households.values()) == 7
+    with pytest.raises(ValidationError):
+        EquitySignals(priority="unverified")
+
+
+def test_equity_provenance_and_no_op():
+    from app.research.cases import fixture, CASES
+    env = fixture(CASES[1])
+    for arm in ["E3","E4","E5","E6"]:
+        for policy in ["primary","equity-roles","equity-common"]:
+            cfg = Pilot(**{**CFG,"arms":[arm],"days":1,"policy":policy})
+            result = evaluate(env,env.initial(),arm,cfg)
+            assert result["projection"]["metrics"]["unmet_l"] == 4
+            checks = [e["payload"] for e in result["events"] if e["kind"]=="equity_review"]
+            if policy == "primary":
+                assert not checks
+            else:
+                assert checks and not checks[-1]["applied"]
+                active = policy == "equity-common" or arm in ("E4","E5")
+                assert checks[-1]["signals"]["priority"] == ("Lower" if active else None)
+
+
+def test_review_override_and_human_rule_gate(store):
+    for arm in ("E1","E4"):
+        cfg = Pilot(**{**CFG,"arms":[arm],"days":1,"supervision":"human"})
+        bid = store.launch(cfg)
+        store.start(bid)
+        pending = finished(store,bid)
+        assert pending["status"]=="review" and pending["resolved"]==0
+        record = pending["raw"][0]
+        revise = record["supervision"]["verdict"] == "revise"
+        assert revise == (arm=="E4")
+        request = ReviewRequest(reviewer="R-123", action="approve", version=0,
+            reason="Synthetic reviewer regression only", override=not revise,
+            review_id=record["review_id"], plan_id=record["workflow"]["plan"]["plan_id"],
+            idempotency_key=uuid4().hex)
+        with pytest.raises(LabError,match="override"):
+            store.decide(bid,request)
+        store.decide(bid,request.model_copy(update={"override":revise}))
+        audit = store.detail(bid,0)["supervision"]
+        assert audit["override"] == revise and audit["reviewer"] == "R-123"
+        assert audit["method"] == "human" and audit["wait_ms"] >= 0
+
+
+def test_frozen_matching_preserves_denominators(store):
+    api = TestClient(app)
+    def batch(arm, **patch):
+        cfg = Pilot(**{**CFG,"arms":[arm],"days":1,"requests":1,**patch})
+        bid = store.launch(cfg)
+        store.start(bid)
+        finished(store,bid)
+        return bid
+    a, b = batch("E1"), batch("E5")
+    url = BASE+"/matches"
+    match = api.post(url,json=[a,b]).json()
+    assert match["status"] == "incomplete" and match["analysis"]["pairs"][0]["n"] == 0
+    assert set(match["sources"]) == {a,b} and len(match["rows"]) == 2
+    assert api.post(url,json=[b,a]).json() == match
+    assert api.get(url+"/"+match["id"]).json() == match
+    z = check_zip(api.post(BASE+"/export/matches/"+match["id"]))
+    assert json.loads(z.read("matched.json")) == match
+    for wrong in (a,batch("E1"),batch("E2",work=.1),batch("E2",policy="equity-common"),
+                  batch("E2",seeds=[18]),batch("E2",provider="live")):
+        assert api.post(url,json=[a,wrong]).status_code == 409
+    c = batch("E2")
+    assert api.post(url,json=[a,c]).json()["analysis"]["pairs"][0]["n"] == 1
+    with store.connect() as db:
+        manifest = store.batch(db,c)["manifest"]
+        manifest["blocks"][0]["initial"]="mismatch"
+        db.execute("UPDATE batches SET manifest=? WHERE id=?",(json.dumps(manifest),c))
+    assert api.post(url,json=[a,c]).status_code == 409

@@ -37,7 +37,7 @@ def compare(cfg, rows):
                     runs[seed] = {k: average([d[k] for d in days]) for k in days[0]
                                   if not isinstance(days[0][k], dict)}
             complete[arm] = runs
-            group = dict(scenario=scenario, arm=arm, mode="offline" if arm in ("E1","E2")
+            group = dict(scenario=scenario, arm=arm, mode="offline" if arm in ("E1","E2","E6")
                          else cfg["provider"], completed=len(runs), planned=len(cfg["seeds"]),
                          attempted=len(data), failures=sum(r["status"] in ("failed","rejected","interrupted")
                                                            for r in data),
@@ -59,6 +59,10 @@ def compare(cfg, rows):
                 values = [r[key] for r in data if r["calls"] or key in ("compute_ms","wait_ms",
                                                                         "solver_errors")]
                 group[key] = sum(values) if values and None not in values else None
+            equity = [e for r in data for e in r.get("equity", [])]
+            group["equity_checks"] = len(equity)
+            group["equity_changes"] = sum(e["applied"] for e in equity)
+            group["overrides"] = sum(bool((r.get("supervision") or {}).get("override")) for r in data)
             group["solver_ms"] = sum(s["wall_time_seconds"]*1000 for r in data for s in r["solves"])
             times = sorted(ms for r in data for ms in r.get("response_times", []))
             group["latency_sample"] = len(times)

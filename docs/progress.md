@@ -226,3 +226,15 @@ The original Free-plan evidence is preserved. Six roles generated live Day 1 and
 - The formal cohort, equity and objective policy, supervision, E6, solver settings and Free-tier workload await the owner's decisions. Multi-batch live analysis, human review consistency, limits and variance require confirmation. No formal data, operational city approval or Phase 9 work was started.
 
 **Next step** — review the [protocol](phase8-protocol.md), [audit](phase8-audit.md) and [verification evidence](phase8-verification.md). Obtain explicit research decisions before any formal collection.
+
+## Phase 8 refinement · recovered and verified
+
+**READY for owner review of pilot-v2. Formal collection and Phase 9 are BLOCKED pending explicit approval.**
+
+- Integrated E6, common and role-based tie-break sensitivities, reviewer IDs and explicit overrides, workload estimates and immutable matching. Preserved all v1 evidence. The [amended scientific protocol](phase8-protocol.md) supersedes the earlier proposal.
+- All 72 engineering arm-days across six scenarios completed. 44 OPTIMAL and 28 FEASIBLE solves. All 7,632 account-day checks closed. The one-litre case showed both allocation changes and no-ops with identical primary outcomes.
+- The owner confirmed Groq Free access. The two-day seed 42 moderate block completed E1–E6. All 32 genuine live calls were valid. Recorded 61,953 prompt and 6,164 completion tokens. No inference was repeated during recovery. E3 Day 2 was already approved. The owner separately overrode E4 and E5 Day 2 Revise verdicts, with both E5 revisions and all historical concerns retained. All 12 days were validated, six by human review after validation and six by offline projection. No further pilot day is pending.
+- Frozen comparison 51b4f57f combines four source batches. E3 and E6 projected identical outcomes. E5 repeated the same Day 2 plan in both revisions. A one-seed feasibility result cannot establish AI superiority. Supervision times include the interruption. The 750 L capacity floor needs reporting.
+- Full locked checks, 133 backend tests, typecheck, build and 14 browser tests passed. All 45 mock and safeguard checks remain green. [Verification and screenshots](phase8-verification.md) and [audit](phase8-audit.md) include the initial locator timeout, corrected results and remaining limitations. Six private ZIPs with 181 verified payloads are indexed in [archive checks](phase8/refinement/archive-checks.json).
+
+**Next step** — review the proposed three-seed, three-day exploratory live cohort, six-scenario offline engineering campaign and separate S2/B4/A5 live behavioral screen. Obtain explicit approval before any new live campaign or formal collection. No Phase 9 work.

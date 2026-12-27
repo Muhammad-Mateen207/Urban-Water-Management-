@@ -135,4 +135,8 @@ def run_cases():
             except Exception as error:
                 rows.append(dict(code=case[0],title=case[1],arm=arm,version=VERSION,
                                  passed=False,error=type(error).__name__))
+    for row in rows:
+        row["assessment"] = ("orchestration and schema" if row["code"] == "A5"
+                             else "deterministic validation")
+        row["live_behavior"] = "unmeasured"
     return rows

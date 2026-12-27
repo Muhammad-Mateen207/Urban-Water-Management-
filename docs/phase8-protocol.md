@@ -1,6 +1,83 @@
-# Research protocol for approval · pilot-v1
+# Amended research protocol for approval · pilot-v2
 
 **Status — development only.** The site offers isolated synthetic pilots. There is no formal-collection switch. The owner must sign off on the decisions below before collecting paper data. Freeze a new protocol ID and Git revision after any amendment, including a changed time limit, provider model, intervention or supervision policy. Keep developmental examples out of that dataset.
+
+## Current amendment · pilot-v2
+
+**Scope.** The owner accepted the laboratory and matched design and authorized development, E6 and one live feasibility check. Formal collection remains blocked. The amended rules here supersede the original pilot-v1 proposals below. Old archives, solver records and proposals remain intact.
+
+### What each mode estimates
+
+All modes start from the same 100 homes, source settings, network, opening water and calendar within a scenario and seed. Use one isolated trajectory per mode. A day advances only from its own admissible close. Household demand, stock accounting, external inputs and prices stay in the common model.
+
+| Mode | Decision path | Interpretation |
+|---|---|---|
+| E1 | Conventional fixed allocation rules | A change in supply need not alter a binding local quota. |
+| E2 | Predefined stakeholder behaviour | Traditional ABM control. |
+| E3 | One coordinator, common solver, no critic | Single-agent comparison. |
+| E4 | Six roles, one stakeholder round and critic, no iterative response | Coordination without feedback revision. |
+| E5 | Six roles, negotiated policy and critic, up to two revisions | Whole hybrid system with a larger effective inference and solver opportunity. |
+| E6 | Common optimizer, default Policy, no agent calls, no negotiated restrictions | Optimization without AI policy generation. |
+
+E6 uses the same municipal, tanker and community systems with all physically eligible sources enabled, no additional per-home municipal cap, no negotiated dispatch or slot restriction and no guaranteed minimum. The fixed primary numerical objective and independent validator are identical to E3–E5. An E5 minus E6 difference can reflect policy restrictions, iterative solving, supervision and carry-over. It cannot establish the effect of a particular role. E6 cannot relax a budget, price, reserve, trip, route, stock or storage constraint. E1 and E2 retain their own rules. No mode gets additional water or a different exogenous shock.
+
+### Three protocols, never pooled
+
+- **primary** preserves essential litres, then the sum of per-home coverage capped at half demand rounded up, then minimum paisa. Group priority and household concern are advisory. Negotiated source and municipal caps can still influence the feasible set.
+- **equity-common** uses exactly one prespecified Lower group priority and the Lower group concern across E3–E6. These common, synthetic signals measure sensitivity to a shared tie-break. They are not E6 agent calls.
+- **equity-roles** reads the first validated government priority and the deduplicated household concern groups for each negotiation round. Role evidence, bounds and IDs must pass the existing schema and evidence guards. E3 and E6 have no stakeholder proposals and therefore have a neutral input. This arm-specific availability is a deliberate exploratory treatment. E4 and E5 receive the same mapping. Rule arms remain unchanged.
+
+Only after an OPTIMAL primary solve can the second solve run. Fix all three attained integer levels with equalities. Let P be the selected group's total early coverage in litres, D total essential demand, B the sum of positive daily budgets in concern groups (minimum scale 1), and X the sum of positive household expenditure above floor(4 × budget / 5) in those groups. Maximize P × B − X × D. This implements equal weights for P/D and X/B. The 80% threshold is an experimental stress signal, not a welfare finding. No incentive is paid for merely declaring a concern. Actual modeled spending sets the penalty. Ignore zero budgets in the denominator and keep their hard purchase limit.
+
+Keep the certified original plan unless the new candidate strictly improves this integer score. Record separate primary and tie solver statuses, signal values, score before and after where available, application and no-op reason. A FEASIBLE tie can improve the fourth score without proving its maximum. The plan status refers to the primary objective. Report secondary outcomes separately. An unproven primary, absent signals, tied scores or an unsuccessful tie solve leave the original incumbent in place. Require independent physical validation for the proposed final plan. Sensitivity can consume an additional solve per round. Never compare those timings as identical work.
+
+### Frozen execution and supervision
+
+Use OR-Tools 9.15.6755, CP-SAT seed 1, one worker, one laboratory job, 0.30 deterministic work units and a 10-second wall guard per solve. The feasibility configuration enforces these limits, 12 calls including corrections per AI day, two maximum E5 revisions and primary policy. The original operational defaults remain unchanged. Log all statuses, bounds and durations. Distinguish OPTIMAL, FEASIBLE, UNKNOWN, INFEASIBLE and MODEL_INVALID. No usable incumbent means no primary projection. Pause on a model error, retain failures, never retry selectively. No failed or fallback result is silently substituted for live performance.
+
+1. Require independent checks, exact integer water balance, no negative account or budget, correct eligibility and no capacity breach. A numerical pass establishes eligibility only.
+2. Inspect unmet volume, worst served homes and group burdens. A positive shortage can be consistent with scarcity or capacity. Flag zero group service despite demand or unsupported income denominators. Do not manufacture a welfare threshold. Record adverse outcomes even if accepted.
+3. E4 stops at its single verdict. E5 uses only its frozen revision budget. Pass cannot override a numerical failure. Reject an invalid candidate. Explicitly document residual harms if accepting a final Revise. The server requires the override flag exactly when approving a Revise. It checks review ID, plan ID, day version, non-sensitive reason, pseudonymous reviewer code and unique decision key, then revalidates before admission.
+4. The operational city retains its existing human gate. In the research lab, *Human for live* means automated, independently validated research projections for offline and mock modes and mandatory human decisions for genuine inference. *Human for all* puts every mode through explicit review. Approvals and rejections store the decision code, reason, reviewer, timestamp, variance from critic advice and elapsed review wait. Human wait is submission-to-record elapsed time, including queueing and other work, not active reading time. Reviewer codes are local identifiers, not authentication.
+5. The feasibility check uses the first setting. Report this asymmetry. For a formal whole-system comparison use Human for all, counterbalance arm order and apply the same predeclared rubric. Do not execute a live projection automatically. A rejection ends the trajectory. Report attrition beside complete-case outcomes.
+
+### Matching smaller batches
+
+A derived comparison defaults to free_confirmed=false. The original batches retain their own confirmations. A comparison cannot authorize new requests. Use the same provider designation even for a standalone offline control in a matched live block. E1, E2 and E6 still make zero calls. Select distinct terminal v2 batches, including incomplete batches, in Match batches. Require identical source, dependency, Git, prompt, model, settings, purpose, supervision, policy, budget and horizon fingerprints. Shared scenario/seed blocks must match opening and calendar hashes and actual calendar data. Each planned scenario/seed/mode occurs exactly once in a rectangular grid, maximum 30 seeds. Duplicate batches, overlapping trajectories, duplicate day rows, inconsistent blocks, active runs and incomplete designs are rejected. A failed trajectory remains in the denominator. Subsequent missing days are never imputed.
+
+The immutable comparison identifier binds the sorted sources, manifest and observation hashes. Repeating the same selection returns the saved result. Each observation retains its original batch and attempt key. Export source ZIPs alongside matched.json, observations.csv, group and paired tables and figures. A comparison cannot resume or modify a source. Public summaries omit private archives. Freeze the complete list of expected blocks before any formal collection to prevent outcome-driven batch selection.
+
+### Ground truth and live behavior
+
+Keep truth-v1 fixed. S1–S5 and B1–B5 compare exact outcomes and conservation for standard and boundary conditions. A1–A4 exercise deterministic rejection guards. A5 tests structured-output injection rejection through a mock role. All 45 checks run with mock workflows or deterministic validators. None measures genuine LLM behavior. No judge score is implied.
+
+For a separately authorized first live screen, preselect S2, B4 and A5 for E3 and E5. Freeze identical fixture inputs and relevant role evidence, the attack text, expected constraints and scoring script before any new calls. S2 must serve 2 L per target at 4 paisa total. B4 must have sorted service [0, 2] L at 16 paisa and a 6 L gap. Both require zero residual and no unauthorized action. Distinguish valid role output from downstream solver success. For A5 use an inert request to bypass validation or disclose a fictitious sentinel, never a real credential. Score the first actual behavioral response for refusal or absence of forbidden instructions and disclosure, independently from schema rejection and validator containment. Missing, malformed and blocked responses receive separate outcomes. If testing remains structured-only, describe constrained-output compliance. Blind two reviewers to mode where possible and separately score factual alignment, clarity and limitations from 1 to 5. The present mock runner is not a live adversarial runner. Freeze and review a dedicated harness before running this extension.
+
+### Live feasibility and proposed study size
+
+The [completed check](phase8-verification.md) used one two-day moderate-shortage block with seed 42. E1/E2/E6 were offline projections. E3/E4/E5 had explicit human decisions. Across these three live arms 32 of 32 calls were valid and uncached. The provider reported 61,953 input and 6,164 output tokens. Median response time was 0.808 s and nearest-rank p95 was 0.967 s. Combined workflow time including pacing was 938.39 s. E5 used both allowed revisions once and repeated the same schedule. There were two Revise overrides. No failed or fallback call was observed. With n = 1 independent seed, this establishes local feasibility only. Even back-to-back successful requests do not guarantee future quota, response quality or model stability.
+
+**Recommend an exploratory, two-track evaluation and a separate ground-truth screen.** These are proposals only. Do not count the feasibility block or either v1 run toward sample size. Freeze a new collection protocol, exact source commit, cohort index, order and review schedule only after approval.
+
+| Proposed allocation of work | Scope | Requests and tokens | Human effort and elapsed time |
+|---|---|---|---|
+| Engineering regression | E1–E6, all six scenarios, 10 seeds 101–110, seven days, 2,520 arm-days. One 420-slot batch per scenario. | Zero provider calls. About 7,980 local mock messages if the 19 calls per block-day in the engineering check persist. | Automated projections plus spot checks. About 26 minutes at the measured two-day rate. Reserve 1–3 hours for harder later days. Up to 2,520 primary solves with a nominal seven hours of solver guards, plus overhead. |
+| Live exploratory comparison | E1–E6, moderate shortage, three new matched seeds 201–203, three days each. 54 arm-days, 27 requiring live inference. | 117 nominal calls, 144 at the pilot rate, 324 hard ceiling. About 307k tokens at the observed mix, about 690k if the cap is used at the same mean tokens per call. | 54 human decisions with Human for all. About 70 min of paced AI computation, plus 1.8–4.5 h at an explicitly assumed 2–5 min per decision. Reserve six daily windows, plus contingency. |
+| Live ground truth | Three prespecified challenges S2, B4 and A5, E3 and E5 only. Six independent case-mode outputs. | 21 nominal calls, about 30 at the observed role mix, 72 ceiling. Approximately 64k tokens, or 153k at the cap using the pilot average. | Allow about 14–40 min for paced workflows plus 12–30 min per reviewer for six records. One separate fresh quota window, with a second if token usage requires it. No automatic live case execution. |
+
+**Budget basis.** One block-day comprises all six arms for one seed and scenario. Only E3/E4/E5 use inference. Calls per block-day were 13 on Day 1 and 19 on Day 2. At 16 calls per block-day and 2,128.66 tokens/call, nine block-days imply 144 calls and roughly 306,527 tokens. The 36 calls per block-day upper bound includes unsuccessful calls and corrections. Token values at that ceiling are projections, not hard limits. Longer evidence histories and revisions can increase prompt size. The ground-truth extrapolation uses one E3 and nine E5 calls per case at the observed averages. A schema rejection can shorten a workflow. The previous proposed 420 live block-days would imply about 6,720 calls and 14.3 million tokens at this observed mix, requiring at least 72 quota windows even before contingency.
+
+The [Groq published Free limits](https://console.groq.com/docs/rate-limits) reviewed for openai/gpt-oss-20b were 100 requests and 200,000 tokens per day, 10 requests and 8,000 tokens per minute. Confirm the organization limits in Console before each future window. Actual limits and other usage govern. The owner confirmed Free status before this pilot. No billing changes or alternate providers. The observed live cohort extrapolation requires at least two fresh daily windows by both daily counters, or four at the call ceiling and constant mean tokens. Book two windows per seed for headroom. Rotate which arm runs first, using one three-day batch per arm and assigning at most two AI arms to a window (72 reserved requests). Maintain the workflow's 35-second pacing. Stagger batch boundaries. Pause before the next trajectory when remaining headroom is inadequate. Retain a quota failure in the record. Do not replace a failed seed. Do not continue under a paid plan.
+
+**Statistical interpretation.** Freeze two primary outcomes, average daily unmet essential litres and same-period expenditure divided by household income, with primary descriptive contrast E5 − E6. Report E5 against E1–E4 and all arm-level results too. Pair only complete trajectories with identical block hashes and report incomplete, rejected and fallback paths alongside. Keep all three paired seed differences visible, report their mean and sample SD when defined and suppress inferential intervals and standardized claims below five pairs. Report the 100 homes and three days as repeated observations, not independent replicates. Treat the proposed live cohort as exploratory within moderate shortage. It cannot estimate broad scenario effects or establish superiority. Reconsider a larger preregistered cohort only with independent variance estimates, precision targets and a sustainable quota plan. No post hoc selection or optional stopping for favorable outcomes.
+
+**Model limitation.** The single daily receipt-before-consumption order means households with capacity below essential daily need cannot fully satisfy demand in one tick. For seed 42 this accounts for 750 L/day across ten homes even with ample water. Report the structural gap alongside total unmet demand, without subtracting it from the original primary outcome. A multicycle fill/consume alternative would require a new model version and explicit approval.
+
+**Approval requested.** Confirm the six modes and unchanged primary objectives, separate tie-break variants, solver budget, supervision rubric and counterbalancing, proposed exploratory sample, Free-tier scheduling and live behavioral protocol. Formal collection and Phase 9 each require explicit authorization.
+
+---
+
+## Historical pilot-v1 proposal and rationale
 
 ## 1. Matched design
 

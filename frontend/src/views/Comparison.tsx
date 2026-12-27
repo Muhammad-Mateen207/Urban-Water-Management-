@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Pilot } from "../api/lab";
 type Group=Pilot["analysis"]["groups"][number];
 type Value=number|null;
-const colors:Record<string,string>={E1:"var(--ink)",E2:"var(--gold)",E3:"var(--moss)",E4:"var(--signal)",E5:"var(--pine)"};
+const colors:Record<string,string>={E1:"var(--ink)",E2:"var(--gold)",E3:"var(--moss)",E4:"var(--signal)",E5:"var(--pine)",E6:"var(--warning)"};
 const fmt=(v:Value,d=1)=>v===null?"—":v.toLocaleString("en-US",{maximumFractionDigits:d});
 const pct=(v:Value)=>v===null?"—":fmt(v*100,4)+"%";
 const measures:Record<string,(g:Group)=>Value>={
@@ -19,7 +19,7 @@ const measures:Record<string,(g:Group)=>Value>={
   "Water loss · L":g=>g.physical_loss_l,
   "Completion · %":g=>100*g.completion_rate,"Valid responses · %":g=>g.valid_rate===null?null:100*g.valid_rate,
   "Messages":g=>g.messages,"Revisions":g=>g.revisions,"Provider time · ms":g=>g.latency_ms,
-  "Input tokens":g=>g.tokens_in,"Output tokens":g=>g.tokens_out,"Solver time · ms":g=>g.calls?g.solver_ms:null,
+  "Input tokens":g=>g.tokens_in,"Output tokens":g=>g.tokens_out,"Solver time · ms":g=>Object.keys(g.statuses).length?g.solver_ms:null,
   "Failed attempts · %":g=>g.attempted?100*g.failures/g.attempted:null,
   "Fallbacks · %":g=>g.calls?100*g.fallbacks/g.attempted:null,
 };
@@ -71,10 +71,10 @@ export function Comparison({pilot:p}:{pilot:Pilot}){
     <Matrix heads={["Mode","Complete","Satisfied","Unmet L","SD · L","Burden","SD · burden","Gini","PKR","Tankers","Storage use","Loss L"]}
       rows={groups.map(g=>[g.arm+" · "+g.mode,g.completed+"/"+g.planned,pct(g.unmet_fraction===null?null:1-g.unmet_fraction),fmt(g.unmet.mean),fmt(g.unmet.sd),pct(g.burden.mean),pct(g.burden.sd),fmt(g.access_gini,4),fmt(g.expenditure_paisa===null?null:g.expenditure_paisa/100,2),pct(g.tanker_capacity_utilization),pct(g.community_use_fraction),fmt(g.physical_loss_l)])}/>
     <h2>Collaboration and reliability <small>Attempt totals</small></h2>
-    <Matrix heads={["Mode","Days tried","Failed","Fallback","Valid / calls","Invalid","API errors","Messages","Revisions","Solver results"]}
-      rows={groups.map(g=>[g.arm,String(g.attempted),String(g.failures),g.calls?String(g.fallbacks):"—",g.calls?g.valid+" / "+g.calls:"—",fmt(g.invalid),fmt(g.provider_errors),fmt(g.messages),fmt(g.revisions),Object.entries(g.statuses).map(([k,v])=>v+" "+k).join(" · ")||"—"])}/>
+    <Matrix heads={["Mode","Days tried","Failed","Fallback","Valid / calls","Invalid","API errors","Messages","Revisions","Overrides","Equity Δ / checks","Solver results"]}
+      rows={groups.map(g=>[g.arm,String(g.attempted),String(g.failures),g.calls?String(g.fallbacks):"—",g.calls?g.valid+" / "+g.calls:"—",fmt(g.invalid),fmt(g.provider_errors),fmt(g.messages),fmt(g.revisions),String(g.overrides??"—"),g.equity_checks?g.equity_changes+" / "+g.equity_checks:"—",Object.entries(g.statuses).map(([k,v])=>v+" "+k).join(" · ")||"—"])}/>
     <Matrix heads={["Mode","Compute s","Solver s","Provider ms","p50 ms","p95 ms","Review ms","Tokens in","Tokens out","Actual USD"]}
-      rows={groups.map(g=>[g.arm,g.compute_ms===null?"—":fmt(g.compute_ms/1000,2),g.calls?fmt(g.solver_ms/1000,2):"—",fmt(g.latency_ms),fmt(g.latency_median_ms),fmt(g.latency_p95_ms),fmt(g.wait_ms),fmt(g.tokens_in),fmt(g.tokens_out),fmt(g.cost,6)])}/>
+      rows={groups.map(g=>[g.arm,g.compute_ms===null?"—":fmt(g.compute_ms/1000,2),Object.keys(g.statuses).length?fmt(g.solver_ms/1000,2):"—",fmt(g.latency_ms),fmt(g.latency_median_ms),fmt(g.latency_p95_ms),fmt(g.wait_ms),fmt(g.tokens_in),fmt(g.tokens_out),fmt(g.cost,6)])}/>
     <div className="labTools"><h2>Paired differences</h2><select aria-label="Paired outcome" value={primary} onChange={e=>pick(e.target.value)}><option value="unmet_l">Unmet litres</option><option value="affordability_fraction">Burden · percentage points</option></select></div>
     <Matrix heads={["Contrast","n","Matched seeds","Mean Δ","Sample SD","95% interval","Paired dz"]}
       rows={p.analysis.pairs.filter(r=>r.scenario===scenario&&r.metric===primary).map(r=>[r.contrast,String(r.n),r.seeds.join(", "),display(r.mean),display(r.sd),r.interval?.map(display).join(" to ")??"—",fmt(r.dz,3)])}/>

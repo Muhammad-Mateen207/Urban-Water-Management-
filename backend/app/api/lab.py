@@ -11,6 +11,7 @@ from fastapi.responses import FileResponse
 from app.research.cases import run_cases, VERSION
 from app.research.export import archive
 from app.research.laboratory import Laboratory, LabError, ReviewRequest, encode, now
+from app.research.matching import freeze, get_match
 from app.research.protocol import Pilot, provenance
 
 router = APIRouter(prefix="/lab")
@@ -128,10 +129,28 @@ def case_detail(eid:str,index:int):
 @router.post("/export/{kind}/{uid}")
 def export(kind:str,uid:str):
     store=lab()
-    if kind=="cases":
+    if kind=="matches":
+        path=archive(store.folder,match=get_match(store,uid))
+    elif kind=="cases":
         path=archive(store.folder,cases=evaluation(uid))
     elif kind=="pilots":
         path=archive(store.folder,batch=store.inspect(uid,raw=True))
     else:
         raise LabError("Unknown archive type")
     return FileResponse(path,filename=path.name,media_type="application/zip")
+
+
+@router.post("/matches")
+def combine(ids: list[str]):
+    return freeze(lab(), ids)
+
+
+@router.get("/matches")
+def comparisons():
+    with lab().connect() as db:
+        return [dict(row) for row in db.execute("SELECT id,created FROM matches ORDER BY created DESC")]
+
+
+@router.get("/matches/{uid}")
+def comparison(uid: str):
+    return get_match(lab(), uid)

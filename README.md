@@ -189,6 +189,14 @@ Use `"arm":"E3"` for one model decision maker, `"arm":"E4"` for one six-role rou
 
 ## Research Laboratory
 
+**Inspect the completed feasibility check** in Match batches. Select the saved comparison beginning 51b4f57f on the original workstation. Raw data stays local. The [public evidence](docs/phase8-verification.md) includes the comparison, measured provider usage and review limitations.
+
+**Pilot v2** adds E6 as an optional optimizer-only control. Select it alongside E1–E5 for a six-mode comparison. E6 cannot call a language model. The primary allocation hierarchy stays fixed. The two equity sensitivity variants operate only after primary optimality is proven. The feasibility preset locks the solver and inference budgets. The interface can estimate calls, but the account owner must confirm the Free plan and remaining quota before any live use.
+
+**Supervision** supports explicit human review of every mode. Live inference always requires a decision. Enter a pseudonymous reviewer ID such as R-001, a reason and, when approving a Revise, an explicit override. Decisions apply only to the displayed research plan. Resume after a decision to continue or finalize the batch. The global simulation controls refer to the operational city.
+
+**Match batches** combines disjoint terminal v2 records into a frozen comparison. Choose the same provider designation across the whole grid, including separate batches of offline controls. Use identical configurations apart from the selected arms, scenarios and seeds. Every planned cell must appear exactly once. Export the comparison together with its source archives. Old v1 pilots remain separately inspectable.
+
 With the server running, open [Research lab](http://127.0.0.1:8000/#lab). **Design** defaults to three seeds, seven days, moderate shortage and E1–E5 with mock inference. Review the estimate and choose **Launch pilot**. E1 and E2 are deterministic. The lab projects validated outcomes in an isolated database. Nothing advances a city run.
 
 ![Matched pilot and allocation modes](docs/phase8/1440-design.png)

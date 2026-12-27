@@ -1,4 +1,112 @@
-# Phase 8 verification · 27 December 2026
+# Phase 8 refinement verification · 27 December 2026
+
+**The authorized feasibility check ended at Day 2.** One 100-household moderate-shortage block, seed 42, six modes and twelve validated research days. Four disjoint batches were frozen as comparison `51b4f57f14308c9815bc53aa51fba802582f530c54751d09126bfa14313434db`. Six human decisions applied only to E3–E5. E1, E2 and E6 used evaluation-only projections. No formal collection, live ground-truth campaign, further city days or Phase 9 work.
+
+[Feasibility records and timings](phase8/refinement/feasibility.json) · [Archive index](phase8/refinement/archive-checks.json) · [Solver outcomes](phase8/refinement/solver-grid.json) · [Decision gates](phase8-audit.md)
+
+## Measured results
+
+| Arm | Source | Day 1 unmet L | Day 2 unmet L | Mean unmet L/day | Mean PKR/day | Mean burden % | Mean access Gini |
+|---|---|---:|---:|---:|---:|---:|---:|
+| E1 | Offline | 4,328 | 11,896 | 8,112 | 41.035 | 0.01185 | 0.20940 |
+| E2 | Offline | 750 | 2,868 | 1,809 | 155.225 | 0.04483 | 0.04784 |
+| E3 | Groq | 750 | 750 | 750 | 114.655 | 0.03311 | 0.01831 |
+| E4 | Groq | 1,479 | 5,484 | 3,481.5 | 160.440 | 0.04634 | 0.08842 |
+| E5 | Groq | 750 | 5,555 | 3,152.5 | 151.780 | 0.04384 | 0.08010 |
+| E6 | Offline optimizer | 750 | 750 | 750 | 114.655 | 0.03311 | 0.01831 |
+
+Each day required 25,450 L. All six modes had identical day-one opening stocks, environment fingerprint and exogenous calendar. Each mode carried its own closing stocks. Independent archive checks verified all 1,272 account-days, 12 system balances, budgets and schedules. Full E3 and E6 projections were equal on each day. These results do not support a general ranking. Each of 30 primary-outcome contrasts has one independent pair, no sample SD, confidence interval or standardized effect. This includes imperfect human-review matching between live and offline modes.
+
+![Frozen comparison of six modes](phase8/refinement/1440-feasibility.png)
+
+### Genuine provider accounting
+
+| Arm | Valid / attempts | Prompt | Completion | Provider total s | Revisions | OPTIMAL / FEASIBLE | Workflow s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E3 | 2/2 | 3,641 | 448 | 1.412 | 0 | 2 / 0 | 1.865 |
+| E4 | 12/12 | 22,122 | 2,320 | 9.375 | 0 | 1 / 1 | 358.685 |
+| E5 | 18/18 | 36,190 | 3,396 | 14.244 | 2 | 1 / 3 | 577.837 |
+| Total | 32/32 | 61,953 | 6,164 | 25.032 | 2 | 4 / 4 | 938.386 |
+
+The owner confirmed Free access for the configured organization. The server used openai/gpt-oss-20b, prompt phase7.5-role-v2, temperature 0.2, a 1,200 completion-token cap per call and existing 35 s pacing. All 32 calls were recorded as live, uncached and valid. Their total 68,117 tokens came from provider usage records. Median response 807.91 ms, nearest-rank p95 967.27 ms. No provider failures, fallback candidates, rejected days or missing observations. The provider did not supply billed dollar costs. No alternate service, billing change or paid usage was authorized. Workflow compute includes pacing and solver work. Human waits are separate.
+
+### Human review and interruption recovery
+
+The application kept six distinct decision keys and bound each decision to the stored plan, review and version. The first three approvals admitted Day 1 only and allowed Day 2 proposals. E3 Day 2 was already accepted when work resumed. No previously completed inference or approval was repeated. After recovery, E4 and E5 still awaited separate decisions. The owner explicitly overrode both Revise verdicts as R-001 for feasibility despite unmet need and equity concerns. The admission endpoint recomputed each projection before accepting it. Finalization checked that both scheduled days had decisions before closing the batches. There was no third day.
+
+| Mode and day | Plan ID | Critic history | Decision | Submission to decision, s |
+|---|---|---|---|---:|
+| E3 D1 | 4f251cdb3b9b4235f2550e71 | No critic | Approve | 324.742 |
+| E3 D2 | a1f4ee975f2110d0299fec70 | No critic | Approve | 207.397 |
+| E4 D1 | 498efd7b14a37ee5b45f6ef4 | Pass | Approve | 144.264 |
+| E4 D2 | 3352b14d3c21e173a16fe063 | Revise, no feedback round | Override and approve | 12,461.912 |
+| E5 D1 | 534825780d649ed17a3a97ee | Pass | Approve | 332.416 |
+| E5 D2 | d93b467d89f53756b72ee5f0 | Revise × 3, two revisions exhausted | Override and approve | 12,644.609 |
+
+The final two reviews were pending during the interruption. Their waiting windows overlap. The recorded sum 26,115.340 s cannot be interpreted as active human work. The four other waits averaged 252.205 s, also including unrelated work. Exact decision times, reasons, plan and review identifiers, original criticism and public negotiation events remain in the local source archives.
+
+E4 Day 2 at review `34d005fbb3d141018350b0c7e8d53778` was FEASIBLE with 40 homes short, PKR 221.97 spent and 0.16258% lower-income burden. E5 Day 2 at review `155d82b49450424397dd1ee79a5aef22` was FEASIBLE with 37 homes short, PKR 216.29 spent and 0.18124% lower-income burden. All three E5 proposals had the same ID and zero residual. Neither final incumbent was proven optimal. Human acceptance does not resolve the equity concerns.
+
+## Solver and equity diagnostics
+
+[Engineering inputs](../experiments/configs/phase8-six-scenarios.json) · [All solver records](phase8/refinement/solver-grid.json). Seed 42, two days, all six scenarios and six modes, separate from live feasibility. All 72 arm-days were valid. E3–E5 made 228 mock calls. No genuine inference was used in this grid. The single-worker CP-SAT setting was version 9.15.6755, search seed 1, deterministic limit 0.30 and 10 s guard. Observed median solve 0.055 s and maximum 2.557 s. The grid took 44.99 s of summed attempt compute.
+
+| Scenario | OPTIMAL | FEASIBLE | UNKNOWN | INFEASIBLE | MODEL_INVALID |
+|---|---:|---:|---:|---:|---:|
+| Normal | 8 | 4 | 0 | 0 | 0 |
+| Moderate | 8 | 4 | 0 | 0 | 0 |
+| Severe | 8 | 4 | 0 | 0 | 0 |
+| Price shock | 8 | 4 | 0 | 0 | 0 |
+| Storage | 8 | 4 | 0 | 0 | 0 |
+| Combined | 4 | 8 | 0 | 0 | 0 |
+| Total | 44 | 28 | 0 | 0 | 0 |
+
+Counts include revisions. The two rule arms have no solver call. No unsuccessful observation was retried or dropped. This short run cannot rule out future UNKNOWN outcomes. All 7,632 account-day balances and 72 system balances closed. In every scenario E6 left 750 L unmet per day. Five homes needed 350 L and five needed 400 L with 300 L capacity each. The structural floor is 5 × 50 + 5 × 100 = 750 L. The calendars still differed. The combined-crisis Day 2 E6 cost was PKR 170.48 against PKR 163.07 in the moderate scenario.
+
+**[One-litre sensitivity check](phase8/refinement/tie-break.json).** Two homes with equal 4 L demands, 1 paisa each and one 1-paisa municipal litre. The other homes opened fully stocked. HH-001 was Lower and HH-002 Middle. The unchanged primary optimum allocated the litre to HH-002. Lower priority moved it to HH-001. Middle priority preserved the incumbent. A concern for Middle moved the charge to HH-001, while a concern for Lower kept it at HH-002. Neutral recommendations made no change. All variants cost 1 paisa, left 7 L unmet and conserved water. This isolated arithmetic probe used the optimizer default wall guard and 0.30 work. The full-size grid used the frozen 10 s guard. Separate role-based mock tests verified signal provenance and no-op behavior. Redistribution alone cannot prove welfare improvement.
+
+## Regression, evidence and commands
+
+- The targeted laboratory tests passed 14/14 in 15.30 s. The first complete verifier passed 133 backend tests, typecheck and build, then 13 browser tests passed and one new control test timed out locating the nested Policy label. The exact named combobox locator replaced that selector. No assertion was removed.
+- The final uninterrupted verifier passed offline dependency checks, all **133 backend tests in 80.33 s**, npm dependency checks, TypeScript, production build in 1.30 s and **14/14 Playwright tests in 3.6 minutes**. It finished while the session was interrupted. The logs were recovered without rerunning experiments. Existing bundle/directive and terminal color warnings and two Windows connection reset callbacks were nonfatal.
+- The 45 original mock and guard checks remained green. The new browser test exercised E6, frozen feasibility inputs, reviewer fields, separate E1 and E6 decisions in an isolated test laboratory, disjoint matching and archive download. Test records are excluded from researcher evidence.
+- The offline ZIP verifier checked each source, recalculated demand and spending burden, checked stock continuity, conservation, schedules and seed means. All 181 payloads across five source archives and one frozen comparison passed SHA-256 verification. The raw JSON attempts matched SQLite. The frozen result matched the stored comparison. Source manifests record Git base fa1261f and application hash f5f2410f507cee07eb835768b708c471c4d662105bd7d6388def03bdc6e56213. Source ZIPs retain Free confirmation. Derived comparisons carry no reusable approval to call a provider.
+
+Commands used during verification, from the repository root on Windows, included the following. The ZIP commands below read saved data only.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS="1"
+$env:GOMAXPROCS="2"
+$env:RAYON_NUM_THREADS="2"
+$env:UWI_NATIVE_GPU="1"
+.\backend\.venv\Scripts\python.exe -m pytest -q backend/tests/test_laboratory.py --tb=short
+npm.cmd --prefix frontend run typecheck
+npm.cmd --prefix frontend run build
+pwsh -NoProfile -File .\scripts\verify.ps1
+node tmp/phase8-v2-visual.cjs
+node tmp/matched-visual.cjs
+$index = Get-Content docs/phase8/refinement/archive-checks.json -Raw | ConvertFrom-Json
+foreach ($entry in $index | Where-Object { $_.id.Length -eq 32 }) {
+    .\backend\.venv\Scripts\python.exe scripts/verify_pilot.py (Join-Path experiments/outputs/lab-v1 $entry.archive)
+}
+git diff --check
+```
+
+Local capture helpers, raw logs, SQLite and ZIPs stay on the workstation. Prior evidence remains unchanged. Do not rerun a live batch to inspect it. Open Match batches and select the saved comparison beginning 51b4f57f.
+
+### Actual desktop captures
+
+| Desktop | Design | Six-scenario engineering results |
+|---|---|---|
+| 1366 × 768 | [Design](phase8/refinement/1366-design.png) | [Combined crisis](phase8/refinement/1366-comparison.png) |
+| 1440 × 900 | [Design](phase8/refinement/1440-design.png) | [Combined crisis](phase8/refinement/1440-comparison.png) |
+| 1920 × 1080 | [Design](phase8/refinement/1920-design.png) | [Combined crisis](phase8/refinement/1920-comparison.png) |
+
+[E6 ledger](phase8/refinement/1440-control.png) · [E5 before the owner override](phase8/refinement/1440-e5-review.png) · [A5 mock result](phase8/refinement/1440-truth.png) · [Four matched sources](phase8/refinement/1440-batches.png) · [Live and offline comparison](phase8/refinement/1440-feasibility.png). No page errors or horizontal workspace overflow were observed. The design form shows a draft sensitivity choice, separate from the selected saved primary batch.
+
+---
+
+## Historical pilot-v1 verification · 27 December 2026
 
 **Developmental evidence only.** Windows, Python 3.14.3, OR-Tools 9.15.6755, Playwright 1.66.1 with installed Chrome and native graphics. The city and lab were served locally. No Groq requests, live results, billing or new operational approvals are attributed to this phase.
 

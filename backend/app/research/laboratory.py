@@ -62,6 +62,7 @@ class Laboratory:
                     PRIMARY KEY(batch,position));
                 CREATE TABLE IF NOT EXISTS review_keys(batch TEXT, token TEXT, PRIMARY KEY(batch,token));
                 CREATE TABLE IF NOT EXISTS actions(batch TEXT, at TEXT, action TEXT);
+                CREATE TABLE IF NOT EXISTS matches(id TEXT PRIMARY KEY, created TEXT, result TEXT);
                 CREATE TABLE IF NOT EXISTS evaluations(id TEXT PRIMARY KEY, created TEXT, result TEXT);
             """)
             db.execute("BEGIN IMMEDIATE")
@@ -150,7 +151,7 @@ class Laboratory:
         with self.connect() as db:
             db.execute("INSERT INTO batches VALUES(?,?,?,?,?)",
                        (bid,now(),encode(frozen),"queued",""))
-            self.change(db,bid,"queued","Development pilot")
+            self.change(db,bid,"queued",cfg.purpose+" pilot")
         return bid
 
     def start(self,bid):
@@ -213,7 +214,7 @@ class Laboratory:
                 else:
                     previous = self.detail(bid,key)["projection"]
                 continue
-            mode = "offline" if arm in ("E1","E2") else cfg.provider
+            mode = "offline" if arm in ("E1","E2","E6") else cfg.provider
             state = restore(env,previous)
             item = dict(key=key,scenario=scenario,seed=seed,arm=arm,day=day,mode=mode,
                         status="working", opening=asdict(state), started=now(),
@@ -243,15 +244,23 @@ class Laboratory:
             if not item["projection"]:
                 item.update(status="failed",decision="excluded · no admissible projection")
                 failed = skip = True
-            elif mode == "live":
+            elif mode == "live" or cfg.supervision == "human":
                 item.update(status="review",review_id=uuid4().hex,submitted=time.time())
             else:
                 item.update(status="accepted",decision="evaluation only · validated projection")
                 previous = item["projection"]
+            verdict = ((item.get("workflow", {}).get("critic") or {}).get("proposal") or {}).get("verdict")
+            item["supervision"] = dict(
+                scope="research", method="human" if mode == "live" or cfg.supervision == "human"
+                else "projection", status=item["status"], verdict=verdict, override=False,
+                reviewer=None, at=item["finished"], reason=item["decision"])
             with self.connect() as db:
                 self.save(db,bid,item)
                 if item["status"]=="review":
                     self.change(db,bid,"review","Human decision required")
+                    return
+                if any(s["status"]=="MODEL_INVALID" for s in summary(item)["solves"]):
+                    self.change(db,bid,"paused","MODEL_INVALID · inspect solver before continuing")
                     return
                 if mode=="live" and item["status"]=="failed":
                     self.change(db,bid,"paused","Live failure retained. Check provider before continuing.")
@@ -271,6 +280,16 @@ class Laboratory:
             if (request.review_id != item["review_id"] or request.plan_id != plan.plan_id
                     or request.version != item["day"]-1 or not request.reason.strip()):
                 raise LabError("Stale review, mismatched plan or missing reason")
+            verdict = item["supervision"]["verdict"]
+            required = request.action == "approve" and verdict == "revise"
+            if required != request.override:
+                raise LabError("Explicit override is required only when approving Revise")
+            if request.action == "reject":
+                code = "rejected"
+            elif required:
+                code = "override_revise"
+            else:
+                code = "validated_acceptance"
             reason = request.reason.strip()
             secret = GroqProvider().api_key
             if len(reason) < 3 or re.search(r"(?i)gsk_|bearer |api[_ -]?key|sk-", reason) or (
@@ -292,6 +311,9 @@ class Laboratory:
             item.update(status="accepted" if request.action=="approve" else "rejected",
                         decision="human · "+request.action, human=request.model_dump(),
                         decided=now(), wait_ms=round((time.time()-item["submitted"])*1000))
+            item["supervision"].update(status=request.action, at=item["decided"],
+                    reviewer=request.reviewer, reason=reason, code=code, override=request.override,
+                    wait_ms=item["wait_ms"])
             self.save(db,bid,item)
             self.change(db,bid,"paused","Decision recorded. Resume to continue.")
 
@@ -301,6 +323,8 @@ class Laboratory:
 class ReviewRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     action: Literal["approve","reject"]
+    reviewer: str = Field(pattern=r"^R-[0-9]{3,6}$")
+    override: bool = False
     version: int
     review_id: str
     plan_id: str

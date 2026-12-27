@@ -89,3 +89,13 @@
  .barList>div {grid-template-columns:22px 48px 1fr 76px;font-size:11px}
  .laboratory .labPlots {padding:12px}
 }
+
+@media(min-width:681px){.laboratory .choices.arms {grid-template-columns:repeat(6,1fr)}}
+.laboratory .protocolFields {margin-top:12px}
+.laboratory .override {display:flex;align-items:center;gap:8px;color:var(--ai);margin:12px 0}
+.laboratory .override input {width:auto}
+.matchList {max-height:240px;overflow:auto;border-top:2px solid var(--pine);background:white}
+.matchList label {padding:10px 14px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
+.matchList code {font:12px var(--mono)}
+.loadSheet .loadBands span:nth-child(6){border-color:#94c9a4}
+.laboratory .barList>div {padding:7px 0}

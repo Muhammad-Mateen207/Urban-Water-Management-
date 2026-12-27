@@ -1,0 +1,1434 @@
+{
+  "match": "51b4f57f14308c9815bc53aa51fba802582f530c54751d09126bfa14313434db",
+  "version": {
+    "protocol": "pilot-v2",
+    "git": "fa1261f714def47df5f4e60685f21a91f9075ead",
+    "source": "f5f2410f507cee07eb835768b708c471c4d662105bd7d6388def03bdc6e56213",
+    "locks": {
+      "backend/uv.lock": "908d6164d8d87c82008b583eef462990cff945b53869334a1dc83c748ce5ea93",
+      "frontend/package-lock.json": "de5a2fb588347933bb16db9f1eb965571e2952fa82a625363a09aa6142bc53c1"
+    },
+    "dataset": "city-v1",
+    "counts": {
+      "E-9": 34,
+      "F-11": 33,
+      "I-8": 33
+    },
+    "prompt": "phase7.5-role-v2",
+    "model": "openai/gpt-oss-20b",
+    "solver": "9.15.6755",
+    "solver_seed": 1,
+    "workers": 1,
+    "objective": "essential litres, first half of need, then minimum paisa",
+    "inputs": "synthetic",
+    "review": "research-v2 / projection or explicit human / live always human",
+    "control": "E6 \u00b7 default Policy, zero inference",
+    "objectives_version": "essential-half-cost-v1"
+  },
+  "config": {
+    "arms": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "scenarios": [
+      "moderate"
+    ],
+    "seeds": [
+      42
+    ],
+    "days": 2,
+    "provider": "live",
+    "requests": 12,
+    "revisions": 2,
+    "work": 0.3,
+    "seconds": 10,
+    "policy": "primary",
+    "supervision": "projection",
+    "purpose": "feasibility",
+    "free_confirmed": false
+  },
+  "sources": [
+    "1a038afaae1249908d31572e1282a27b",
+    "458b6732d2dc4c7ba5473b1a4ed47501",
+    "8136f995ec2a4056bf4f4eca4b473fff",
+    "d15636e0a0f6410292fa1596aca228e0"
+  ],
+  "usage": {
+    "requests": 32,
+    "status": {
+      "live": 32
+    },
+    "prompt": 61953,
+    "completion": 6164,
+    "latency_ms": 25031.53,
+    "median_ms": 807.9095,
+    "wait_ms": 26115340,
+    "compute_ms": 938386.2,
+    "revisions": 2,
+    "solves": {
+      "OPTIMAL": 4,
+      "FEASIBLE": 4
+    },
+    "max_solve": 4.3445548
+  },
+  "days": [
+    {
+      "arm": "E1",
+      "day": 1,
+      "scenario": "moderate",
+      "mode": "offline",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "evaluation only \u00b7 validated projection",
+      "started": "2026-12-27T13:36:50.271551+00:00",
+      "finished": "2026-12-27T13:36:50.308187+00:00",
+      "compute_ms": 29.13,
+      "critic_verdicts": [],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "projection",
+        "status": "accepted",
+        "verdict": null,
+        "override": false,
+        "reviewer": null,
+        "at": "2026-12-27T13:36:50.308187+00:00"
+      },
+      "plans": [],
+      "solves": [],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 4328,
+        "unmet_fraction": 0.17005893909626718,
+        "expenditure_paisa": 3046,
+        "affordability_fraction": 8.797442214436931e-05,
+        "affordability_by_income_group": {
+          "Lower": 0.00024643772424397747,
+          "Middle": 5.951886322087419e-05,
+          "Higher": 6.317411402157165e-05
+        },
+        "access_gini": 0.1134618875208684,
+        "satisfaction_gap": 0.1490005537098561,
+        "tanker_delivered_l": 0,
+        "tanker_planned_l": 0,
+        "tanker_efficiency": null,
+        "tanker_completed_trips": 0,
+        "tanker_capacity_utilization": 0.0,
+        "community_withdrawal_l": 0,
+        "community_available_l": 3000,
+        "community_use_fraction": 0.0,
+        "community_refill_l": 0,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 0,
+        "community_capacity_utilization": 0.3333333333333333,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 44175,
+        "water_balance_residual_l": 0
+      }
+    },
+    {
+      "arm": "E1",
+      "day": 2,
+      "scenario": "moderate",
+      "mode": "offline",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "evaluation only \u00b7 validated projection",
+      "started": "2026-12-27T13:36:50.324206+00:00",
+      "finished": "2026-12-27T13:36:50.383541+00:00",
+      "compute_ms": 51.092,
+      "critic_verdicts": [],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "projection",
+        "status": "accepted",
+        "verdict": null,
+        "override": false,
+        "reviewer": null,
+        "at": "2026-12-27T13:36:50.383541+00:00"
+      },
+      "plans": [],
+      "solves": [],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 11896,
+        "unmet_fraction": 0.467426326129666,
+        "expenditure_paisa": 5161,
+        "affordability_fraction": 0.0001490597480916251,
+        "affordability_by_income_group": {
+          "Lower": 0.00033828805740645823,
+          "Middle": 0.0001483297324247964,
+          "Higher": 0.00010353397286147423
+        },
+        "access_gini": 0.30532850907019593,
+        "satisfaction_gap": 0.206312292358804,
+        "tanker_delivered_l": 0,
+        "tanker_planned_l": 0,
+        "tanker_efficiency": null,
+        "tanker_completed_trips": 0,
+        "tanker_capacity_utilization": 0.0,
+        "community_withdrawal_l": 0,
+        "community_available_l": 3000,
+        "community_use_fraction": 0.0,
+        "community_refill_l": 0,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 0,
+        "community_capacity_utilization": 0.3333333333333333,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 43446,
+        "water_balance_residual_l": 0
+      }
+    },
+    {
+      "arm": "E2",
+      "day": 1,
+      "scenario": "moderate",
+      "mode": "offline",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "evaluation only \u00b7 validated projection",
+      "started": "2026-12-27T13:36:50.393925+00:00",
+      "finished": "2026-12-27T13:36:50.452383+00:00",
+      "compute_ms": 48.616,
+      "critic_verdicts": [],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "projection",
+        "status": "accepted",
+        "verdict": null,
+        "override": false,
+        "reviewer": null,
+        "at": "2026-12-27T13:36:50.452383+00:00"
+      },
+      "plans": [],
+      "solves": [],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 750,
+        "unmet_fraction": 0.029469548133595286,
+        "expenditure_paisa": 8264,
+        "affordability_fraction": 0.00023868044143173607,
+        "affordability_by_income_group": {
+          "Lower": 0.0006320861096873399,
+          "Middle": 0.0001351379424962606,
+          "Higher": 0.00019285252746160345
+        },
+        "access_gini": 0.01830601092896175,
+        "satisfaction_gap": 0.0006921373200442504,
+        "tanker_delivered_l": 0,
+        "tanker_planned_l": 0,
+        "tanker_efficiency": null,
+        "tanker_completed_trips": 0,
+        "tanker_capacity_utilization": 0.0,
+        "community_withdrawal_l": 1640,
+        "community_available_l": 7000,
+        "community_use_fraction": 0.2342857142857143,
+        "community_refill_l": 4000,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 0,
+        "community_capacity_utilization": 0.53,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 40597,
+        "water_balance_residual_l": 0
+      }
+    },
+    {
+      "arm": "E2",
+      "day": 2,
+      "scenario": "moderate",
+      "mode": "offline",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "evaluation only \u00b7 validated projection",
+      "started": "2026-12-27T13:36:50.463765+00:00",
+      "finished": "2026-12-27T13:36:50.552537+00:00",
+      "compute_ms": 80.178,
+      "critic_verdicts": [],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "projection",
+        "status": "accepted",
+        "verdict": null,
+        "override": false,
+        "reviewer": null,
+        "at": "2026-12-27T13:36:50.552537+00:00"
+      },
+      "plans": [],
+      "solves": [],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 2868,
+        "unmet_fraction": 0.11269155206286836,
+        "expenditure_paisa": 22781,
+        "affordability_fraction": 0.0006579597212314108,
+        "affordability_by_income_group": {
+          "Lower": 0.0015405433111225014,
+          "Middle": 0.0006971912913412,
+          "Higher": 0.0004252199413489736
+        },
+        "access_gini": 0.07736624227719555,
+        "satisfaction_gap": 0.038552048726467336,
+        "tanker_delivered_l": 656,
+        "tanker_planned_l": 656,
+        "tanker_efficiency": 1.0,
+        "tanker_completed_trips": 5,
+        "tanker_capacity_utilization": 0.05466666666666667,
+        "community_withdrawal_l": 4000,
+        "community_available_l": 8679,
+        "community_use_fraction": 0.4608825901601567,
+        "community_refill_l": 3319,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 0,
+        "community_capacity_utilization": 0.47325,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 30840,
+        "water_balance_residual_l": 0
+      }
+    },
+    {
+      "arm": "E6",
+      "day": 1,
+      "scenario": "moderate",
+      "mode": "offline",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "evaluation only \u00b7 validated projection",
+      "started": "2026-12-27T13:36:50.572506+00:00",
+      "finished": "2026-12-27T13:36:50.654922+00:00",
+      "compute_ms": 74.569,
+      "critic_verdicts": [],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "projection",
+        "status": "accepted",
+        "verdict": null,
+        "override": false,
+        "reviewer": null,
+        "at": "2026-12-27T13:36:50.654922+00:00"
+      },
+      "plans": [
+        {
+          "feasible": true,
+          "reason": null,
+          "balance_residual_l": 0
+        }
+      ],
+      "solves": [
+        {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 576398886064551.0,
+          "best_bound": 576398886064551.0,
+          "wall_time_seconds": 0.056576100000000004
+        }
+      ],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 750,
+        "unmet_fraction": 0.029469548133595286,
+        "expenditure_paisa": 6624,
+        "affordability_fraction": 0.00019131404211566067,
+        "affordability_by_income_group": {
+          "Lower": 0.0005131727319323424,
+          "Middle": 0.00011031244806381918,
+          "Higher": 0.0001520453302848054
+        },
+        "access_gini": 0.01830601092896175,
+        "satisfaction_gap": 0.0006921373200442504,
+        "tanker_delivered_l": 0,
+        "tanker_planned_l": 0,
+        "tanker_efficiency": null,
+        "tanker_completed_trips": 0,
+        "tanker_capacity_utilization": 0.0,
+        "community_withdrawal_l": 0,
+        "community_available_l": 3000,
+        "community_use_fraction": 0.0,
+        "community_refill_l": 0,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 0,
+        "community_capacity_utilization": 0.3333333333333333,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 40597,
+        "water_balance_residual_l": 0
+      }
+    },
+    {
+      "arm": "E6",
+      "day": 2,
+      "scenario": "moderate",
+      "mode": "offline",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "evaluation only \u00b7 validated projection",
+      "started": "2026-12-27T13:36:50.663777+00:00",
+      "finished": "2026-12-27T13:36:50.783910+00:00",
+      "compute_ms": 111.726,
+      "critic_verdicts": [],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "projection",
+        "status": "accepted",
+        "verdict": null,
+        "override": false,
+        "reviewer": null,
+        "at": "2026-12-27T13:36:50.783910+00:00"
+      },
+      "plans": [
+        {
+          "feasible": true,
+          "reason": null,
+          "balance_residual_l": 0
+        }
+      ],
+      "solves": [
+        {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 576398886054868.0,
+          "best_bound": 576398886054868.0,
+          "wall_time_seconds": 0.08030340000000001
+        }
+      ],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 750,
+        "unmet_fraction": 0.029469548133595286,
+        "expenditure_paisa": 16307,
+        "affordability_fraction": 0.00047097797173612296,
+        "affordability_by_income_group": {
+          "Lower": 0.0011298821117375704,
+          "Middle": 0.00043086255609107527,
+          "Higher": 0.00033043391818678863
+        },
+        "access_gini": 0.01830601092896175,
+        "satisfaction_gap": 0.0006921373200442504,
+        "tanker_delivered_l": 0,
+        "tanker_planned_l": 0,
+        "tanker_efficiency": null,
+        "tanker_completed_trips": 0,
+        "tanker_capacity_utilization": 0.0,
+        "community_withdrawal_l": 0,
+        "community_available_l": 3000,
+        "community_use_fraction": 0.0,
+        "community_refill_l": 0,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 0,
+        "community_capacity_utilization": 0.3333333333333333,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 28722,
+        "water_balance_residual_l": 0
+      }
+    },
+    {
+      "arm": "E3",
+      "day": 1,
+      "scenario": "moderate",
+      "mode": "live",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "human \u00b7 approve",
+      "started": "2026-12-27T13:36:54.395830+00:00",
+      "finished": "2026-12-27T13:36:55.162734+00:00",
+      "compute_ms": 759.46,
+      "critic_verdicts": [],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "human",
+        "status": "approve",
+        "verdict": null,
+        "override": false,
+        "reviewer": "R-001",
+        "at": "2026-12-27T13:42:19.905186+00:00",
+        "code": "validated_acceptance",
+        "wait_ms": 324742
+      },
+      "plans": [
+        {
+          "plan_id": "4f251cdb3b9b4235f2550e71",
+          "feasible": true,
+          "reason": null,
+          "balance_residual_l": 0
+        }
+      ],
+      "solves": [
+        {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 576398886064551.0,
+          "best_bound": 576398886064551.0,
+          "wall_time_seconds": 0.0416375
+        }
+      ],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 750,
+        "unmet_fraction": 0.029469548133595286,
+        "expenditure_paisa": 6624,
+        "affordability_fraction": 0.00019131404211566067,
+        "affordability_by_income_group": {
+          "Lower": 0.0005131727319323424,
+          "Middle": 0.00011031244806381918,
+          "Higher": 0.0001520453302848054
+        },
+        "access_gini": 0.01830601092896175,
+        "satisfaction_gap": 0.0006921373200442504,
+        "tanker_delivered_l": 0,
+        "tanker_planned_l": 0,
+        "tanker_efficiency": null,
+        "tanker_completed_trips": 0,
+        "tanker_capacity_utilization": 0.0,
+        "community_withdrawal_l": 0,
+        "community_available_l": 3000,
+        "community_use_fraction": 0.0,
+        "community_refill_l": 0,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 0,
+        "community_capacity_utilization": 0.3333333333333333,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 40597,
+        "water_balance_residual_l": 0
+      },
+      "usage": {
+        "requests": 1,
+        "status": {
+          "live": 1
+        },
+        "prompt": 1742,
+        "completion": 192,
+        "latency_ms": 591.299,
+        "median_ms": 591.299,
+        "wait_ms": 324742,
+        "compute_ms": 759.5,
+        "revisions": 0,
+        "solves": {
+          "OPTIMAL": 1
+        },
+        "max_solve": 0.0416375
+      }
+    },
+    {
+      "arm": "E3",
+      "day": 2,
+      "scenario": "moderate",
+      "mode": "live",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "human \u00b7 approve",
+      "started": "2026-12-27T13:42:33.183928+00:00",
+      "finished": "2026-12-27T13:42:34.295036+00:00",
+      "compute_ms": 1105.314,
+      "critic_verdicts": [],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "human",
+        "status": "approve",
+        "verdict": null,
+        "override": false,
+        "reviewer": "R-001",
+        "at": "2026-12-27T13:46:01.692311+00:00",
+        "code": "validated_acceptance",
+        "wait_ms": 207397
+      },
+      "plans": [
+        {
+          "plan_id": "a1f4ee975f2110d0299fec70",
+          "feasible": true,
+          "reason": null,
+          "balance_residual_l": 0
+        }
+      ],
+      "solves": [
+        {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 576398886054868.0,
+          "best_bound": 576398886054868.0,
+          "wall_time_seconds": 0.07193820000000001
+        }
+      ],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 750,
+        "unmet_fraction": 0.029469548133595286,
+        "expenditure_paisa": 16307,
+        "affordability_fraction": 0.00047097797173612296,
+        "affordability_by_income_group": {
+          "Lower": 0.0011298821117375704,
+          "Middle": 0.00043086255609107527,
+          "Higher": 0.00033043391818678863
+        },
+        "access_gini": 0.01830601092896175,
+        "satisfaction_gap": 0.0006921373200442504,
+        "tanker_delivered_l": 0,
+        "tanker_planned_l": 0,
+        "tanker_efficiency": null,
+        "tanker_completed_trips": 0,
+        "tanker_capacity_utilization": 0.0,
+        "community_withdrawal_l": 0,
+        "community_available_l": 3000,
+        "community_use_fraction": 0.0,
+        "community_refill_l": 0,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 0,
+        "community_capacity_utilization": 0.3333333333333333,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 28722,
+        "water_balance_residual_l": 0
+      },
+      "usage": {
+        "requests": 1,
+        "status": {
+          "live": 1
+        },
+        "prompt": 1899,
+        "completion": 256,
+        "latency_ms": 820.531,
+        "median_ms": 820.531,
+        "wait_ms": 207397,
+        "compute_ms": 1105.3,
+        "revisions": 0,
+        "solves": {
+          "OPTIMAL": 1
+        },
+        "max_solve": 0.07193820000000001
+      }
+    },
+    {
+      "arm": "E4",
+      "day": 1,
+      "scenario": "moderate",
+      "mode": "live",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "human \u00b7 approve",
+      "started": "2026-12-27T13:36:58.517526+00:00",
+      "finished": "2026-12-27T13:39:56.091596+00:00",
+      "compute_ms": 177566.664,
+      "critic_verdicts": [
+        "pass"
+      ],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "human",
+        "status": "approve",
+        "verdict": "pass",
+        "override": false,
+        "reviewer": "R-001",
+        "at": "2026-12-27T13:42:20.355673+00:00",
+        "code": "validated_acceptance",
+        "wait_ms": 144264
+      },
+      "plans": [
+        {
+          "plan_id": "498efd7b14a37ee5b45f6ef4",
+          "feasible": true,
+          "reason": null,
+          "balance_residual_l": 0
+        }
+      ],
+      "solves": [
+        {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 559387614315816.0,
+          "best_bound": 559387614315816.0,
+          "wall_time_seconds": 0.8423036
+        }
+      ],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 1479,
+        "unmet_fraction": 0.058113948919449904,
+        "expenditure_paisa": 9891,
+        "affordability_fraction": 0.00028567137538737915,
+        "affordability_by_income_group": {
+          "Lower": 0.0005412608918503332,
+          "Middle": 0.0002644590327405684,
+          "Higher": 0.00023385854167702171
+        },
+        "access_gini": 0.03781707311319525,
+        "satisfaction_gap": 0.048493909191583584,
+        "tanker_delivered_l": 437,
+        "tanker_planned_l": 437,
+        "tanker_efficiency": 1.0,
+        "tanker_completed_trips": 2,
+        "tanker_capacity_utilization": 0.03641666666666667,
+        "community_withdrawal_l": 937,
+        "community_available_l": 3000,
+        "community_use_fraction": 0.31233333333333335,
+        "community_refill_l": 0,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 0,
+        "community_capacity_utilization": 0.25525,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 41326,
+        "water_balance_residual_l": 0
+      },
+      "usage": {
+        "requests": 6,
+        "status": {
+          "live": 6
+        },
+        "prompt": 10579,
+        "completion": 1155,
+        "latency_ms": 4365.914,
+        "median_ms": 715.7545,
+        "wait_ms": 144264,
+        "compute_ms": 177566.7,
+        "revisions": 0,
+        "solves": {
+          "OPTIMAL": 1
+        },
+        "max_solve": 0.8423036
+      }
+    },
+    {
+      "arm": "E4",
+      "day": 2,
+      "scenario": "moderate",
+      "mode": "live",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "human \u00b7 approve",
+      "started": "2026-12-27T13:49:19.730566+00:00",
+      "finished": "2026-12-27T13:52:20.861040+00:00",
+      "compute_ms": 181118.325,
+      "critic_verdicts": [
+        "revise"
+      ],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "human",
+        "status": "approve",
+        "verdict": "revise",
+        "override": true,
+        "reviewer": "R-001",
+        "at": "2026-12-27T17:20:02.773565+00:00",
+        "code": "override_revise",
+        "wait_ms": 12461912
+      },
+      "plans": [
+        {
+          "plan_id": "3352b14d3c21e173a16fe063",
+          "feasible": true,
+          "reason": null,
+          "balance_residual_l": 0
+        }
+      ],
+      "solves": [
+        {
+          "stage": "primary",
+          "status": "FEASIBLE",
+          "objective": 465929967280893.0,
+          "best_bound": 531992299909052.0,
+          "wall_time_seconds": 3.9734713000000004
+        }
+      ],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 5484,
+        "unmet_fraction": 0.2154813359528487,
+        "expenditure_paisa": 22197,
+        "affordability_fraction": 0.0006410926619627596,
+        "affordability_by_income_group": {
+          "Lower": 0.0016258329062019477,
+          "Middle": 0.0005067932524513878,
+          "Higher": 0.0004666235896416323
+        },
+        "access_gini": 0.13902756130110847,
+        "satisfaction_gap": 0.05598126232741618,
+        "tanker_delivered_l": 1232,
+        "tanker_planned_l": 1232,
+        "tanker_efficiency": 1.0,
+        "tanker_completed_trips": 6,
+        "tanker_capacity_utilization": 0.10266666666666667,
+        "community_withdrawal_l": 2000,
+        "community_available_l": 3500,
+        "community_use_fraction": 0.5714285714285714,
+        "community_refill_l": 1437,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 1,
+        "community_capacity_utilization": 0.20833333333333334,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 34185,
+        "water_balance_residual_l": 0
+      },
+      "usage": {
+        "requests": 6,
+        "status": {
+          "live": 6
+        },
+        "prompt": 11543,
+        "completion": 1165,
+        "latency_ms": 5009.545,
+        "median_ms": 822.4504999999999,
+        "wait_ms": 12461912,
+        "compute_ms": 181118.3,
+        "revisions": 0,
+        "solves": {
+          "FEASIBLE": 1
+        },
+        "max_solve": 3.9734713000000004
+      }
+    },
+    {
+      "arm": "E5",
+      "day": 1,
+      "scenario": "moderate",
+      "mode": "live",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "human \u00b7 approve",
+      "started": "2026-12-27T13:33:51.545777+00:00",
+      "finished": "2026-12-27T13:36:48.245695+00:00",
+      "compute_ms": 176693.67,
+      "critic_verdicts": [
+        "pass"
+      ],
+      "revisions": 0,
+      "review": {
+        "scope": "research",
+        "method": "human",
+        "status": "approve",
+        "verdict": "pass",
+        "override": false,
+        "reviewer": "R-001",
+        "at": "2026-12-27T13:42:20.661925+00:00",
+        "code": "validated_acceptance",
+        "wait_ms": 332416
+      },
+      "plans": [
+        {
+          "plan_id": "534825780d649ed17a3a97ee",
+          "feasible": true,
+          "reason": null,
+          "balance_residual_l": 0
+        }
+      ],
+      "solves": [
+        {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 576398886062448.0,
+          "best_bound": 576398886062448.0,
+          "wall_time_seconds": 0.0132621
+        }
+      ],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 750,
+        "unmet_fraction": 0.029469548133595286,
+        "expenditure_paisa": 8727,
+        "affordability_fraction": 0.00025205278465328663,
+        "affordability_by_income_group": {
+          "Lower": 0.0006667350076883649,
+          "Middle": 0.0001416819012797075,
+          "Higher": 0.00020433421144192058
+        },
+        "access_gini": 0.01830601092896175,
+        "satisfaction_gap": 0.0006921373200442504,
+        "tanker_delivered_l": 0,
+        "tanker_planned_l": 0,
+        "tanker_efficiency": null,
+        "tanker_completed_trips": 0,
+        "tanker_capacity_utilization": 0.0,
+        "community_withdrawal_l": 2103,
+        "community_available_l": 3000,
+        "community_use_fraction": 0.701,
+        "community_refill_l": 0,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 0,
+        "community_capacity_utilization": 0.15808333333333333,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 40597,
+        "water_balance_residual_l": 0
+      },
+      "usage": {
+        "requests": 6,
+        "status": {
+          "live": 6
+        },
+        "prompt": 10359,
+        "completion": 1078,
+        "latency_ms": 4670.1810000000005,
+        "median_ms": 786.8995,
+        "wait_ms": 332416,
+        "compute_ms": 176693.7,
+        "revisions": 0,
+        "solves": {
+          "OPTIMAL": 1
+        },
+        "max_solve": 0.0132621
+      }
+    },
+    {
+      "arm": "E5",
+      "day": 2,
+      "scenario": "moderate",
+      "mode": "live",
+      "seed": 42,
+      "status": "accepted",
+      "decision": "human \u00b7 approve",
+      "started": "2026-12-27T13:42:37.281400+00:00",
+      "finished": "2026-12-27T13:49:18.433626+00:00",
+      "compute_ms": 401142.809,
+      "critic_verdicts": [
+        "revise",
+        "revise",
+        "revise"
+      ],
+      "revisions": 2,
+      "review": {
+        "scope": "research",
+        "method": "human",
+        "status": "approve",
+        "verdict": "revise",
+        "override": true,
+        "reviewer": "R-001",
+        "at": "2026-12-27T17:20:03.042480+00:00",
+        "code": "override_revise",
+        "wait_ms": 12644609
+      },
+      "plans": [
+        {
+          "plan_id": "d93b467d89f53756b72ee5f0",
+          "feasible": true,
+          "reason": null,
+          "balance_residual_l": 0
+        },
+        {
+          "plan_id": "d93b467d89f53756b72ee5f0",
+          "feasible": true,
+          "reason": null,
+          "balance_residual_l": 0
+        },
+        {
+          "plan_id": "d93b467d89f53756b72ee5f0",
+          "feasible": true,
+          "reason": null,
+          "balance_residual_l": 0
+        }
+      ],
+      "solves": [
+        {
+          "stage": "primary",
+          "status": "FEASIBLE",
+          "objective": 464273133413740.0,
+          "best_bound": 542189713533118.0,
+          "wall_time_seconds": 1.4490486
+        },
+        {
+          "stage": "primary",
+          "status": "FEASIBLE",
+          "objective": 464273133413740.0,
+          "best_bound": 542189713533118.0,
+          "wall_time_seconds": 4.3445548
+        },
+        {
+          "stage": "primary",
+          "status": "FEASIBLE",
+          "objective": 464273133413740.0,
+          "best_bound": 542189713533118.0,
+          "wall_time_seconds": 4.0700054
+        }
+      ],
+      "outcome": {
+        "essential_demand_l": 25450,
+        "unmet_l": 5555,
+        "unmet_fraction": 0.21827111984282907,
+        "expenditure_paisa": 21629,
+        "affordability_fraction": 0.0006246877139069482,
+        "affordability_by_income_group": {
+          "Lower": 0.0018124038954382368,
+          "Middle": 0.0006881543958783447,
+          "Higher": 0.0003063770565137432
+        },
+        "access_gini": 0.1418999789361858,
+        "satisfaction_gap": 0.17051771871539312,
+        "tanker_delivered_l": 1161,
+        "tanker_planned_l": 1161,
+        "tanker_efficiency": 1.0,
+        "tanker_completed_trips": 6,
+        "tanker_capacity_utilization": 0.09675,
+        "community_withdrawal_l": 2000,
+        "community_available_l": 2334,
+        "community_use_fraction": 0.856898029134533,
+        "community_refill_l": 1437,
+        "community_reserve_l": 1000,
+        "community_depleted_count": 1,
+        "community_capacity_utilization": 0.11116666666666666,
+        "physical_loss_l": 0,
+        "physical_loss_fraction": 0.0,
+        "closing_usable_l": 33527,
+        "water_balance_residual_l": 0
+      },
+      "usage": {
+        "requests": 12,
+        "status": {
+          "live": 12
+        },
+        "prompt": 25831,
+        "completion": 2318,
+        "latency_ms": 9574.06,
+        "median_ms": 820.4435000000001,
+        "wait_ms": 12644609,
+        "compute_ms": 401142.8,
+        "revisions": 2,
+        "solves": {
+          "FEASIBLE": 3
+        },
+        "max_solve": 4.3445548
+      }
+    }
+  ],
+  "groups": [
+    {
+      "scenario": "moderate",
+      "arm": "E1",
+      "mode": "offline",
+      "completed": 1,
+      "planned": 1,
+      "attempted": 2,
+      "failures": 0,
+      "fallbacks": 0,
+      "statuses": {},
+      "unmet": {
+        "n": 1,
+        "mean": 8112,
+        "sd": null,
+        "interval": null
+      },
+      "burden": {
+        "n": 1,
+        "mean": 0.00011851708511799721,
+        "sd": null,
+        "interval": null
+      },
+      "daily": [
+        4328,
+        11896
+      ],
+      "unmet_fraction": 0.3187426326129666,
+      "unmet_fraction_n": 1,
+      "access_gini": 0.20939519829553216,
+      "access_gini_n": 1,
+      "satisfaction_gap": 0.17765642303433005,
+      "satisfaction_gap_n": 1,
+      "expenditure_paisa": 4103.5,
+      "expenditure_paisa_n": 1,
+      "tanker_capacity_utilization": 0.0,
+      "tanker_capacity_utilization_n": 1,
+      "tanker_efficiency": null,
+      "tanker_efficiency_n": 0,
+      "community_use_fraction": 0.0,
+      "community_use_fraction_n": 1,
+      "community_capacity_utilization": 0.3333333333333333,
+      "community_capacity_utilization_n": 1,
+      "physical_loss_l": 0,
+      "physical_loss_l_n": 1,
+      "calls": null,
+      "valid": null,
+      "invalid": null,
+      "messages": null,
+      "provider_errors": null,
+      "solver_errors": 0,
+      "revisions": null,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost": null,
+      "latency_ms": null,
+      "compute_ms": 80.222,
+      "wait_ms": null,
+      "equity_checks": 0,
+      "equity_changes": 0,
+      "overrides": 0,
+      "solver_ms": 0,
+      "latency_sample": 0,
+      "latency_median_ms": null,
+      "latency_p95_ms": null,
+      "completion_rate": 1.0,
+      "failure_rate": 0.0,
+      "fallback_rate": null,
+      "valid_rate": null
+    },
+    {
+      "scenario": "moderate",
+      "arm": "E2",
+      "mode": "offline",
+      "completed": 1,
+      "planned": 1,
+      "attempted": 2,
+      "failures": 0,
+      "fallbacks": 0,
+      "statuses": {},
+      "unmet": {
+        "n": 1,
+        "mean": 1809,
+        "sd": null,
+        "interval": null
+      },
+      "burden": {
+        "n": 1,
+        "mean": 0.0004483200813315734,
+        "sd": null,
+        "interval": null
+      },
+      "daily": [
+        750,
+        2868
+      ],
+      "unmet_fraction": 0.07108055009823183,
+      "unmet_fraction_n": 1,
+      "access_gini": 0.04783612660307865,
+      "access_gini_n": 1,
+      "satisfaction_gap": 0.019622093023255793,
+      "satisfaction_gap_n": 1,
+      "expenditure_paisa": 15522.5,
+      "expenditure_paisa_n": 1,
+      "tanker_capacity_utilization": 0.027333333333333334,
+      "tanker_capacity_utilization_n": 1,
+      "tanker_efficiency": 1.0,
+      "tanker_efficiency_n": 1,
+      "community_use_fraction": 0.3475841522229355,
+      "community_use_fraction_n": 1,
+      "community_capacity_utilization": 0.501625,
+      "community_capacity_utilization_n": 1,
+      "physical_loss_l": 0,
+      "physical_loss_l_n": 1,
+      "calls": null,
+      "valid": null,
+      "invalid": null,
+      "messages": null,
+      "provider_errors": null,
+      "solver_errors": 0,
+      "revisions": null,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost": null,
+      "latency_ms": null,
+      "compute_ms": 128.79399999999998,
+      "wait_ms": null,
+      "equity_checks": 0,
+      "equity_changes": 0,
+      "overrides": 0,
+      "solver_ms": 0,
+      "latency_sample": 0,
+      "latency_median_ms": null,
+      "latency_p95_ms": null,
+      "completion_rate": 1.0,
+      "failure_rate": 0.0,
+      "fallback_rate": null,
+      "valid_rate": null
+    },
+    {
+      "scenario": "moderate",
+      "arm": "E3",
+      "mode": "live",
+      "completed": 1,
+      "planned": 1,
+      "attempted": 2,
+      "failures": 0,
+      "fallbacks": 0,
+      "statuses": {
+        "OPTIMAL": 2
+      },
+      "unmet": {
+        "n": 1,
+        "mean": 750,
+        "sd": null,
+        "interval": null
+      },
+      "burden": {
+        "n": 1,
+        "mean": 0.0003311460069258918,
+        "sd": null,
+        "interval": null
+      },
+      "daily": [
+        750,
+        750
+      ],
+      "unmet_fraction": 0.029469548133595286,
+      "unmet_fraction_n": 1,
+      "access_gini": 0.01830601092896175,
+      "access_gini_n": 1,
+      "satisfaction_gap": 0.0006921373200442504,
+      "satisfaction_gap_n": 1,
+      "expenditure_paisa": 11465.5,
+      "expenditure_paisa_n": 1,
+      "tanker_capacity_utilization": 0.0,
+      "tanker_capacity_utilization_n": 1,
+      "tanker_efficiency": null,
+      "tanker_efficiency_n": 0,
+      "community_use_fraction": 0.0,
+      "community_use_fraction_n": 1,
+      "community_capacity_utilization": 0.3333333333333333,
+      "community_capacity_utilization_n": 1,
+      "physical_loss_l": 0,
+      "physical_loss_l_n": 1,
+      "calls": 2,
+      "valid": 2,
+      "invalid": 0,
+      "messages": 2,
+      "provider_errors": 0,
+      "solver_errors": 0,
+      "revisions": 0,
+      "tokens_in": 3641,
+      "tokens_out": 448,
+      "cost": null,
+      "latency_ms": 1411.83,
+      "compute_ms": 1864.7740000000001,
+      "wait_ms": 532139,
+      "equity_checks": 0,
+      "equity_changes": 0,
+      "overrides": 0,
+      "solver_ms": 113.57570000000001,
+      "latency_sample": 2,
+      "latency_median_ms": 705.915,
+      "latency_p95_ms": 820.531,
+      "completion_rate": 1.0,
+      "failure_rate": 0.0,
+      "fallback_rate": 0.0,
+      "valid_rate": 1.0
+    },
+    {
+      "scenario": "moderate",
+      "arm": "E4",
+      "mode": "live",
+      "completed": 1,
+      "planned": 1,
+      "attempted": 2,
+      "failures": 0,
+      "fallbacks": 0,
+      "statuses": {
+        "OPTIMAL": 1,
+        "FEASIBLE": 1
+      },
+      "unmet": {
+        "n": 1,
+        "mean": 3481.5,
+        "sd": null,
+        "interval": null
+      },
+      "burden": {
+        "n": 1,
+        "mean": 0.00046338201867506933,
+        "sd": null,
+        "interval": null
+      },
+      "daily": [
+        1479,
+        5484
+      ],
+      "unmet_fraction": 0.1367976424361493,
+      "unmet_fraction_n": 1,
+      "access_gini": 0.08842231720715185,
+      "access_gini_n": 1,
+      "satisfaction_gap": 0.05223758575949988,
+      "satisfaction_gap_n": 1,
+      "expenditure_paisa": 16044,
+      "expenditure_paisa_n": 1,
+      "tanker_capacity_utilization": 0.06954166666666667,
+      "tanker_capacity_utilization_n": 1,
+      "tanker_efficiency": 1.0,
+      "tanker_efficiency_n": 1,
+      "community_use_fraction": 0.4418809523809524,
+      "community_use_fraction_n": 1,
+      "community_capacity_utilization": 0.23179166666666667,
+      "community_capacity_utilization_n": 1,
+      "physical_loss_l": 0,
+      "physical_loss_l_n": 1,
+      "calls": 12,
+      "valid": 12,
+      "invalid": 0,
+      "messages": 12,
+      "provider_errors": 0,
+      "solver_errors": 0,
+      "revisions": 0,
+      "tokens_in": 22122,
+      "tokens_out": 2320,
+      "cost": null,
+      "latency_ms": 9375.458999999999,
+      "compute_ms": 358684.989,
+      "wait_ms": 12606176,
+      "equity_checks": 0,
+      "equity_changes": 0,
+      "overrides": 1,
+      "solver_ms": 4815.7749,
+      "latency_sample": 12,
+      "latency_median_ms": 798.211,
+      "latency_p95_ms": 1017.013,
+      "completion_rate": 1.0,
+      "failure_rate": 0.0,
+      "fallback_rate": 0.0,
+      "valid_rate": 1.0
+    },
+    {
+      "scenario": "moderate",
+      "arm": "E5",
+      "mode": "live",
+      "completed": 1,
+      "planned": 1,
+      "attempted": 2,
+      "failures": 0,
+      "fallbacks": 0,
+      "statuses": {
+        "OPTIMAL": 1,
+        "FEASIBLE": 3
+      },
+      "unmet": {
+        "n": 1,
+        "mean": 3152.5,
+        "sd": null,
+        "interval": null
+      },
+      "burden": {
+        "n": 1,
+        "mean": 0.0004383702492801174,
+        "sd": null,
+        "interval": null
+      },
+      "daily": [
+        750,
+        5555
+      ],
+      "unmet_fraction": 0.12387033398821218,
+      "unmet_fraction_n": 1,
+      "access_gini": 0.08010299493257378,
+      "access_gini_n": 1,
+      "satisfaction_gap": 0.08560492801771868,
+      "satisfaction_gap_n": 1,
+      "expenditure_paisa": 15178,
+      "expenditure_paisa_n": 1,
+      "tanker_capacity_utilization": 0.048375,
+      "tanker_capacity_utilization_n": 1,
+      "tanker_efficiency": 1.0,
+      "tanker_efficiency_n": 1,
+      "community_use_fraction": 0.7789490145672664,
+      "community_use_fraction_n": 1,
+      "community_capacity_utilization": 0.134625,
+      "community_capacity_utilization_n": 1,
+      "physical_loss_l": 0,
+      "physical_loss_l_n": 1,
+      "calls": 18,
+      "valid": 18,
+      "invalid": 0,
+      "messages": 18,
+      "provider_errors": 0,
+      "solver_errors": 0,
+      "revisions": 2,
+      "tokens_in": 36190,
+      "tokens_out": 3396,
+      "cost": null,
+      "latency_ms": 14244.241,
+      "compute_ms": 577836.479,
+      "wait_ms": 12977025,
+      "equity_checks": 0,
+      "equity_changes": 0,
+      "overrides": 1,
+      "solver_ms": 9876.8709,
+      "latency_sample": 18,
+      "latency_median_ms": 807.9095,
+      "latency_p95_ms": 944.882,
+      "completion_rate": 1.0,
+      "failure_rate": 0.0,
+      "fallback_rate": 0.0,
+      "valid_rate": 1.0
+    },
+    {
+      "scenario": "moderate",
+      "arm": "E6",
+      "mode": "offline",
+      "completed": 1,
+      "planned": 1,
+      "attempted": 2,
+      "failures": 0,
+      "fallbacks": 0,
+      "statuses": {
+        "OPTIMAL": 2
+      },
+      "unmet": {
+        "n": 1,
+        "mean": 750,
+        "sd": null,
+        "interval": null
+      },
+      "burden": {
+        "n": 1,
+        "mean": 0.0003311460069258918,
+        "sd": null,
+        "interval": null
+      },
+      "daily": [
+        750,
+        750
+      ],
+      "unmet_fraction": 0.029469548133595286,
+      "unmet_fraction_n": 1,
+      "access_gini": 0.01830601092896175,
+      "access_gini_n": 1,
+      "satisfaction_gap": 0.0006921373200442504,
+      "satisfaction_gap_n": 1,
+      "expenditure_paisa": 11465.5,
+      "expenditure_paisa_n": 1,
+      "tanker_capacity_utilization": 0.0,
+      "tanker_capacity_utilization_n": 1,
+      "tanker_efficiency": null,
+      "tanker_efficiency_n": 0,
+      "community_use_fraction": 0.0,
+      "community_use_fraction_n": 1,
+      "community_capacity_utilization": 0.3333333333333333,
+      "community_capacity_utilization_n": 1,
+      "physical_loss_l": 0,
+      "physical_loss_l_n": 1,
+      "calls": null,
+      "valid": null,
+      "invalid": null,
+      "messages": null,
+      "provider_errors": null,
+      "solver_errors": 0,
+      "revisions": null,
+      "tokens_in": null,
+      "tokens_out": null,
+      "cost": null,
+      "latency_ms": null,
+      "compute_ms": 186.29500000000002,
+      "wait_ms": null,
+      "equity_checks": 0,
+      "equity_changes": 0,
+      "overrides": 0,
+      "solver_ms": 136.8795,
+      "latency_sample": 0,
+      "latency_median_ms": null,
+      "latency_p95_ms": null,
+      "completion_rate": 1.0,
+      "failure_rate": 0.0,
+      "fallback_rate": null,
+      "valid_rate": null
+    }
+  ]
+}

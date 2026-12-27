@@ -1,14 +1,17 @@
 export type Config = {
+  purpose:"engineering"|"feasibility";supervision:"projection"|"human";
+  policy:"primary"|"equity-common"|"equity-roles";
   arms:string[]; scenarios:string[]; seeds:number[]; days:number; requests:number;
   revisions:number; seconds:number; work:number; provider:"mock"|"live"; free_confirmed:boolean;
 };
-export type Estimate = {blocks:number;runs:number;slots:number;request_cap:number;live_cap:number;solves:number;solver_seconds:number;blocked:string|null};
+export type Estimate = {nominal:number;blocks:number;runs:number;slots:number;request_cap:number;live_cap:number;solves:number;solver_seconds:number;blocked:string|null};
 export type Entry = {id:string;created:string;status:string;note:string};
 type Nullable = number|null;
 type Stats = {n:number;mean:Nullable;sd:Nullable;interval:number[]|null};
 type Group = {
   scenario:string;arm:string;mode:string;completed:number;planned:number;attempted:number;
   unmet:Stats;burden:Stats;statuses:Record<string,number>;daily:Nullable[];
+  equity_changes:number;equity_checks:number;overrides:number;
   calls:Nullable;valid:Nullable;invalid:Nullable;messages:Nullable;revisions:Nullable;
   provider_errors:Nullable;solver_errors:Nullable;fallbacks:number;failures:number;
   tokens_in:Nullable;tokens_out:Nullable;cost:Nullable;latency_ms:Nullable;
@@ -22,6 +25,7 @@ type Pair = Stats & {scenario:string;contrast:string;metric:string;dz:Nullable;s
 export type Attempt = {
   key:number;scenario:string;seed:number;arm:string;day:number;mode:string;status:string;
   decision:string|null;error:string|null;solver:string|null;critic:string|null;calls:number;
+  supervision?:Record<string,unknown>;equity?:unknown[];
   fallback:boolean;metrics:{unmet_l?:number};
 };
 export type Pilot = Entry & {
@@ -34,7 +38,7 @@ export type Detail = Attempt & {
     households:Record<string,Record<string,number>>};
 };
 export type Suites = {id:string;created:string;version:string;rows:{
-  code:string;title:string;arm:string;passed:boolean;inputs?:unknown;expected?:unknown;observed?:unknown;error?:string
+  assessment?:string;code:string;title:string;arm:string;passed:boolean;inputs?:unknown;expected?:unknown;observed?:unknown;error?:string
 }[]};
 async function request(path:string, body?:unknown){
   const res=await fetch("/api/v1/lab/"+path,body===undefined?{}:{

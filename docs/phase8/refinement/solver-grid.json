@@ -1,0 +1,1490 @@
+[
+  {
+    "scenario": "normal",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 0,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 4328,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "normal",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 1,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 11896,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "normal",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 2,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "normal",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 3,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 2868,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "normal",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 4,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.041049300000000004
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 5,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054868.0,
+        "best_bound": 576398886054868.0,
+        "wall_time_seconds": 0.05650380000000001
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 6,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.0582599
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 7,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 3830,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1109965000000002
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 8,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.0457206
+      },
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.045511
+      },
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.044835
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 9,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 3830,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1193179
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1170925
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1363084
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 10,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.0418141
+      }
+    ]
+  },
+  {
+    "scenario": "normal",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 11,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054868.0,
+        "best_bound": 576398886054868.0,
+        "wall_time_seconds": 0.053176100000000004
+      }
+    ]
+  },
+  {
+    "scenario": "moderate",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 12,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 4328,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "moderate",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 13,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 11896,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "moderate",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 14,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "moderate",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 15,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 2868,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "moderate",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 16,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.0413113
+      }
+    ]
+  },
+  {
+    "scenario": "moderate",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 17,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054868.0,
+        "best_bound": 576398886054868.0,
+        "wall_time_seconds": 0.0546757
+      }
+    ]
+  },
+  {
+    "scenario": "moderate",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 18,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.046266100000000004
+      }
+    ]
+  },
+  {
+    "scenario": "moderate",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 19,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 3830,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1208706000000002
+      }
+    ]
+  },
+  {
+    "scenario": "moderate",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 20,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.043524400000000005
+      },
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.0451903
+      },
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.0456367
+      }
+    ]
+  },
+  {
+    "scenario": "moderate",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 21,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 3830,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1249347
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1153968
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1497103
+      }
+    ]
+  },
+  {
+    "scenario": "moderate",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 22,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.045906300000000004
+      }
+    ]
+  },
+  {
+    "scenario": "moderate",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 23,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054868.0,
+        "best_bound": 576398886054868.0,
+        "wall_time_seconds": 0.056210600000000006
+      }
+    ]
+  },
+  {
+    "scenario": "severe",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 24,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 4328,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "severe",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 25,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 11896,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "severe",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 26,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "severe",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 27,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 2868,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "severe",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 28,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.0419672
+      }
+    ]
+  },
+  {
+    "scenario": "severe",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 29,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054868.0,
+        "best_bound": 576398886054868.0,
+        "wall_time_seconds": 0.0548886
+      }
+    ]
+  },
+  {
+    "scenario": "severe",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 30,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.044314700000000005
+      }
+    ]
+  },
+  {
+    "scenario": "severe",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 31,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 3830,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1430311
+      }
+    ]
+  },
+  {
+    "scenario": "severe",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 32,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.047028
+      },
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.0445643
+      },
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.045682200000000006
+      }
+    ]
+  },
+  {
+    "scenario": "severe",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 33,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 3830,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1017523
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1348913
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1120527
+      }
+    ]
+  },
+  {
+    "scenario": "severe",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 34,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.0505798
+      }
+    ]
+  },
+  {
+    "scenario": "severe",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 35,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054868.0,
+        "best_bound": 576398886054868.0,
+        "wall_time_seconds": 0.0539858
+      }
+    ]
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 36,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 4328,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 37,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 11896,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 38,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 39,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 2868,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 40,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.0425832
+      }
+    ]
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 41,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054868.0,
+        "best_bound": 576398886054868.0,
+        "wall_time_seconds": 0.0559858
+      }
+    ]
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 42,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.047388900000000005
+      }
+    ]
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 43,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 3830,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954755824.0,
+        "best_bound": 566154802323324.0,
+        "wall_time_seconds": 1.1763988
+      }
+    ]
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 44,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.043815400000000004
+      },
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.0448995
+      },
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.0489237
+      }
+    ]
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 45,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 3830,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954755824.0,
+        "best_bound": 566154802323324.0,
+        "wall_time_seconds": 1.1887522000000001
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954755824.0,
+        "best_bound": 566154802323324.0,
+        "wall_time_seconds": 1.1894888000000001
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954755824.0,
+        "best_bound": 566154802323324.0,
+        "wall_time_seconds": 1.1829135000000002
+      }
+    ]
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 46,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.049188600000000006
+      }
+    ]
+  },
+  {
+    "scenario": "price-shock",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 47,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054868.0,
+        "best_bound": 576398886054868.0,
+        "wall_time_seconds": 0.0611705
+      }
+    ]
+  },
+  {
+    "scenario": "storage",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 48,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 4328,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "storage",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 49,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 11896,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "storage",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 50,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "storage",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 51,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 2868,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "storage",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 52,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.040571800000000005
+      }
+    ]
+  },
+  {
+    "scenario": "storage",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 53,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054868.0,
+        "best_bound": 576398886054868.0,
+        "wall_time_seconds": 0.054481
+      }
+    ]
+  },
+  {
+    "scenario": "storage",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 54,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.044002
+      }
+    ]
+  },
+  {
+    "scenario": "storage",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 55,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 3830,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1062566
+      }
+    ]
+  },
+  {
+    "scenario": "storage",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 56,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.0431338
+      },
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.0439174
+      },
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886062911.0,
+        "best_bound": 576398886062911.0,
+        "wall_time_seconds": 0.047545800000000006
+      }
+    ]
+  },
+  {
+    "scenario": "storage",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 57,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 3830,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1106782000000002
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.118794
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 504526954759274.0,
+        "best_bound": 566154802328024.0,
+        "wall_time_seconds": 1.1346445
+      }
+    ]
+  },
+  {
+    "scenario": "storage",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 58,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.0427758
+      }
+    ]
+  },
+  {
+    "scenario": "storage",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 59,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054868.0,
+        "best_bound": 576398886054868.0,
+        "wall_time_seconds": 0.0590762
+      }
+    ]
+  },
+  {
+    "scenario": "combined",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 60,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 4328,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "combined",
+    "mode": "offline",
+    "arm": "E1",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 61,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 11896,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "combined",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 62,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 1164,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "combined",
+    "mode": "offline",
+    "arm": "E2",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 63,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 7500,
+    "residual_l": 0,
+    "solves": []
+  },
+  {
+    "scenario": "combined",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 64,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.048838200000000005
+      }
+    ]
+  },
+  {
+    "scenario": "combined",
+    "mode": "mock",
+    "arm": "E3",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 65,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054127.0,
+        "best_bound": 576398886054127.0,
+        "wall_time_seconds": 0.057339100000000004
+      }
+    ]
+  },
+  {
+    "scenario": "combined",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 66,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 811,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 574975448455332.0,
+        "best_bound": 574975448459305.0,
+        "wall_time_seconds": 2.5574263000000004
+      }
+    ]
+  },
+  {
+    "scenario": "combined",
+    "mode": "mock",
+    "arm": "E4",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 67,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 4372,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 491878857398754.0,
+        "best_bound": 522401597394800.0,
+        "wall_time_seconds": 1.4911167
+      }
+    ]
+  },
+  {
+    "scenario": "combined",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 68,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 811,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 574975448455332.0,
+        "best_bound": 574975448459305.0,
+        "wall_time_seconds": 2.5216889
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 574975448455332.0,
+        "best_bound": 574975448459305.0,
+        "wall_time_seconds": 2.5221593
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 574975448455332.0,
+        "best_bound": 574975448459305.0,
+        "wall_time_seconds": 2.5330626
+      }
+    ]
+  },
+  {
+    "scenario": "combined",
+    "mode": "mock",
+    "arm": "E5",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 69,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 4372,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 491878857398754.0,
+        "best_bound": 522401597394800.0,
+        "wall_time_seconds": 1.4966131
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 491878857398754.0,
+        "best_bound": 522401597394800.0,
+        "wall_time_seconds": 1.5004027000000002
+      },
+      {
+        "stage": "primary",
+        "status": "FEASIBLE",
+        "objective": 491878857398754.0,
+        "best_bound": 522401597394800.0,
+        "wall_time_seconds": 1.4515381
+      }
+    ]
+  },
+  {
+    "scenario": "combined",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 1,
+    "seed": 42,
+    "status": "accepted",
+    "key": 70,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886064551.0,
+        "best_bound": 576398886064551.0,
+        "wall_time_seconds": 0.0495419
+      }
+    ]
+  },
+  {
+    "scenario": "combined",
+    "mode": "offline",
+    "arm": "E6",
+    "day": 2,
+    "seed": 42,
+    "status": "accepted",
+    "key": 71,
+    "batch": "fa9d907b2baf4bcc80b32b2163e861f2",
+    "unmet_l": 750,
+    "residual_l": 0,
+    "solves": [
+      {
+        "stage": "primary",
+        "status": "OPTIMAL",
+        "objective": 576398886054127.0,
+        "best_bound": 576398886054127.0,
+        "wall_time_seconds": 0.06404660000000001
+      }
+    ]
+  }
+]

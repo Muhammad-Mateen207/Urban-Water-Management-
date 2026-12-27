@@ -2,7 +2,7 @@
 from dataclasses import asdict
 from time import perf_counter
 
-from app.optimization.allocation import Plan
+from app.optimization.allocation import EquitySignals, Plan, Policy, optimize
 from app.orchestration.workflow import prepare
 from app.persistence.runs import RunStore
 from app.providers.role_provider import GroqProvider, MockProvider
@@ -48,10 +48,27 @@ def evaluate(env, state, arm, cfg, previous=None, provider=None, observe=None):
     started = perf_counter()
     if arm in ("E1", "E2"):
         w = RunStore._baseline_candidate(env, state, arm)
+    elif arm == "E6":
+        policy = Policy(max_seconds=cfg.seconds)
+        signals = (EquitySignals(priority="Lower", concerns=("Lower",))
+                   if cfg.policy == "equity-common" else
+                   EquitySignals() if cfg.policy == "equity-roles" else None)
+        result = optimize(env, state, policy, deterministic_limit=cfg.work,
+                          equity=signals, observe=report)
+        review = validate(env, state, result.plan) if result.plan else None
+        valid = bool(review and review.feasible)
+        evidence = dict(feasible=valid, reason=review.reason if review else result.status,
+                        balance_residual_l=review.projected.system.residual() if valid else None)
+        report("plan_validated", evidence)
+        w = dict(arm=arm, provider_mode="offline", status="pending_review" if valid else "failed",
+                 solver=result.model_dump(exclude={"plan"}), policy=policy.model_dump(),
+                 plan=result.plan.model_dump() if result.plan else None,
+                 review=evidence, calls=[], messages=[], revisions=0, requests_used=0,
+                 error=None if valid else evidence["reason"])
     else:
         service = provider or (GroqProvider() if cfg.provider == "live" else MockProvider())
         w = prepare(env, state, service, arm=arm, max_requests=cfg.requests,
-                    max_revisions=cfg.revisions, pilot_limits=(cfg.seconds, cfg.work),
+                    max_revisions=cfg.revisions, equity_source=cfg.policy, pilot_limits=(cfg.seconds, cfg.work),
                     prior_outcome=prior_summary(previous) if previous else None,
                     on_event=report)
     eligible = w["status"] == "pending_review" and w.get("plan") and (
@@ -83,6 +100,8 @@ def summary(record):
     return dict(key=record["key"], scenario=record["scenario"], seed=record["seed"],
                 arm=record["arm"], day=record["day"], mode=record["mode"],
                 status=record["status"], error=record.get("error"), decision=record.get("decision"),
+                supervision=record.get("supervision"),
+                equity=[e["payload"] for e in record.get("events", []) if e["kind"]=="equity_review"],
                 compute_ms=record.get("compute_ms"), wait_ms=record.get("wait_ms"),
                 calls=len(calls), valid=sum(c["provider_status"] in ("live", "mock") for c in calls),
                 invalid=sum(c["provider_status"] == "invalid_proposal" for c in calls),

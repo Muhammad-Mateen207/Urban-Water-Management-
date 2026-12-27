@@ -96,3 +96,11 @@ Phase 2 uses a pure offline daily transition over immutable opening stocks. Inte
 - Use validated offline and mock projections for development only. A live lab proposal requires an explicit human decision bound to its review, plan, version and idempotency key. It cannot commit an operational day.
 - Preserve the original objectives and advisory group signals. The additional tie-break and E6 remain proposals. The [approval gate](phase8-protocol.md) covers human supervision, effects, inference budgets, seed precision and failure handling.
 - Use SVG for printable local charts, the existing React shell for comparison, and standard-library CSV, JSON and ZIP for traceability. No new runtime dependency or paid service.
+
+## Phase 8 refinement · pilot-v2
+
+- The owner authorized E6 and a two-day feasibility check after verifying the Free account. Keep E6 research-only with the identical solver and no AI policy. Preserve E1–E5 and all earlier records.
+- Keep the original hierarchy in the primary analysis. Investigate common and validated role signals in separate protocols with a fourth tie-break only after proven optimality. Preserve the original incumbent on a no-op and report the extra solve.
+- Record research projections separately from operational execution. All live plans require explicit approval. Structured review codes distinguish acceptance, rejection and a deliberate critic override. The pseudonymous reviewer code identifies a local record without authenticating identity.
+- Freeze cross-batch comparisons over disjoint complete grids. Preserve interrupted and unsuccessful trajectories, original coordinates, observed calls and missing values. Use elapsed review wait separately from provider latency.
+- Do not redefine the daily storage model after observing the seed 42 capacity gap. Report this structural floor and consider separate stock-timing sensitivity only after approving a new protocol.

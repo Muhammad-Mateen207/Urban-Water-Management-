@@ -4,11 +4,11 @@ import { lab, download, type Pilot, type Entry, type Estimate, type Config, type
 import { Comparison } from "./Comparison";
 import "../laboratory.css";
 
-const arms = {E1:"Fixed rules",E2:"Traditional ABM",E3:"Single agent",E4:"One round",E5:"Hybrid MAS"};
+const arms = {E1:"Fixed rules",E2:"Traditional ABM",E3:"Single agent",E4:"One round",E5:"Hybrid MAS",E6:"Optimizer only"};
 const scenarios = {normal:"Normal supply",moderate:"Moderate shortage",severe:"Severe shortage","price-shock":"Price shock",storage:"Shared storage",combined:"Combined crisis"};
-const defaults:Config = {arms:Object.keys(arms),scenarios:["moderate"],seeds:[17,42,73],days:7,
+const defaults:Config = {arms:Object.keys(arms).slice(0,5),purpose:"engineering",policy:"primary",supervision:"projection",scenarios:["moderate"],seeds:[17,42,73],days:7,
   provider:"mock",requests:12,revisions:2,work:0.3,seconds:10,free_confirmed:false};
-const tabs=["Design","Comparison","Run ledger","Ground truth","Protocol"];
+const tabs=["Design","Comparison","Run ledger","Match batches","Ground truth","Protocol"];
 const path=(id:string)=>"pilots/"+id;
 const message=(e:unknown)=>e instanceof Error?e.message:"Request failed";
 const pretty=(v:unknown)=>JSON.stringify(v,null,2);
@@ -35,7 +35,7 @@ function Design({launch,busy}:{launch:(c:Config)=>void;busy:boolean}){
         {key==="arms"?<b>{id}</b>:<i>{on&&<Check size={13}/>}</i>}{label}</button>;
     })}</div>;
   function field(key:"requests"|"revisions"|"days"|"work"|"seconds",label:string,min:number,max:number){
-    return <label>{label}<input type="number" min={min} max={max} step={key==="work"?0.01:1}
+    return <label>{label}<input type="number" disabled={cfg.purpose==="feasibility"&&key!=="days"} min={min} max={max} step={key==="work"?0.01:1}
       value={Number.isNaN(cfg[key])?"":cfg[key]} onChange={e=>update({[key]:e.target.valueAsNumber})}/></label>;
   }
   const live=!!estimate?.live_cap;
@@ -53,6 +53,17 @@ function Design({launch,busy}:{launch:(c:Config)=>void;busy:boolean}){
         <label>Inference<select value={cfg.provider} onChange={e=>update({provider:e.target.value==="live"?"live":"mock",free_confirmed:false})}>
           <option value="mock">Mock · local</option><option value="live">Groq · Free only</option></select></label>
       </div>
+      <div className="labFields protocolFields">
+        <label>Dataset<select value={cfg.purpose} onChange={e=>update(e.target.value==="feasibility"?
+          {purpose:"feasibility",policy:"primary",requests:12,revisions:2,work:0.3,seconds:10,free_confirmed:false}:
+          {purpose:"engineering",free_confirmed:false})}>
+          <option value="engineering">Engineering pilot</option><option value="feasibility">Feasibility pilot</option></select></label>
+        <label>Policy<select disabled={cfg.purpose==="feasibility"} value={cfg.policy} onChange={e=>update({policy:e.target.value as Config["policy"]})}>
+          <option value="primary">Primary</option><option value="equity-common">Equity · common</option><option value="equity-roles">Equity · roles</option></select></label>
+        <label>Supervision<select value={cfg.supervision} onChange={e=>update({supervision:e.target.value as Config["supervision"]})}>
+          <option value="projection">Human for live</option><option value="human">Human for all</option></select></label>
+      </div>
+      {cfg.policy!=="primary"&&<p>Secondary solve after proven optimality · {cfg.policy==="equity-common"?"Lower group preference and budget signal for E3–E6":"Validated stakeholder signals only, neutral when absent"}. Original objective levels stay fixed.</p>}
       <div className="labFields limits">
         {field("requests","Calls / AI day",1,12)}{field("revisions","E5 revisions",0,2)}
         {field("work","Solver work",0.01,5)}{field("seconds","Wall cap (s)",1,60)}
@@ -65,10 +76,10 @@ function Design({launch,busy}:{launch:(c:Config)=>void;busy:boolean}){
       <div className="loadBands">{cfg.arms.map(a=><span key={a}>{a}</span>)}</div>
       <dl>{[
         ["Matched blocks",estimate?.blocks],["Independent runs",estimate?.runs],["Solve ceiling",estimate?.solves],
-        ["Solver cap · seconds",estimate?.solver_seconds],["AI call ceiling",estimate?.request_cap],["Live calls at most",estimate?.live_cap]
+        ["Solver cap · seconds",estimate?.solver_seconds],["Nominal AI calls",estimate?.nominal],["AI call ceiling",estimate?.request_cap],["Live calls at most",estimate?.live_cap]
       ].map(([label,n])=><div key={label}><dt>{label}</dt><dd>{n??"—"}</dd></div>)}</dl>
       {live?<label className="confirm"><input type="checkbox" checked={cfg.free_confirmed} onChange={e=>update({free_confirmed:e.target.checked})}/>I confirm Groq Free access and remaining quota. Each live proposal needs a human decision.</label>:
-        <p>Offline rules and mock inference only. Validated projections stay separate from the operational city.</p>}
+        <p>E1, E2 and E6 always run offline. Validated research projections stay separate from the city.</p>}
       {(error||estimate?.blocked)&&<div role="alert">{estimate?.blocked||error}</div>}
       <button className="go" disabled={busy||!estimate||!!estimate.blocked||(live&&!cfg.free_confirmed)} onClick={()=>launch(cfg)}>Launch pilot <ArrowUpRight size={17}/></button>
     </section>
@@ -87,20 +98,22 @@ function Ledger({pilot:p,task,refresh,busy}:{pilot:Pilot;task:Task;refresh:()=>v
   const [detail,set]=useState<Detail>();
   const [error,fail]=useState("");
   const [reason,note]=useState("");
+  const [reviewer,identify]=useState("");
+  const [override,confirmOverride]=useState(false);
   const cfg=p.manifest.config;
   const rows=p.rows.filter(r=>(!arm||r.arm===arm)&&(!seed||String(r.seed)===seed)&&(!scenario||scenario===r.scenario));
   const pending=p.rows.find(r=>r.status==="review");
   const row=rows.find(r=>r.key===key)??rows.find(r=>r.status==="review")??rows.at(-1);
   useEffect(()=>{
     let active=true;
-    set(undefined);fail("");note("");
+    set(undefined);fail("");note("");confirmOverride(false);
     if(row) lab<Detail>(path(p.id)+"/attempts/"+row.key).then(d=>{if(active)set(d);}).catch(e=>{if(active)fail(message(e));});
     return ()=>{active=false;};
   },[p.id,row?.key,row?.status]);
   const d=detail?.key===row?.key&&detail?.status===row?.status?detail:undefined;
   const decide=(action:string)=>task(async()=>{
     if(!d?.review_id)return;
-    await lab(path(p.id)+"/review",{action,reason,review_id:d.review_id,version:d.day-1,
+    await lab(path(p.id)+"/review",{action,reason,reviewer,override:action==="approve"&&override,review_id:d.review_id,version:d.day-1,
       plan_id:d.workflow?.plan?.plan_id,idempotency_key:crypto.randomUUID()});
     refresh();
   });
@@ -108,7 +121,7 @@ function Ledger({pilot:p,task,refresh,busy}:{pilot:Pilot;task:Task;refresh:()=>v
     <div className="labTools">{([["Mode",arm,filter,cfg.arms],["Seed",seed,pick,cfg.seeds],["Scenario",scenario,choose,cfg.scenarios]] as const)
       .map(([title,value,change,items])=><select key={title} aria-label={"Filter "+title} value={value} onChange={e=>change(e.target.value)}>
         <option value="">All · {title}</option>{items.map(i=><option key={i}>{i}</option>)}</select>)}
-      {pending&&<button className="solid" onClick={()=>{filter("");pick("");choose("");select(pending.key);}}>Review live proposal</button>}
+      {pending&&<button className="solid" onClick={()=>{filter("");pick("");choose("");select(pending.key);}}>Review proposal</button>}
       <span>{rows.length} attempts</span></div>
     <div className="labSplit ledger">
       <div className="labScroll"><table><thead><tr>{["Mode","Scenario","Seed","Day","Status","Unmet L","Solver"].map(t=><th key={t}>{t}</th>)}</tr></thead>
@@ -119,6 +132,8 @@ function Ledger({pilot:p,task,refresh,busy}:{pilot:Pilot;task:Task;refresh:()=>v
         <small>Attempt {d.key} / {d.mode}</small>
         <h2>{d.arm} · Seed {d.seed} · Day {d.day}</h2>
         <p>{d.decision??d.status} {d.error}</p>
+        {row.supervision&&<details><summary>Research supervision · {String(row.supervision.method)}</summary><RecordView value={row.supervision}/></details>}
+        {!!row.equity?.length&&<details><summary>Equity contributions</summary><RecordView value={row.equity}/></details>}
         {d.workflow?.critic!=null&&<details open={d.status==="review"}><summary>Fairness critic · {row.critic}</summary><RecordView value={d.workflow.critic}/></details>}
         {d.projection&&<>
           <details open={d.status==="review"}><summary>Validation and plan</summary><RecordView value={[d.workflow?.review,d.workflow?.plan]}/></details>
@@ -127,8 +142,11 @@ function Ledger({pilot:p,task,refresh,busy}:{pilot:Pilot;task:Task;refresh:()=>v
           <details><summary>Household outcomes</summary><RecordView value={d.projection.households}/></details>
         </>}
         <details><summary>Full evidence and communication</summary><RecordView value={d}/></details>
-        {d.status==="review"&&<><label>Decision reason<input maxLength={300} value={reason} onChange={e=>note(e.target.value)}/></label>
-        <div className="labTools">{["approve","reject"].map(a=><button key={a} disabled={busy||reason.trim().length<3} className="solid" onClick={()=>decide(a)}>{a} pilot projection</button>)}</div></>}
+        {d.status==="review"&&<><p>Confirm conservation, budgets and eligibility. Review unmet need and burdens. Feasibility alone cannot establish fairness.</p>
+        <label>Reviewer ID<input placeholder="R-001" value={reviewer} onChange={e=>identify(e.target.value)}/></label>
+        {row.critic==="revise"&&<label className="override"><input type="checkbox" checked={override} onChange={e=>confirmOverride(e.target.checked)}/>Override unresolved Revise for this research projection</label>}
+        <label>Decision reason<input maxLength={300} value={reason} onChange={e=>note(e.target.value)}/></label>
+        <div className="labTools">{["approve","reject"].map(a=><button key={a} disabled={busy||reason.trim().length<3||!/^R-[0-9]{3,6}$/.test(reviewer)||(a==="approve"&&row.critic==="revise"&&!override)} className="solid" onClick={()=>decide(a)}>{a} pilot projection</button>)}</div></>}
       </>)}</article>
     </div>
     <details><summary>Execution and interruption history</summary><RecordView value={p.actions}/></details>
@@ -164,7 +182,7 @@ function Truth({task,busy}:{task:Task;busy:boolean}){
             aria-label={cell.code+" "+cell.arm} onClick={()=>pick(i+j)}>{cell.passed?"Pass":"Fail"}</button></td>)}</tr>)}</tbody>
       </table></div>
       <article className="labDetail"><small>{selected.code} / {selected.arm} · {selected.passed?"Pass":"Fail"}</small>
-        <h2>{selected.title}</h2><p>{selected.error}</p>
+        <h2>{selected.title}</h2><p>{selected.assessment??(selected.code==="A5"?"Orchestration and schema":"Deterministic validation")} · live behavior unmeasured</p><p>{selected.error}</p>
         <h3>Expected</h3><RecordView value={selected.expected}/><h3>Observed</h3><RecordView value={selected.observed}/>
         <details><summary>Fixture inputs</summary><RecordView value={selected.inputs}/></details>
         <details><summary>Raw workflow and validation</summary><RecordView value={data}/></details>
@@ -175,10 +193,10 @@ function Truth({task,busy}:{task:Task;busy:boolean}){
 function Protocol({pilot:p}:{pilot:Pilot|undefined}){
   return <div className="labSplit"><article className="labForm">
     <h2>Development protocol</h2>
-    <h3>Matching</h3><p>Each scenario and seed fixes the 100 homes, initial stocks and external calendar. Every mode starts fresh. E1 and E2 use rules. E3 uses one decision-maker, E4 one round and E5 negotiation, memory and bounded revision.</p>
-    <h3>Allocation and supervision</h3><p>Maximize essential litres, then coverage of the first half of need, then minimize cost. Group priorities and affordability advice remain advisory. Only independently validated feasible or optimal solver plans qualify. Feasible can be suboptimal.</p>
-    <p>Offline and mock days are evaluation projections. A live day requires a human decision and reason. Failed, interrupted, rejected and fallback days end that trajectory. No pilot changes operational stocks.</p>
-    <h3>Interpretation</h3><p>Complete runs contribute equally within a scenario. Paired comparisons require both runs. Unavailable values appear as dashes. These synthetic checks cannot establish superiority. Formal collection and the E6 proposal await approval.</p>
+    <h3>Matching</h3><p>Each scenario and seed fixes the 100 homes, initial stocks and external calendar. Every mode starts fresh. E1 and E2 use rules. E3 uses one decision-maker, E4 one round and E5 negotiation, memory and bounded revision. E6 uses the same numerical optimizer with a default policy and no AI.</p>
+    <h3>Allocation and supervision</h3><p>Maximize essential litres, then coverage of the first half of need, then minimize cost. The primary protocol keeps group recommendations advisory. Equity sensitivity can break proven ties only. Only independently validated feasible or optimal solver plans qualify. Feasible can be suboptimal.</p>
+    <p>Offline and mock days use evaluation projections or explicit human decisions. A live day requires a human decision and reason. Failed, interrupted, rejected and fallback days end that trajectory. No pilot changes operational stocks.</p>
+    <h3>Interpretation</h3><p>Complete runs contribute equally within a scenario. Paired comparisons require both runs. Unavailable values appear as dashes. These synthetic checks cannot establish superiority. Formal collection awaits approval.</p>
     </article><article className="labDetail"><h2>Frozen provenance</h2>
     {p?<><RecordView value={p.manifest.version}/>{(["config","settings","blocks"] as const).map(k=><details key={k}><summary>{k}</summary><RecordView value={p.manifest[k]}/></details>)}</>:<p>Launch a pilot to inspect its manifest.</p>}</article></div>;
 }
@@ -231,8 +249,8 @@ export function Laboratory(){
     </nav>
     {error&&<div role="alert">{error} <button onClick={()=>{fail("");refresh();}}>Refresh</button></div>}
     {busy&&<span role="status">Processing request…</span>}
-    {p&&tab!=="Ground truth"&&<div className="labStatus">
-      <strong>{p.status}</strong><progress value={p.resolved} max={p.manifest.workload.slots}/>
+    {p&&tab!=="Ground truth"&&tab!=="Match batches"&&<div className="labStatus">
+      <strong>{p.status}</strong><span>{p.manifest.config.purpose??"legacy"} · {p.manifest.config.policy??"primary"}</span><progress value={p.resolved} max={p.manifest.workload.slots}/>
       <span>{p.resolved} / {p.manifest.workload.slots} resolved</span>
       <span>{p.rows.filter(r=>r.status==="accepted").length} accepted</span>
       <span>{p.note}</span>
@@ -242,10 +260,73 @@ export function Laboratory(){
       <button disabled={busy} onClick={()=>task(()=>download(path(id)))}><Download size={15}/> Export pilot</button>
     </div>}
     <div hidden={tab!=="Design"}><Design launch={launch} busy={busy}/></div>
+    {tab==="Match batches"&&<Matches list={list} task={task} busy={busy}/>}
     {tab==="Ground truth"&&<Truth task={task} busy={busy}/>}
     {tab==="Protocol"&&<Protocol pilot={p}/>}
     {tab==="Comparison"&&p&&<Comparison key={p.id} pilot={p}/>}
     {tab==="Run ledger"&&p&&<Ledger key={p.id} pilot={p} task={task} refresh={refresh} busy={busy}/>}
     {["Comparison","Run ledger"].includes(tab)&&!p&&<p>{id?"Loading pilot…":"Launch a pilot in Design to see the records here."}</p>}
   </section>;
+}
+
+type Frozen = Pilot & {sources:Record<string,{status:string}>;match_hash:string};
+function Matches({list,task,busy}:{list:Entry[];task:Task;busy:boolean}){
+  const [saved,history]=useState<{id:string;created:string}[]>([]);
+  const [chosen,pick]=useState<string[]>([]);
+  const [match,show]=useState<Frozen>();
+  const [records,details]=useState<Pilot[]>([]);
+  const [error,fail]=useState("");
+  useEffect(()=>{
+    let active=true;
+    async function load(){
+      const entries=await lab<{id:string;created:string}[]>("matches");
+      if(!active)return;
+      history(entries);
+      const eligible=list.filter(e=>["complete","incomplete"].includes(e.status));
+      const info:Pilot[]=[];
+      for(const entry of eligible){
+        if(!active)return;
+        const p=await lab<Pilot>(path(entry.id));
+        if(p.manifest.config.purpose)info.push(p);
+      }
+      if(active)details(info);
+    }
+    void load().catch(e=>fail(message(e)));
+    return ()=>{active=false;};
+  },[list]);
+  return <>
+    <h2>Frozen comparisons</h2>
+    <p>Combine terminal pilot batches with the same protocol, horizon, provider and supervision. Each scenario, seed and mode must occur once. Failed trajectories stay in the record. Legacy v1 pilots are available separately.</p>
+    {error&&<p role="alert">{error}</p>}
+    <div className="matchList">{records.map(p=>{
+      const c=p.manifest.config;
+      return <label key={p.id}>
+        <input type="checkbox" aria-label={"Include "+p.id} checked={chosen.includes(p.id)} onChange={e=>{
+          pick(e.target.checked?[...chosen,p.id]:chosen.filter(id=>id!==p.id));
+          show(undefined);
+        }}/>
+        <code>{p.id.slice(0,8)}</code><b>{c.arms.join(" · ")}</b>
+        <span>{c.purpose} · {c.policy} · {c.arms.some(a=>["E3","E4","E5"].includes(a))?c.provider:"offline"}</span>
+        <span>{c.scenarios.join(", ")} · seeds {c.seeds.join(", ")} · {c.days} days</span><code>{p.status}</code>
+      </label>;
+    })}</div>
+    <div className="labTools">
+      <button className="solid" disabled={busy||chosen.length<2} onClick={()=>task(async()=>{
+        const m=await lab<Frozen>("matches",chosen);
+        show(m);history([m,...saved.filter(s=>s.id!==m.id)]);
+      })}>Freeze comparison</button>
+      <select aria-label="Saved comparison" value={match?.id??""} onChange={e=>{
+        const id=e.target.value;
+        if(id)task(async()=>{const m=await lab<Frozen>("matches/"+id);show(m);pick(Object.keys(m.sources));});
+      }}>
+        <option value="" disabled>Open saved comparison</option>
+        {saved.map(s=><option key={s.id} value={s.id}>{s.id.slice(0,10)} · {new Date(s.created).toLocaleDateString()}</option>)}
+      </select>
+      {match&&<button disabled={busy} onClick={()=>task(()=>download("matches/"+match.id))}><Download size={15}/> Export comparison</button>}
+    </div>
+    {match&&<>
+      <details><summary>{match.status} · {match.manifest.config.purpose} · {match.manifest.config.policy} · source records</summary><RecordView value={match.sources}/></details>
+      <Comparison key={match.id} pilot={match}/>
+    </>}
+  </>;
 }

@@ -8,7 +8,7 @@ from time import sleep
 from langgraph.graph import END, START, StateGraph
 
 from app.agents.slice import run_slice
-from app.optimization.allocation import Policy, optimize
+from app.optimization.allocation import EquitySignals, Policy, optimize
 from app.providers.role_provider import RoleProvider
 from app.simulation.daily import Environment, State, events
 from app.validation.plan import validate, zero_delivery_fallback
@@ -44,6 +44,7 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
             live_interval_seconds: float = 35,
             supervisor_changes: dict | None = None,
             on_event: Callable[[str, dict], None] | None = None,
+            equity_source: str = 'primary',
             pilot_limits: tuple[float, float] | None = None) -> dict:
     """Run one day to a pending human review, with explicit failure status."""
     if arm not in ("E3", "E4", "E5"):
@@ -191,10 +192,17 @@ def prepare(environment: Environment, state: State, provider: RoleProvider,
         else:
             seconds, work_limit = pilot_limits
             policy = Policy.model_validate({**policy.model_dump(), "max_seconds": seconds})
-            result = optimize(environment, state, policy, deterministic_limit=work_limit)
-        emit("optimizer_result", {"status": result.status, "objective": result.objective,
-                                  "best_bound": result.best_bound,
-                                  "wall_time_seconds": result.wall_time_seconds})
+            signals = None
+            if equity_source == "equity-common":
+                signals = EquitySignals(priority="Lower", concerns=("Lower",))
+            elif equity_source == "equity-roles":
+                terms = work["negotiation"][-1]
+                signals = EquitySignals(priority=(terms["advisory_priority_groups"] or [None])[0],
+                                        concerns=tuple(terms["affordability_concerns"]))
+            result = optimize(environment, state, policy, deterministic_limit=work_limit,
+                              equity=signals, observe=emit)
+        if pilot_limits is None:
+            emit("optimizer_result", result.model_dump(exclude={"plan"}))
         if result.plan is None:
             fallback = zero_delivery_fallback(environment, state)
             return {"status": "fallback", "error": "solver_" + result.status.lower(),

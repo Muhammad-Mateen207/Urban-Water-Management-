@@ -15,8 +15,8 @@ from app.providers.role_provider import GroqProvider
 from app.simulation.city import generate_snapshot
 from app.simulation.daily import Environment, events
 
-ARMS = ("E1", "E2", "E3", "E4", "E5")
-PROTOCOL = "pilot-v1"
+ARMS = ("E1", "E2", "E3", "E4", "E5", "E6")
+PROTOCOL = "pilot-v2"
 
 
 def digest(value):
@@ -25,7 +25,7 @@ def digest(value):
 
 class Pilot(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
-    arms: list[Literal["E1", "E2", "E3", "E4", "E5"]] = Field(min_length=1, max_length=5)
+    arms: list[Literal["E1", "E2", "E3", "E4", "E5", "E6"]] = Field(min_length=1, max_length=6)
     scenarios: list[Scenario] = Field(min_length=1, max_length=6)
     seeds: list[int] = Field(min_length=1, max_length=30)
     days: int = Field(ge=1, le=30)
@@ -34,6 +34,9 @@ class Pilot(BaseModel):
     revisions: int = Field(default=2, ge=0, le=2)
     work: float = Field(default=0.3, ge=0.01, le=5)
     seconds: int = Field(default=10, ge=1, le=60)
+    policy: Literal["primary", "equity-common", "equity-roles"] = "primary"
+    supervision: Literal["projection", "human"] = "projection"
+    purpose: Literal["engineering", "feasibility"] = "engineering"
     free_confirmed: bool = False
 
     @model_validator(mode="after")
@@ -43,6 +46,10 @@ class Pilot(BaseModel):
                 raise ValueError("Duplicate block or arm")
         if not all(0 <= s < 2**31 for s in self.seeds):
             raise ValueError("Invalid seed")
+        if self.purpose == "feasibility" and (
+                self.policy != "primary" or self.work != 0.30 or self.seconds != 10
+                or self.requests != 12 or self.revisions != 2):
+            raise ValueError("Feasibility settings are frozen")
         return self
 
     def workload(self):
@@ -51,10 +58,13 @@ class Pilot(BaseModel):
         n = blocks * self.days
         attempts = n * ai * self.requests
         slots = n * len(self.arms)
-        solves = n * (ai + self.revisions * ("E5" in self.arms))
+        solves = n * (ai + ("E6" in self.arms) + self.revisions * ("E5" in self.arms))
+        if self.policy != "primary":
+            solves *= 2
+        nominal = n * sum({"E3":1, "E4":6, "E5":6}.get(a,0) for a in self.arms)
         live = attempts if self.provider == "live" else 0
         return dict(blocks=blocks, runs=blocks * len(self.arms), slots=slots,
-                    request_cap=attempts, live_cap=live, solves=solves,
+                    nominal=nominal, request_cap=attempts, live_cap=live, solves=solves,
                     solver_seconds=solves * self.seconds,
                     blocked=("Split pilots above 600 arm-days into smaller blocks" if slots > 600
                              else "Split live pilots above 100 requested calls" if live > 100
@@ -76,7 +86,8 @@ def provenance():
                 counts=COUNTS, prompt=PROMPT_VERSION, model=GroqProvider().model,
                 solver=version("ortools"), solver_seed=1, workers=1,
                 objective="essential litres, first half of need, then minimum paisa",
-                inputs="synthetic", review="research projections only / explicit live review")
+                inputs="synthetic", review="research-v2 / projection or explicit human / live always human",
+                control="E6 · default Policy, zero inference", objectives_version="essential-half-cost-v1")
 
 
 def block(scenario, seed, days):

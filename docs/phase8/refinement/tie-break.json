@@ -1,0 +1,237 @@
+[
+  {
+    "case": "primary",
+    "receiver": "HH-002",
+    "status": "OPTIMAL",
+    "objective": 7998189.000000001,
+    "unmet_l": 7,
+    "spent_paisa": 1,
+    "audit": [
+      {
+        "kind": "optimizer_result",
+        "result": {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 7998189.000000001,
+          "best_bound": 7998189.000000001,
+          "wall_time_seconds": 0.046431200000000006
+        }
+      }
+    ]
+  },
+  {
+    "case": "lower priority",
+    "receiver": "HH-001",
+    "status": "OPTIMAL",
+    "objective": 7998189.000000001,
+    "unmet_l": 7,
+    "spent_paisa": 1,
+    "audit": [
+      {
+        "kind": "optimizer_result",
+        "result": {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 7998189.000000001,
+          "best_bound": 7998189.000000001,
+          "wall_time_seconds": 0.0044634
+        }
+      },
+      {
+        "kind": "optimizer_result",
+        "result": {
+          "stage": "equity",
+          "status": "OPTIMAL",
+          "objective": 1.0,
+          "best_bound": 1.0,
+          "wall_time_seconds": 0.0086412
+        }
+      },
+      {
+        "kind": "equity_review",
+        "result": {
+          "signals": {
+            "priority": "Lower",
+            "concerns": []
+          },
+          "applied": true,
+          "reason": "strictly improved tie score",
+          "before": 0,
+          "after": 1,
+          "scale": 400,
+          "tie_status": "OPTIMAL"
+        }
+      }
+    ]
+  },
+  {
+    "case": "middle priority",
+    "receiver": "HH-002",
+    "status": "OPTIMAL",
+    "objective": 7998189.000000001,
+    "unmet_l": 7,
+    "spent_paisa": 1,
+    "audit": [
+      {
+        "kind": "optimizer_result",
+        "result": {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 7998189.000000001,
+          "best_bound": 7998189.000000001,
+          "wall_time_seconds": 0.00532
+        }
+      },
+      {
+        "kind": "optimizer_result",
+        "result": {
+          "stage": "equity",
+          "status": "OPTIMAL",
+          "objective": 1.0,
+          "best_bound": 1.0,
+          "wall_time_seconds": 0.008716
+        }
+      },
+      {
+        "kind": "equity_review",
+        "result": {
+          "signals": {
+            "priority": "Middle",
+            "concerns": []
+          },
+          "applied": false,
+          "reason": "no improvement",
+          "before": 1,
+          "after": 1,
+          "scale": 400,
+          "tie_status": "OPTIMAL"
+        }
+      }
+    ]
+  },
+  {
+    "case": "lower concern",
+    "receiver": "HH-002",
+    "status": "OPTIMAL",
+    "objective": 7998189.000000001,
+    "unmet_l": 7,
+    "spent_paisa": 1,
+    "audit": [
+      {
+        "kind": "optimizer_result",
+        "result": {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 7998189.000000001,
+          "best_bound": 7998189.000000001,
+          "wall_time_seconds": 0.005946900000000001
+        }
+      },
+      {
+        "kind": "optimizer_result",
+        "result": {
+          "stage": "equity",
+          "status": "OPTIMAL",
+          "objective": -0.0,
+          "best_bound": -0.0,
+          "wall_time_seconds": 0.0121708
+        }
+      },
+      {
+        "kind": "equity_review",
+        "result": {
+          "signals": {
+            "priority": null,
+            "concerns": [
+              "Lower"
+            ]
+          },
+          "applied": false,
+          "reason": "no improvement",
+          "before": 0,
+          "after": 0,
+          "scale": 400,
+          "tie_status": "OPTIMAL"
+        }
+      }
+    ]
+  },
+  {
+    "case": "middle concern",
+    "receiver": "HH-001",
+    "status": "OPTIMAL",
+    "objective": 7998189.000000001,
+    "unmet_l": 7,
+    "spent_paisa": 1,
+    "audit": [
+      {
+        "kind": "optimizer_result",
+        "result": {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 7998189.000000001,
+          "best_bound": 7998189.000000001,
+          "wall_time_seconds": 0.0059659000000000005
+        }
+      },
+      {
+        "kind": "optimizer_result",
+        "result": {
+          "stage": "equity",
+          "status": "OPTIMAL",
+          "objective": -0.0,
+          "best_bound": -0.0,
+          "wall_time_seconds": 0.0080754
+        }
+      },
+      {
+        "kind": "equity_review",
+        "result": {
+          "signals": {
+            "priority": null,
+            "concerns": [
+              "Middle"
+            ]
+          },
+          "applied": true,
+          "reason": "strictly improved tie score",
+          "before": -400,
+          "after": 0,
+          "scale": 400,
+          "tie_status": "OPTIMAL"
+        }
+      }
+    ]
+  },
+  {
+    "case": "neutral",
+    "receiver": "HH-002",
+    "status": "OPTIMAL",
+    "objective": 7998189.000000001,
+    "unmet_l": 7,
+    "spent_paisa": 1,
+    "audit": [
+      {
+        "kind": "optimizer_result",
+        "result": {
+          "stage": "primary",
+          "status": "OPTIMAL",
+          "objective": 7998189.000000001,
+          "best_bound": 7998189.000000001,
+          "wall_time_seconds": 0.007596
+        }
+      },
+      {
+        "kind": "equity_review",
+        "result": {
+          "signals": {
+            "priority": null,
+            "concerns": []
+          },
+          "applied": false,
+          "reason": "no eligible signals"
+        }
+      }
+    ]
+  }
+]

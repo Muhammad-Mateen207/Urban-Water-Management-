@@ -1,4 +1,32 @@
-# Phase 8 audit · development gate
+# Phase 8 refinement audit · pilot-v2
+
+**READY for protocol review. Formal research collection remains BLOCKED.** The authorized live feasibility pilot, offline controls and engineering grid have concluded. No quota request is outstanding. No live approval remains pending in the four feasibility batches. Prior unrelated city and Phase 7.5 records remain separate. The [amended protocol](phase8-protocol.md) controls the current recommendation. The earlier review is retained below as history.
+
+| Requirement | Status | Evidence and interpretation |
+|---|---|---|
+| E6 optimizer control | RESOLVED | [Evaluation](../backend/app/research/evaluation.py) uses default Policy and the same CP-SAT, accounting and independent validation. E6 consumed zero provider calls. Both observed E3 days matched E6 at the entire projection level. This is one seed, not proof of equivalence. |
+| Primary objective integrity | RESOLVED | [Optimizer](../backend/app/optimization/allocation.py) retains the integer priority hierarchy. Common and role-based equity configurations are distinct. No primary study output was tuned or replaced. |
+| Operational equity influence | RESOLVED for implementation, PARTIAL for welfare interpretation | [Tie experiment](phase8/refinement/tie-break.json) verifies both beneficial-score changes and no-ops. Higher priority or an affordability penalty can change which household receives the marginal litre. Avoiding a household charge can also deprive that household of service. The role variant has unequal signal availability by design. The common variant controls that difference. No welfare improvement is assumed. |
+| Frozen solver settings | RESOLVED for feasibility, ACCEPTABLE LIMITATION for generalization | Seed 1, one worker, one production lab queue, deterministic limit 0.30 and wall guard 10 s. [Six-scenario observations](phase8/refinement/solver-grid.json) contain all 72 solves. Historical UNKNOWN records remain intact. No guarantee of optimality for FEASIBLE schedules or absence of future timeouts. |
+| Supervision | RESOLVED | [Review gate](../backend/app/research/laboratory.py) distinguishes projection and human records, including version, review ID, decision key, reason, reviewer, timestamp, original verdict and explicit override. Six distinct owner decisions, two overrides. Automated projections were separately labeled. Research review cannot mutate city state. |
+| Live supervision timing | PARTIAL | The interruption added more than three hours to each of two simultaneous open reviews. Their overlap makes the sum unsuitable as working time. Full observed waits remain available. Active reading time was never instrumented. |
+| Live provider feasibility | RESOLVED for the specified block | Owner confirmed Free plan and authorized one two-day block. 32 fresh calls returned 32 valid outputs. Zero failed calls, substitutions or fallback observations. Billed cost was unavailable in the provider records. The application does not query account billing. |
+| Cross-batch handling | RESOLVED | [Matching](../backend/app/research/matching.py) freezes disjoint source records, rejects configuration drift and overlapping cells, and preserves incomplete-arm denominators. Four batches produced one [six-mode comparison](phase8/refinement/1440-feasibility.png). |
+| Ground truth | RESOLVED for original 45 checks, BLOCKED for additional live evaluation | All 15 × 3 deterministic and mock checks passed. The synthetic injection tests public-schema enforcement. No live resistance claim. The proposed behavioral challenge requires separate authorization and a reviewed harness. |
+| UI, exports and regressions | RESOLVED | [Verification](phase8-verification.md) covers eleven captures, 133 backend and 14 browser tests, archive integrity, comparison charts, E6 and human research controls. The first browser run exposed an exact-label locator mismatch. The corrected full suite passed without removing assertions. |
+| Final cohort and research claims | BLOCKED | Three independent live seeds across three moderate days are proposed as exploratory only. The operational exposure to human selection, limited scenario coverage, common prompt assumptions and unproven optima preclude a causal superiority claim. No formal campaign has been launched. |
+
+### Findings to retain when interpreting any future study
+
+1. Government group priority and concern flags remain advisory in the primary comparison. Government municipal limits and tanker/community terms can already influence feasibility. In the Day 2 E5 negotiation all three rounds retained 128 L municipal caps, 1,500 L dispatch caps per vehicle and zero C1 withdrawal. All rounds produced the same plan. An extra dialogue round alone is not evidence of adaptation.
+2. E4 said Gini exceeded an acceptable threshold and interpreted the aggregate fraction as evidence of inability to pay. No such Gini threshold was registered. E5 also interpreted a small spending fraction as poor affordability. All homes retained positive budget headroom. This does not establish universal affordability. Low spending can reflect missing service. Preserve both criticisms as public agent statements alongside the independent measures.
+3. The storage floor explains why both E6 days have equal shortages across all six engineering scenarios. Different supply, price and storage calendars were recorded. Equal outcomes on an early day need not imply identical exogenous conditions. E1 fixed quotas and the short horizon are separate sensitivity limitations. Check later days and nonbinding conditions without changing the baseline.
+4. Research archives are local. The merged configuration defaults to no transferable consent. Its free_confirmed field is false by design of aggregate construction. Every original feasibility batch retains the account confirmation. Never treat a saved comparison as permission for a new live request.
+5. One process per laboratory database remains necessary. Use an idle host for formal blocks. The developmental tests used a separate browser laboratory and temporary stores. Pilot timings include local machine load and are not hardware-independent benchmarks.
+
+---
+
+## Archived pilot-v1 audit · development gate
 
 **Ready for review of the laboratory. Formal data collection is blocked.** This audit covers pilot-v1 and truth-v1, following the [blueprint](Urban_Water_Intelligence_Blueprint.md), the three private source documents, [prior gate](phase7.5-audit.md) and [prior verification](phase7.5-verification.md). No Phase 9 work, paid traffic, new live inference or decision on a city proposal was involved.
 

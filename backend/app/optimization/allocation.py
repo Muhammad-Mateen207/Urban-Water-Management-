@@ -1,7 +1,7 @@
 """Integer CP-SAT allocation for one day, with no state mutation."""
 
 from hashlib import sha256
-from typing import Literal
+from typing import Callable, Literal
 
 from ortools.sat.python import cp_model
 from pydantic import Field
@@ -20,6 +20,11 @@ class Policy(Record):
     source_dispatch_caps: tuple[tuple[str, int], ...] = ()
     source_refill_caps: tuple[tuple[str, int], ...] = ()
     tanker_slot_caps: tuple[tuple[str, int], ...] = ()
+
+
+class EquitySignals(Record):
+    priority: Literal["Lower", "Middle", "Higher"] | None = None
+    concerns: tuple[Literal["Lower", "Middle", "Higher"], ...] = ()
 
 
 class Plan(Record):
@@ -56,7 +61,9 @@ def plan_id(run_id: str, day: int, moves: tuple[Transfer, ...],
 
 
 def optimize(environment: Environment, state: State, policy: Policy = Policy(), *,
-             deterministic_limit: float | None = None) -> SolveResult:
+             deterministic_limit: float | None = None,
+             equity: EquitySignals | None = None,
+             observe: Callable[[str, dict], None] | None = None) -> SolveResult:
     caps = dict(policy.source_dispatch_caps)
     refill_caps = dict(policy.source_refill_caps)
     slot_caps = dict(policy.tanker_slot_caps)
@@ -204,9 +211,60 @@ def optimize(environment: Environment, state: State, policy: Policy = Policy(), 
         solver.parameters.max_deterministic_time = deterministic_limit
     status = solver.solve(model)
     label = solver.status_name(status)
-    if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        return SolveResult(status=label, plan=None, objective=None, best_bound=None,
-                           wall_time_seconds=solver.wall_time)
+    valid = status in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+    result = dict(status=label, objective=solver.objective_value if valid else None,
+                  best_bound=solver.best_objective_bound if valid else None,
+                  wall_time_seconds=solver.wall_time)
+    if observe:
+        observe("optimizer_result", {"stage": "primary", **result})
+    if equity is not None:
+        audit = {"signals": equity.model_dump(), "applied": False,
+                 "reason": "primary optimum unproven"}
+        if status == cp_model.OPTIMAL and (equity.priority or equity.concerns):
+            # Fix each attained integer objective separately, avoiding float rounding.
+            for term in (sum(consumption), sum(first_half), sum(total_cost)):
+                model.add(term == solver.value(term))
+            priority = sum(half for home, half in zip(homes, first_half, strict=True)
+                           if home.income_group == equity.priority)
+            penalties = []
+            eligible = []
+            for home in homes:
+                if home.income_group in equity.concerns and home.water_budget_paisa:
+                    budget = home.water_budget_paisa
+                    excess = model.new_int_var(0, budget, "excess_" + home.id)
+                    model.add_max_equality(excess, [0, sum(costs[home.id]) - 4*budget//5])
+                    penalties.append(excess)
+                    eligible.append(budget)
+            total_need = sum(h.occupants*h.essential_l_per_person for h in homes)
+            scale = max(1, sum(eligible))
+            # Equal weights for priority litres / demand and excess / eligible budget.
+            score = priority * scale - sum(penalties) * total_need
+            before = solver.value(priority) * scale - total_need * sum(
+                max(0, solver.value(sum(costs[h.id])) - 4*h.water_budget_paisa//5)
+                for h in homes if h.income_group in equity.concerns)
+            model.maximize(score)
+            tie = cp_model.CpSolver()
+            tie.parameters.copy_from(solver.parameters)
+            outcome = tie.solve(model)
+            found = outcome in (cp_model.OPTIMAL, cp_model.FEASIBLE)
+            if observe:
+                observe("optimizer_result", dict(stage="equity", status=tie.status_name(outcome),
+                        objective=tie.objective_value if found else None,
+                        best_bound=tie.best_objective_bound if found else None,
+                        wall_time_seconds=tie.wall_time))
+            after = tie.value(score) if found else None
+            audit.update(before=before, after=after, scale=scale*total_need,
+                         reason="no improvement" if found else "no tie incumbent",
+                         tie_status=tie.status_name(outcome))
+            if found and after > before:
+                solver = tie
+                audit.update(applied=True, reason="strictly improved tie score")
+        elif status == cp_model.OPTIMAL:
+            audit["reason"] = "no eligible signals"
+        if observe:
+            observe("equity_review", audit)
+    if not valid:
+        return SolveResult(plan=None, **result)
     moves = []
     for source in sources:
         if source.kind != "municipal" and solver.value(refills[source.id]):
@@ -226,6 +284,4 @@ def optimize(environment: Environment, state: State, policy: Policy = Policy(), 
                 run_id=environment.city.run_id, expected_day=state.day,
                 expected_state_hash=fingerprint,
                 transfers=schedule, solver_status=label)
-    return SolveResult(status=label, plan=plan, objective=solver.objective_value,
-                       best_bound=solver.best_objective_bound,
-                       wall_time_seconds=solver.wall_time)
+    return SolveResult(plan=plan, **result)

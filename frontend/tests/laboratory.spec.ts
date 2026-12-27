@@ -54,3 +54,55 @@ test("matched pilot, interruption, outcomes, evidence and ground truth", async (
   expect(await page.evaluate(()=>localStorage.getItem("urban-water-current-run"))).toBe(current);
   expect(errors).toEqual([]);
 });
+
+test("optimizer control, explicit research review and frozen comparison", async ({page})=>{
+  await page.goto("/#lab");
+  const area=page.locator(".laboratory");
+  const button=(name:string)=>area.getByRole("button",{name,exact:true});
+  await expect(area.getByTestId("workload")).toHaveText("105",{timeout:30000});
+  await button("E6 Optimizer only").click();
+  await expect(area.getByTestId("workload")).toHaveText("126");
+  await area.getByRole("combobox",{name:"Policy",exact:true}).selectOption("equity-common");
+  await expect(area.getByText(/Secondary solve after proven/)).toBeVisible();
+  await area.getByLabel("Dataset").selectOption("feasibility");
+  await expect(area.getByRole("combobox",{name:"Policy",exact:true})).toBeDisabled();
+  await expect(area.getByRole("combobox",{name:"Policy",exact:true})).toHaveValue("primary");
+  await expect(area.getByLabel("Solver work")).toBeDisabled();
+  for(const arm of ["E1 Fixed rules","E2 Traditional ABM","E3 Single agent","E4 One round","E5 Hybrid MAS"]){
+    await button(arm).click();
+  }
+  await area.getByLabel("Seeds, comma separated").fill("42");
+  await area.getByLabel("Days per run").fill("1");
+  await area.getByLabel("Supervision").selectOption("human");
+  await expect(area.getByTestId("workload")).toHaveText("1");
+  await button("Launch pilot").click();
+  await expect(area.locator(".labStatus strong")).toHaveText("review",{timeout:30000});
+  const e6=await area.getByLabel("Saved pilot").inputValue();
+  await expect(area.locator("tbody")).toContainText("E6 · offline");
+  await expect(button("approve pilot projection")).toBeDisabled();
+  await area.getByLabel("Reviewer ID").fill("R-999");
+  await area.getByLabel("Decision reason").fill("Browser test of the synthetic E6 gate");
+  await button("approve pilot projection").click();
+  await button("Resume pilot").click();
+  await expect(area.locator(".labStatus strong")).toHaveText("complete",{timeout:15000});
+  await button("Design").click();
+  await button("E6 Optimizer only").click();
+  await button("E1 Fixed rules").click();
+  await button("Launch pilot").click();
+  await expect(area.locator(".labStatus strong")).toHaveText("review",{timeout:20000});
+  const e1=await area.getByLabel("Saved pilot").inputValue();
+  expect(e1).not.toEqual(e6);
+  await area.getByLabel("Reviewer ID").fill("R-999");
+  await area.getByLabel("Decision reason").fill("Browser test of the synthetic E1 gate");
+  await button("approve pilot projection").click();
+  await button("Resume pilot").click();
+  await expect(area.locator(".labStatus strong")).toHaveText("complete",{timeout:15000});
+  await button("Match batches").click();
+  for(const id of [e6,e1])await area.getByLabel("Include "+id).check({timeout:30000});
+  await button("Freeze comparison").click();
+  await expect(area.locator(".barList>div")).toHaveCount(2);
+  await expect(area.locator(".barList")).toContainText("E6");
+  const zip=page.waitForEvent("download");
+  await button("Export comparison").click();
+  expect((await zip).suggestedFilename()).toContain(".zip");
+});

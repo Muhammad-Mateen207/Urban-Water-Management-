@@ -1,0 +1,31 @@
+{
+  "arms": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "scenarios": [
+    "normal",
+    "moderate",
+    "severe",
+    "price-shock",
+    "storage",
+    "combined"
+  ],
+  "seeds": [
+    42
+  ],
+  "days": 2,
+  "provider": "mock",
+  "requests": 12,
+  "revisions": 2,
+  "work": 0.3,
+  "seconds": 10,
+  "policy": "primary",
+  "purpose": "engineering",
+  "supervision": "projection",
+  "free_confirmed": false
+}

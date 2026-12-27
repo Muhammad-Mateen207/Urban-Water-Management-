@@ -52,8 +52,8 @@ def chart(batch, metric):
     return "".join(svg)
 
 
-def archive(folder, batch=None, cases=None):
-    prefix = (batch or cases)["id"]
+def archive(folder, batch=None, cases=None, match=None):
+    prefix = (batch or cases or match)["id"]
     path = folder / (prefix+"-"+uuid4().hex[:12]+".zip")
     with ZipFile(path,"x",compression=ZIP_DEFLATED) as z:
         hashes = {}
@@ -62,6 +62,13 @@ def archive(folder, batch=None, cases=None):
             z.writestr(name,text)
             hashes[name] = sha256(text.encode()).hexdigest()
 
+        if match:
+            put("matched.json",encode(match))
+            put("observations.csv",csv_rows(match["rows"]))
+            for key,rows in match["analysis"].items():
+                put("derived/"+key+".csv",csv_rows(rows))
+            for metric in ("unmet","burden"):
+                put("derived/"+metric+".svg",chart(match,metric))
         if cases:
             put("raw/cases.json",encode(cases))
             put("derived/scores.csv",csv_rows([{k:v for k,v in row.items() if k!="raw"}
@@ -91,7 +98,8 @@ def archive(folder, batch=None, cases=None):
                        ("key","scenario","seed","arm","mode","day","status")}}
                 put(f'raw/attempt-{r["key"]}.json',encode(item))
                 tables["daily"].append({**ref,**{k:v for k,v in r.items() if k!="metrics"},**r["metrics"]})
-                tables["decisions"].append({**ref,"decision":r["decision"],"human":item.get("human")})
+                tables["decisions"].append({**ref,"decision":r["decision"],"human":item.get("human"),
+                                             "supervision":item.get("supervision")})
                 if r["error"] or r["status"]!="accepted" or r["invalid"] or r["provider_errors"]:
                     tables["failures"].append({**ref,"error":r["error"],"invalid":r["invalid"],
                                                "provider_errors":r["provider_errors"]})
