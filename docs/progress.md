@@ -204,3 +204,14 @@ Implemented the light visual identity, persistent navigation, city layers and da
 The original Free-plan evidence is preserved. Six roles generated live Day 1 and Day 2 proposals. The owner approved Day 1 only. The second proposal is independently feasible, the critic requested revision, and the plan remains pending. Government priorities and affordability concerns are advisory. Baseline sensitivity, optimizer coverage and resource variability remain documented research limitations.
 
 **Next gate** — owner review of Phase 7.5. A decision on the pending live plan is separate from approval to begin Phase 8.
+
+### Final Phase 7.5 gate
+
+**READY for Phase 8 development after explicit authorization. Formal data collection is BLOCKED pending the protocol decisions in the [audit](phase7.5-audit.md).** No Phase 8 implementation has started.
+
+- The owner approved the precise live E5 Day 2 candidate despite the preserved Revise verdict after two revisions. Event 2285 committed exactly once. All 106 accounts balanced and the city and history matched. Day 2 left 4,216 L unmet across 34 homes. Equity remains PARTIAL. This is successful live multi-day execution with unresolved concerns. Day 3 was not started.
+- A distinct unapproved live run demonstrated 11 genuine context events, 11 calls, six roles, 15 distinct communication links, an inspector self-reference and 56 timeline entries. A canceled live confirmation left no decision. Replayed the owner's completed Day 2 separately.
+- The uninterrupted verification suite passed all 119 backend and 12 browser tests, typecheck and production build. Verified 21 desktop workspace and resolution combinations. Default Intel graphics sustained about 32 animation callbacks/s in the orbit sample. Forced software rendering is unsuitable for a smooth presentation.
+- Clarified rule-based marker attribution and advisory critique. No experimental semantics were changed. Historical solver timeouts, incumbent variability, advisory equity policy and limited objective coverage remain documented. See the [final verification and captures](phase7.5-verification.md).
+
+**Next step** — await the owner's Phase 8 decision. Do not advance the live run.

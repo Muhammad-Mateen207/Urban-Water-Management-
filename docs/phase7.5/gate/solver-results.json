@@ -1,0 +1,248 @@
+{
+  "ortools": "9.15.6755",
+  "default_search_seed": 1,
+  "cases": {
+    "e5cd894e4baa463a96fa1cc367238445": [
+      {
+        "limit": 0.001,
+        "status": "UNKNOWN",
+        "seconds": 0.0121,
+        "objective": null,
+        "bound": null
+      },
+      {
+        "limit": 5.0,
+        "status": "FEASIBLE",
+        "seconds": 5.0018,
+        "objective": 491295479500756.0,
+        "bound": 519251366641203.0,
+        "plan": "17bf50028e5cb1d56795145f",
+        "unmet_l": 4397,
+        "paisa": 25721,
+        "residual_l": 0
+      },
+      {
+        "limit": 5.0,
+        "status": "FEASIBLE",
+        "seconds": 5.0007,
+        "objective": 493418968378347.0,
+        "bound": 519251366641203.0,
+        "plan": "6cfabb7ac7efd977e32c046d",
+        "unmet_l": 4305,
+        "paisa": 27096,
+        "residual_l": 0
+      },
+      {
+        "limit": 10.0,
+        "status": "FEASIBLE",
+        "seconds": 10.0016,
+        "objective": 494609057385737.0,
+        "bound": 519251366641203.0,
+        "plan": "96f3c86fe9d1ac18a7757907",
+        "unmet_l": 4255,
+        "paisa": 27283,
+        "residual_l": 0
+      }
+    ],
+    "201be4c7634c4c9eb31479a5a90dc0d9": [
+      {
+        "limit": 0.001,
+        "status": "UNKNOWN",
+        "seconds": 0.0107,
+        "objective": null,
+        "bound": null
+      },
+      {
+        "limit": 5.0,
+        "status": "FEASIBLE",
+        "seconds": 5.0019,
+        "objective": 489918392929376.0,
+        "bound": 519251366641192.0,
+        "plan": "fce9f8a202ad416c8576c8c7",
+        "unmet_l": 4456,
+        "paisa": 26893,
+        "residual_l": 0
+      },
+      {
+        "limit": 5.0,
+        "status": "FEASIBLE",
+        "seconds": 5.0014,
+        "objective": 489918438772121.0,
+        "bound": 519251366641192.0,
+        "plan": "9a79746720d7abce7f154d1e",
+        "unmet_l": 4456,
+        "paisa": 25423,
+        "residual_l": 0
+      },
+      {
+        "limit": 10.0,
+        "status": "FEASIBLE",
+        "seconds": 10.0018,
+        "objective": 494585722343111.0,
+        "bound": 519251366641192.0,
+        "plan": "e4085edc012471cfad3879e1",
+        "unmet_l": 4256,
+        "paisa": 27283,
+        "residual_l": 0
+      }
+    ]
+  },
+  "E1": {
+    "normal": [
+      {
+        "day": 1,
+        "outage": false,
+        "offer_l": 17280,
+        "unmet_l": 4328,
+        "dispatch_l": 3046,
+        "municipal_closing_l": 24234
+      },
+      {
+        "day": 2,
+        "outage": false,
+        "offer_l": 17100,
+        "unmet_l": 11896,
+        "dispatch_l": 5161,
+        "municipal_closing_l": 36173
+      },
+      {
+        "day": 3,
+        "outage": false,
+        "offer_l": 18720,
+        "unmet_l": 15948,
+        "dispatch_l": 6041,
+        "municipal_closing_l": 48852
+      }
+    ],
+    "moderate": [
+      {
+        "day": 1,
+        "outage": false,
+        "offer_l": 12960,
+        "unmet_l": 4328,
+        "dispatch_l": 3046,
+        "municipal_closing_l": 19914
+      },
+      {
+        "day": 2,
+        "outage": false,
+        "offer_l": 12825,
+        "unmet_l": 11896,
+        "dispatch_l": 5161,
+        "municipal_closing_l": 27578
+      },
+      {
+        "day": 3,
+        "outage": false,
+        "offer_l": 14040,
+        "unmet_l": 15948,
+        "dispatch_l": 6041,
+        "municipal_closing_l": 35577
+      }
+    ],
+    "severe": [
+      {
+        "day": 1,
+        "outage": false,
+        "offer_l": 8640,
+        "unmet_l": 4328,
+        "dispatch_l": 3046,
+        "municipal_closing_l": 15594
+      },
+      {
+        "day": 2,
+        "outage": false,
+        "offer_l": 8550,
+        "unmet_l": 11896,
+        "dispatch_l": 5161,
+        "municipal_closing_l": 18983
+      },
+      {
+        "day": 3,
+        "outage": false,
+        "offer_l": 9360,
+        "unmet_l": 15948,
+        "dispatch_l": 6041,
+        "municipal_closing_l": 22302
+      }
+    ],
+    "price-shock": [
+      {
+        "day": 1,
+        "outage": false,
+        "offer_l": 17280,
+        "unmet_l": 4328,
+        "dispatch_l": 3046,
+        "municipal_closing_l": 24234
+      },
+      {
+        "day": 2,
+        "outage": false,
+        "offer_l": 17100,
+        "unmet_l": 11896,
+        "dispatch_l": 5161,
+        "municipal_closing_l": 36173
+      },
+      {
+        "day": 3,
+        "outage": false,
+        "offer_l": 18720,
+        "unmet_l": 15948,
+        "dispatch_l": 6041,
+        "municipal_closing_l": 48852
+      }
+    ],
+    "storage": [
+      {
+        "day": 1,
+        "outage": false,
+        "offer_l": 17280,
+        "unmet_l": 4328,
+        "dispatch_l": 3046,
+        "municipal_closing_l": 24234
+      },
+      {
+        "day": 2,
+        "outage": false,
+        "offer_l": 17100,
+        "unmet_l": 11896,
+        "dispatch_l": 5161,
+        "municipal_closing_l": 36173
+      },
+      {
+        "day": 3,
+        "outage": false,
+        "offer_l": 18720,
+        "unmet_l": 15948,
+        "dispatch_l": 6041,
+        "municipal_closing_l": 48852
+      }
+    ],
+    "combined": [
+      {
+        "day": 1,
+        "outage": false,
+        "offer_l": 8640,
+        "unmet_l": 4328,
+        "dispatch_l": 3046,
+        "municipal_closing_l": 10594
+      },
+      {
+        "day": 2,
+        "outage": false,
+        "offer_l": 8550,
+        "unmet_l": 11896,
+        "dispatch_l": 5161,
+        "municipal_closing_l": 13983
+      },
+      {
+        "day": 3,
+        "outage": false,
+        "offer_l": 9360,
+        "unmet_l": 15948,
+        "dispatch_l": 6041,
+        "municipal_closing_l": 17302
+      }
+    ]
+  }
+}

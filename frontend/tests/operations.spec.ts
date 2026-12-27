@@ -85,6 +85,12 @@ test("offline E2 mode uses the same supervised city gate", async ({page}) => {
   const candidate = await (await page.request.get(url)).json();
   expect(candidate.pending.workflow.messages).toEqual([]);
   expect(candidate.pending.plan.solver_status).toBe("RULES");
+  await page.locator(".layers summary").click();
+  await page.getByLabel("Proposed interventions").check();
+  await expect(page.locator(".layers")).toContainText("Offline rules · E2");
+  await expect(page.locator(".layers")).toContainText("gold diamonds · uncommitted");
+  await expect(page.locator(".layers")).not.toContainText(/AI activity|Live Groq/i);
+  await page.locator(".layers summary").click();
   await page.getByRole("button",{name:"Operations"}).click();
   await page.getByRole("tab",{name:"supervisor"}).click();
   await page.getByRole("button",{name:"Approve and execute"}).click();

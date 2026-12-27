@@ -36,7 +36,7 @@ function WaterStatus({city, homes,layer}: {layer:Layer;city: RunSnapshot; homes:
   </instancedMesh>;
 }
 
-function Highlight({ homes, zone }: { homes: Household[]; zone?: Zone }) {
+function Highlight({ homes, zone, offline }: { homes: Household[]; zone?: Zone; offline?: boolean }) {
   const members = zone ? homes.filter(home => home.zone === zone) : homes;
   const ref = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
@@ -53,7 +53,7 @@ function Highlight({ homes, zone }: { homes: Household[]; zone?: Zone }) {
   return <instancedMesh ref={ref} args={[undefined, undefined, members.length]}
     raycast={() => null} frustumCulled={false}>
     {zone ? <torusGeometry args={[4.35, 0.12, 5, 32]}/> : <octahedronGeometry args={[1.15]}/>}
-    <meshBasicMaterial color={zone ? accents[zone] : '#E85D04'}/>
+    <meshBasicMaterial color={zone ? accents[zone] : offline ? '#CA8A04' : '#E85D04'}/>
   </instancedMesh>;
 }
 
@@ -112,6 +112,7 @@ function Batch({ parts, shape, evening }: { parts: Part[]; shape: Shape; evening
 }
 
 interface Props {
+  offline: boolean;
   proposedHomes: Household[];
   homes: Household[];
   selected: Household | null;
@@ -127,7 +128,7 @@ interface Props {
   onSourceSelect?: (id:string)=>void;
 }
 
-export function Island({ proposedHomes, layer, routes, homes, selected, activeZone, onSelect, evening, current, pipes=false, deliveryEvent=null, speed=1, onSourceSelect=()=>{} }: Props) {
+export function Island({ offline, proposedHomes, layer, routes, homes, selected, activeZone, onSelect, evening, current, pipes=false, deliveryEvent=null, speed=1, onSourceSelect=()=>{} }: Props) {
   const {m, blocks} = useMemo(() => cityModel(homes), [homes]);
   const [hover, setHover] = useState<Household | null>(null);
   const ref = useRef<InstancedMesh>(null);
@@ -155,7 +156,7 @@ export function Island({ proposedHomes, layer, routes, homes, selected, activeZo
     <Coast blocks={blocks} evening={evening}/>
     <Infrastructure routes={routes} city={current ?? null} pipes={pipes} event={deliveryEvent} speed={speed} onSelect={onSourceSelect}/>
     {current && layer!=="off" && (current.day>0 || layer==="storage") && <WaterStatus layer={layer} city={current} homes={homes}/>}
-    {proposedHomes.length>0 && <Highlight homes={proposedHomes}/>}
+    {proposedHomes.length>0 && <Highlight homes={proposedHomes} offline={offline}/>}
     {activeZone && <Highlight homes={homes} zone={activeZone}/>}
     {(Object.keys(m) as Shape[]).map(shape => (shape !== "pool" || evening) && <Batch key={shape} shape={shape}
       parts={m[shape].parts} evening={evening && (shape === "litWindow" || shape === "lamp")}/>)}

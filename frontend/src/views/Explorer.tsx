@@ -38,6 +38,8 @@ export default function Explorer({ data }: {data: Snapshot}) {
   const stage = useRef<HTMLDivElement>(null);
   const homes = cityData.households;
   const candidate = control.run?.pending;
+  const offline = control.run?.mode==="offline";
+  const attribution = offline ? "Offline rules" : control.run?.status==="pending_fallback_review" ? "Fallback" : control.run?.mode==="mock" ? "Mock" : "Live";
   const targets = new Set(candidate?.plan?.transfers.filter(t=>t.litres>t.loss_l).map(t=>t.destination));
   const affected = homes.filter(h=>targets.has(h.id));
   const move = (action: Action) => {
@@ -66,7 +68,7 @@ export default function Explorer({ data }: {data: Snapshot}) {
       fallback={<div role="alert">WebGL 2 is unavailable. Enable browser graphics acceleration and reload.</div>}>
       <Camera commands={commands} stage={stage} onPlan={setPlan}
         orbiting={orbiting} stopOrbit={() => setOrbiting(false)}/>
-      <Island proposedHomes={proposed ? affected : []} layer={layer} routes={routes} homes={homes} selected={selected} activeZone={activeZone} onSelect={choose} evening={evening}
+      <Island offline={offline} proposedHomes={proposed ? affected : []} layer={layer} routes={routes} homes={homes} selected={selected} activeZone={activeZone} onSelect={choose} evening={evening}
         current={current} pipes={pipes} deliveryEvent={control.lastCommit} speed={speed} onSourceSelect={setSelectedSource}/>
     </Canvas>
 
@@ -115,8 +117,8 @@ export default function Explorer({ data }: {data: Snapshot}) {
         {layer!=="off" && <p>{!current?.day && layer!=="storage"?"Awaiting first committed day":layer==="satisfaction"?"Green · met / amber · partial / red · unmet":"Green ≥ 50% / amber below 50% / red empty / gray N/A"}</p>}
         <label><input type="checkbox" checked={pipes} onChange={e=>setPipes(e.target.checked)}/> Schematic pipes · pine</label>
         <label><input type="checkbox" checked={routes} onChange={e=>setRoutes(e.target.checked)}/> Executed routes · gold</label>
-        <label className="proposalKey"><input type="checkbox" aria-label="Proposed interventions" checked={proposed} disabled={!affected.length} onChange={e=>setProposed(e.target.checked)}/> Proposed interventions</label>
-        <p>{affected.length?affected.length+" planned recipients · orange diamonds · uncommitted":"No pending household transfers"}</p>
+        <label className={offline?"ruleKey":"proposalKey"}><input type="checkbox" aria-label="Proposed interventions" checked={proposed} disabled={!affected.length} onChange={e=>setProposed(e.target.checked)}/> Proposed interventions</label>
+        <p>{affected.length?attribution+" · "+control.run?.arm+" · "+affected.length+" planned recipients · "+(offline?"gold":"orange")+" diamonds · uncommitted":"No pending household transfers"}</p>
         {current?.latest && <p>Day {current.day} · {current.latest.transfers.length} committed transfers · {Object.keys(current.latest.tanker_routes).length} tanker trips</p>}
         <h3>Current stocks</h3>
         {current?.sources.map(s=><button key={s.id} onClick={()=>setSelectedSource(s.id)}>{s.id} · {s.kind}<b>{s.current_stock_l} L</b></button>)}

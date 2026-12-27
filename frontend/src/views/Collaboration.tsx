@@ -146,10 +146,10 @@ export function Collaboration({control}:{control:Control}) {
         {incoming.length>0 && <details><summary>Received recommendations ({incoming.length})</summary>
           {incoming.map((link,i)=>{
             const origin=messages.find(m=>m.payload.message_id===link.message_id);
-            return <p key={i}>{title(link.sender)} · {origin?recommendation(from(origin)!):link.message_id}</p>
+            return <p key={i}>{link.sender===focus?"Own previous recommendation":title(link.sender)} · {origin?recommendation(from(origin)!):link.message_id}</p>
           })}
         </details>}
-        <dl>{Object.entries({"Received from":[...new Set(incoming.map(l=>title(l.sender)))].join(", ")||"—","Messages sent":sent.length,"Latest response":call?.latency_ms!=null?call.latency_ms+" ms":"—","Tokens in / out":(call?.prompt_tokens??"—")+" / "+(call?.completion_tokens??"—"),"Provider status":String(call?.provider_status??"—")}).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <dl>{Object.entries({"Received from":[...new Set(incoming.map(l=>l.sender===focus?"Own previous recommendation":title(l.sender)))].join(", ")||"—","Messages sent":sent.length,"Latest response":call?.latency_ms!=null?call.latency_ms+" ms":"—","Tokens in / out":(call?.prompt_tokens??"—")+" / "+(call?.completion_tokens??"—"),"Provider status":String(call?.provider_status??"—")}).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {call && <details><summary>Evidence, validation and call details</summary><pre>{JSON.stringify({context,call,terms:terms?.payload},null,2)}</pre></details>}
       </section>
     </div>

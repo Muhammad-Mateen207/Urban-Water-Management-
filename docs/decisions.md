@@ -82,3 +82,9 @@ Phase 2 uses a pure offline daily transition over immutable opening stocks. Inte
 - Show proposal metrics only after the backend independently validates a projected day. Use static diamonds for potential recipients and animate only committed transfers. Keep pending, rejected and historical states separate.
 - Enforce optional duration at atomic work reservation. Existing records keep the original unbounded horizon. Auto start has no decision authority. The live supervisor confirms each action.
 - Keep group priorities and affordability concerns visible as advisory inputs. Preserve the existing optimizer and comparator definitions for protocol review before experiments.
+
+## Final Phase 7.5 verification gate
+
+- Keep the original public critic statement, revision records, independent metrics and human exception decision separately auditable. The owner approved only the specified second day. Feasibility and human acceptance do not establish equity.
+- Use an explicit offline legend and gold diamonds for rule-based proposals. Direct self-references appear as prior recommendations in the inspector, outside the inter-role edge count.
+- Preserve the five-second solver limit, baseline rules, stakeholder influence and objectives during this gate. The ten-second diagnostic is a separate trial. Freeze execution budgets, failure accounting and research policy before collecting formal results.

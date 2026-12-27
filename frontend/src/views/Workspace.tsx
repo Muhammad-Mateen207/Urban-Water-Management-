@@ -30,7 +30,9 @@ function Review({control}:{control:Control}) {
       <h3>Projected outcomes</h3>
       {m && <div className="metricGrid">{Object.entries({"Unmet demand":fmt(m.unmet_l)+" L","Household spending":fmt(Number(m.expenditure_paisa)/100)+" PKR","Income burden":pct(m.affordability_fraction),"Access Gini":fmt(m.access_gini)}).map(([label,value])=><div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>}
       <p>Balance residual · {fmt(w?.review?.balance_residual_l)} L</p>
-      {critic && <blockquote>{String(critic.verdict)} · {String(critic.findings)}</blockquote>}
+      {critic && <blockquote><strong>Advisory critic · {String(critic.verdict)}</strong>
+        <p>{Array.isArray(critic.findings)?critic.findings.join(" · "):String(critic.findings)}</p>
+        Check the projected metrics above before deciding. Agent estimates can differ from validated results.</blockquote>}
       {terms && <><h3>Policy influence</h3><p>Source and trip limits, municipal cap and tanker eligibility constrain the solver. Group priority and affordability concerns inform review.</p>
         <details><summary>Applied constraints and advisory terms</summary><pre>{JSON.stringify(terms,null,2)}</pre></details></>}
       {control.events.filter(e=>e.kind==="revision_requested"&&e.day===pending.expected_day).map(e=><p key={e.sequence}>Revision {String(e.payload.round)} · {String(e.payload.feedback)}</p>)}
