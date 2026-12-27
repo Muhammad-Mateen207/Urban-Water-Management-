@@ -67,3 +67,9 @@ Phase 2 uses a pure offline daily transition over immutable opening stocks. Inte
 - Keep the existing `Canvas`, scene geometry, materials, lighting and camera implementation. Place view toggles and the run dock in the application header. Keep the overview collapsible and camera tools at the viewport edge; show the operations sheet only when requested.
 - A 404 from Phase 7 capabilities or run routes is reported as an outdated local server. The client retries startup every five seconds and offers an immediate Retry action. A missing route cannot be fixed in the browser: restart the loopback Uvicorn process so it loads the current FastAPI routes.
 - Keep execution status and provider mode visible in the dock. Only backend run/snapshot/events update the day and water state; the error toast and UI controls do not invent deliveries. Preserve the human approval gate.
+
+## Phase 7 audit disposition
+
+- Keep the audit's two-day E1–E5 API cohort separate from research experiments. Its automated approval is a test protocol, and E3–E5 outputs are mock. Preserve the raw local traces and publish only the small labeled summary and screenshots.
+- Retain the community-role semantic bound. The capped live E5 attempt failed it twice; do not clamp the model's output, substitute mock responses or claim that a full live E5 day completed.
+- Mark the Phase 7 gate conditionally ready for Phase 8 planning, with full live E5, enforceable government group priority, baseline sensitivity, optimization objectives and dynamic municipal/community visuals recorded as unresolved acceptance or research concerns. Phase 8 still requires explicit user approval.

@@ -215,4 +215,4 @@ npm.cmd --prefix frontend run test:e2e
 
 Keep credentials out of the browser, Git and logs. **Paid API budget is zero.** Leave the template blank. The documented verifier uses only offline and mock modes; live inference requires explicit selection. Keep unpublished runs backed up separately because Git ignores their contents.
 
-See the [Phase 2–4 audit](docs/phase2-4-audit.md) and [Phase 5 progress](docs/progress.md#phase-5--ai-communication-slice). Later phases require separate authorization.
+See the [Phase 2–4 audit](docs/phase2-4-audit.md), [Phase 7 audit](docs/phase7-audit.md) and [project progress](docs/progress.md). Later phases require separate authorization.
