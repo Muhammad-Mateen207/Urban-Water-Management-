@@ -1,0 +1,79 @@
+{
+  "analysis": {
+    "burden.svg": "c4bda400de809e914b57bdbbc89cc2f6924a9f3ad4c37db9fc84ae774f3c2df1",
+    "contrasts.csv": "c5ef213e3eeadb6f10454423735800fa06fc7b99805314cbc232b90c8c25d3c4",
+    "diagnostics.csv": "21100cacbf2e37851b1dd9292b64255e74d49cdb7e0f5adca3ca55b356595d4b",
+    "equality.csv": "7d2d7295919f46d0e252b944aa43dc4dd8c48a6955cac984a3ce4a4efad1778f",
+    "groups.csv": "12df2a770cc346627cf3f5fe1b836846279d893ee95b660e38011f30974515aa",
+    "missing.csv": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "overruns.csv": "50ba8704c7718064f3b11d9f0073110f6558b3ed3ee3696e9a0b36bf1c01cadb",
+    "paired_observations.csv": "0610e6a90119eb712387e051af9d214a2e2f6be6a82d71f266ecf9e2e3b0700c",
+    "replication.csv": "310318bc723715e6028927e1b99095f056ca851d2659041970bae8febc3f633d",
+    "seed_means.csv": "25d44547138576480fb5e53c34c8bc4ebb837f39bef0f0a601e4be57f305d713",
+    "sensitivity.csv": "d56149d805a98c641bdcf081fc838ab6fba3ae538e5db9e1df5e803dbd5593c7",
+    "unmet.svg": "42cd300486decd4c2adb261e64bb49a11e0c55b938c53ffae41977348e79ad47",
+    "versus_normal.csv": "58daf7a94b2c74e49b1e9877b52235dead2fda4a2c1340f00fb837f38e1adf3a"
+  },
+  "configuration": "96bb6b580fd04e9d5226347f2a2542533df044ebd7a8b69963e502c8e153cdff",
+  "preregistration": "b60f0d0f1f778c4e319388108f38ce8d4b98d60f20331e3a191c62db6a64ffc1",
+  "protocol": "UWI-F01",
+  "public_lf": {
+    "burden.svg": "c4bda400de809e914b57bdbbc89cc2f6924a9f3ad4c37db9fc84ae774f3c2df1",
+    "contrasts.csv": "b81fc9a56b53aa306bc88f22923246625cb11bc5a7108ac544645db98905a53b",
+    "diagnostics.csv": "1394bf03a42c438a7d82f9f5029a4769ef0ce8fa6bcc234e11ab2fea063786a2",
+    "unmet.svg": "42cd300486decd4c2adb261e64bb49a11e0c55b938c53ffae41977348e79ad47"
+  },
+  "signature": {
+    "config": "96bb6b580fd04e9d5226347f2a2542533df044ebd7a8b69963e502c8e153cdff",
+    "controller": "27ec4420bdfa6b97bb48e037ab32ef0581b748d926ef64ede930bb1aef3b54cc",
+    "engine": "79d0e25f91194061feb05743b5861f5801f24ab8",
+    "protocol": "UWI-F01",
+    "screen": "d4296d7759fe62a0a8bcb47fb135aaa57522b11166cccd6b0475fecd801e7967"
+  },
+  "source_archives": {
+    "combined": {
+      "payloads": 439,
+      "sha256": "9495928b2ff46362acb327622800dbe2a2cfa9ac19536b0e2a299850e1255896"
+    },
+    "equity-common": {
+      "payloads": 91,
+      "sha256": "ea07dec351e502c52c274f27f62326b6338b67b1acbfbeaaad0a997843f904da"
+    },
+    "equity-roles": {
+      "payloads": 91,
+      "sha256": "d57bfb60f587f943b23ba24fde3e88713a5f95572b54dda4b2ad9f79a020db57"
+    },
+    "matched": {
+      "payloads": 8,
+      "sha256": "5757a4b233369db679a3faa159505883ee51edfa5fe07334fc61d3e8767fe35f"
+    },
+    "moderate": {
+      "payloads": 439,
+      "sha256": "44bfb948b340362768ab88533dd476c823f7ffe49bfb39849cf1df1df2cca807"
+    },
+    "normal": {
+      "payloads": 439,
+      "sha256": "a8057aaeec776478ba752724c45a25774a9df88988a1c272b4d34984260c7f86"
+    },
+    "price-shock": {
+      "payloads": 439,
+      "sha256": "de345344d7efabb63702c6b698d684417b6f3eab13943ae4b7750ac9fb811cb2"
+    },
+    "replication": {
+      "payloads": 61,
+      "sha256": "918fbeec3c5904178b8041d6dfaf04b2746750992f026e4da1b957cdb600dd25"
+    },
+    "severe": {
+      "payloads": 439,
+      "sha256": "f791a5cf62d948686a1be0d3b627a46e7c9b437fb6f80c9359b731e682519bea"
+    },
+    "storage": {
+      "payloads": 439,
+      "sha256": "168cc5d0c46d62bab94df032cf744e99762d786b22e17fcb91b1583633c30254"
+    },
+    "truth": {
+      "payloads": 4,
+      "sha256": "c60541adc5c4130756c4034a03bf33bdeff768299fdb6a1182d7db05d64d3f62"
+    }
+  }
+}

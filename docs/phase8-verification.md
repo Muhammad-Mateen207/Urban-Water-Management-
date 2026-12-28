@@ -1,3 +1,77 @@
+# UWI-F01 · Engineering results · 27–28 December 2026
+
+**Complete offline grid. No formal live observations.** Synthetic city, 100 households per trajectory. E1, E2 and E6 are offline controls. Every E3, E4 and E5 result in this section is from scripted mock roles. The genuine feasibility results further down use different seeds, horizon and supervision. They are excluded.
+
+[Protocol](phase8-protocol.md) · [Audit](phase8-audit.md) · [Archive hashes](phase8/formal/index.json) · [180 paired summaries](phase8/formal/contrasts.csv) · [Runtime and solver counts](phase8/formal/diagnostics.csv)
+
+## Primary evidence
+
+Each scenario has ten complete matched seeds, 101–110. Mean daily unmet essential demand in litres is shown below. The final two columns give paired E5 minus E6 means ± sample SD. The burden difference uses percentage points of aggregate daily household income. Lower is preferable for both primary outcomes. Comparisons are descriptive.
+
+| Scenario | E1 | E2 | E3 mock | E4 mock | E5 mock | E6 | Δ L/day | Δ burden pp |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Normal | 14,613.8 | 5,297.9 | 2,108.3 | 6,663.9 | 6,663.9 | 2,108.3 | +4,555.5 ± 779.7 | −0.00142 ± 0.00950 |
+| Moderate | 14,613.8 | 6,647.2 | 5,654.6 | 6,668.2 | 6,668.2 | 5,654.6 | +1,013.6 ± 528.7 | −0.00264 ± 0.00663 |
+| Severe | 15,199.9 | 11,214.4 | 10,370.8 | 10,351.6 | 10,351.6 | 10,370.8 | −19.2 ± 175.5 | −0.00302 ± 0.00848 |
+| Price shock | 14,613.8 | 5,297.9 | 2,152.8 | 6,639.3 | 6,639.3 | 2,152.8 | +4,486.5 ± 755.5 | +0.00324 ± 0.01354 |
+| Shared storage | 14,613.8 | 5,259.9 | 2,145.2 | 6,617.0 | 6,617.0 | 2,145.2 | +4,471.8 ± 528.9 | +0.00010 ± 0.00648 |
+| Combined | 15,199.9 | 12,378.3 | 11,591.7 | 11,581.5 | 11,581.5 | 11,591.7 | −10.2 ± 34.2 | +0.00766 ± 0.01042 |
+
+![Mean shortage and seed dispersion](phase8/formal/unmet.svg)
+
+![Mean spending burden and seed dispersion](phase8/formal/burden.svg)
+
+In moderate shortage, mock E5 spent a smaller share of income while leaving about 1,014 L more unmet per day than E6. The corresponding mean per-capita consumption Gini was 0.1702 versus 0.1157. In severe shortage the small mean access advantage coexisted with higher inequality (0.2605 versus 0.2472). In the combined crisis, mock E5 had a slightly smaller mean gap but a higher burden. Low spending can also indicate lack of access. No general ranking or genuine model capability follows.
+
+### Where the differences came from
+
+- The 75 L municipal E1 policy was unchanged. Compared with normal, exactly 6/70 daily schedules changed in each of severe and combined and zero in the other three scenarios. The E2 price shock raised mean burden from 0.06752% to 0.07328% with unchanged mean unmet demand. Calendar and stock constraints matter even for non-adaptive rules.
+- Across the ten populations, 3–15 homes per seed had capacity below one day's requirement. The structural lower bound on unmet demand ranged from 200 to 1,250 L/day and averaged 650 L/day. Compute this as the sum of positive demand minus capacity gaps. Every household satisfied that lower bound. The reported shortage includes it.
+- The E3 and E6 policy objects matched on 420/420 days. Full projections and schedules matched on 419. The exception was combined seed 107 Day 6, affected by a timing anomaly. E4 and E5 had equal final policy objects on 420/420 days, with 415 equal schedules and projections. In the combined block schedules differed on seed 101 Day 7, seed 102 Days 4 and 6, and seed 107 Days 6 and 7.
+- All 420 E5 days ended with a mock Revise after two revisions. In 417 the same plan ID appeared in every round. The three exceptions were severe seed 102 Day 6 and combined seed 101 Day 7 and seed 102 Day 6. Solves there ran close to their wall guard. A changed incumbent alone cannot demonstrate successful feedback. The primary model can enforce verified municipal caps, price ceilings, dispatch, slots and reserves. Priority and affordability flags alone are advisory. The result supports measuring unchanged policies and schedules separately from message counts.
+- All 7,980 mock calls were valid. No missing projection, provider failure, invalid proposal, fallback or manual approval. Live token use, cost and latency are inapplicable. E5 needed 1,260 solver invocations versus 420 each in E3, E4 and E6. Median workflow times were 6,351 ms for E5, 2,262 for E4, 336 for E3 and 273 for E6. Median time outside solver-reported intervals was 279, 124, 113 and 69 ms respectively. These include preparation, validation and instrumentation. Mock time cannot predict live inference time.
+- All 868 OPTIMAL and 1,652 FEASIBLE primary solves retained their status and bounds. A configured wall guard is distinct from elapsed time. Seven reported more than 10 seconds, four by under a millisecond. Combined seed 107 had 1,017.214 s for E3 Day 6, 908.780 s for E4 Day 6 and 22,828.682 s for E4 Day 7. Each returned FEASIBLE. The host clock gaps are consistent with suspension or scheduling delays, but the cause is unconfirmed. The monitoring connection timed out during collection and the same worker continued. No values were discarded or replaced. Raw mean E4 workflow time of 59.6 s is especially affected. See the local overruns table.
+
+### Sensitivity and repeatability
+
+Both separate 72-cell variants used seed 101 across six scenarios, E3–E6, days 1–3. Each generated 108 primary solves including revisions. In each, 80 rounds lacked a certified optimum. Equity-common then had 24 non-improvements and four strict score gains. Equity-roles had 20 rounds without eligible signals, four non-improvements and four strict gains. Including tie solves, common recorded 56 OPTIMAL and 80 FEASIBLE, roles 36 OPTIMAL and 80 FEASIBLE.
+
+In both variants, exactly 2/72 final projections changed from the corresponding primary prefix. These were the same combined-crisis Day 2 E4 and E5 observations. Four successful tie decisions represent one E4 solve plus three E5 solves. Both variants used the same Lower priority and concern. They provide no independent evidence of a role advantage. Lower-group consumption counted toward half-need increased from 3,800 to 3,850 L. Yet actual Lower consumption fell from 6,777 to 6,722 L and spending rose from 5,995 to 6,902 paisa. Lower coverage fell 0.714 percentage points and burden rose 0.01805 points. Middle shortage fell 72 L and Higher shortage rose 17 L. Citywide shortage and spending stayed constant while Gini rose from 0.08854 to 0.08955. The soft score is a poor substitute for measuring group welfare directly. The original comparison remains intact.
+
+All 42 independent moderate seed 101 replication plans, transfer schedules and projected outcomes matched the originals exactly. The repeat produced 20 OPTIMAL and 22 FEASIBLE solves. The check covers this one seed and scenario. It cannot resolve the combined-block timing sensitivity.
+
+### Integrity, provenance and access
+
+- Match `87003fcb948e17184e26d1065ac79b9479374da18ffba10669c285331cc3a436` binds the six primary batches. Each frozen source identifies the engine, profiles, exact opening and calendar. The analysis includes 360 run means, 900 individual seed contrasts and 180 scenario-contrast-outcome summaries, with reverse-sign checks against native pair tables.
+- All nine simulation archives were checked against SQLite. All 2,706 system and 286,836 account balances, 270,600 household-day records, budgets, schedules, continuity and primary means passed. Eleven source archives including the matched comparison and truth-v1 hold 2,889 checksummed payloads. The local `experiments/outputs/UWI-F01/UWI-F01.zip` contains the sources, comparisons, charts, code, registration and reports. The public hash index separates native local bytes from LF-normalized public summaries. Source ZIPs retain native CSVs, raw attempt JSON, supervision records, messages, provider and solver diagnostics. Empty failure tables indicate zero failures here.
+- Truth-v1 passed 45/45 mock and guard checks across five standard, five boundary and five adversarial cases in E3–E5. The new screen was exercised offline for six case-mode combinations. Invalid structured output and simulated quota refusal were tested separately. No actual live response or qualitative rating was collected.
+- The exploratory design SHA-256 is `b60f0d0f1f778c4e319388108f38ce8d4b98d60f20331e3a191c62db6a64ffc1`. The exploratory database has 18 queued trajectories, 0/54 observed days and zero decisions. The first window would cover seed 201 in E1, E3, E2 and E4 with a 72-call maximum. No provider request or plan approval is pending. Confirm Free status and quota separately before proceeding.
+
+### Verification commands
+
+Executed from the Windows repository root. These are the recorded steps, not instructions to repeat a completed run. The worker and tests had no Groq key. Read-only SQLite checks, Git status and file hashes were also used. The original freeze was performed once at the pinned simulator revision. Keep the frozen files in place.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS="1"
+$env:GOMAXPROCS="2"
+$env:RAYON_NUM_THREADS="2"
+$env:GROQ_API_KEY=$null
+.\backend\.venv\Scripts\python.exe -X utf8 scripts/campaign.py freeze
+.\backend\.venv\Scripts\python.exe -X utf8 scripts/campaign.py offline
+.\backend\.venv\Scripts\python.exe -X utf8 -u scripts/campaign_results.py
+.\backend\.venv\Scripts\python.exe -m pytest -q tests/test_campaign.py
+.\backend\.venv\Scripts\python.exe -X utf8 scripts/fieldwork.py prepare
+$env:UWI_NATIVE_GPU="1"
+pwsh -NoProfile -File .\scripts\verify.ps1
+.\backend\.venv\Scripts\python.exe -X utf8 scripts/package_campaign.py
+```
+
+The nine targeted campaign tests passed. Full locked dependency checks passed. Pytest completed 142 tests in 65.06 s. npm dependency inspection, TypeScript and the production build passed. Playwright passed 14/14 in one 3.2-minute native Chrome run. The Windows test server reported two connection reset callbacks (10054). No browser assertion failed. The local regression log is `tmp/formal-regression.log`. No new live, quota, grading or operational command ran.
+
+---
+
+## Earlier development and feasibility evidence
+
 # Phase 8 refinement verification · 27 December 2026
 
 **The authorized feasibility check ended at Day 2.** One 100-household moderate-shortage block, seed 42, six modes and twelve validated research days. Four disjoint batches were frozen as comparison `51b4f57f14308c9815bc53aa51fba802582f530c54751d09126bfa14313434db`. Six human decisions applied only to E3–E5. E1, E2 and E6 used evaluation-only projections. No formal collection, live ground-truth campaign, further city days or Phase 9 work.

@@ -1,3 +1,36 @@
+# UWI-F01 · Campaign audit · 28 December 2026
+
+**Engineering evidence complete. Live execution gated.** The [verification report](phase8-verification.md) and [registered protocol](phase8-protocol.md) cover the approved scope. Older statements below apply to development and feasibility.
+
+| Question | Assessment | Evidence and limitation |
+|---|---|---|
+| Was the design frozen first? | RESOLVED | Separate configuration and byte-for-byte local mirror, fixed engine commit, hashes, nine disjoint engineering batches and an explicit 18-trajectory live schedule. The engine retains the v2 schema. |
+| Did the planned engineering grid complete? | RESOLVED | 360 trajectories across 60 blocks. All 2,520 primary slots plus 144 sensitivity and 42 replication slots accepted by the independent projection path. No missing, invalid, substituted or human-approved engineering day. |
+| Can the results be traced? | RESOLVED | The six primary sources match on version and settings. The export check compared raw attempts with SQLite, source and system ledgers, calendars, schedule, expenditure, 100-home population and paired signs. Separate matched, truth and nine batch archives retain raw data locally. |
+| Was every solve optimal? | ACCEPTABLE LIMITATION | 868 primary solves OPTIMAL and 1,652 FEASIBLE over all rounds. No UNKNOWN, infeasible or model-invalid result in this grid. Optimality is unproven for most solves. FEASIBLE is explicitly admissible. |
+| Are execution limits reliable? | PARTIAL | One worker, fixed seed and work limit, unchanged 10 s solver setting. Seven elapsed times exceeded 10 s. Four exceeded by less than 0.001 s and three were extreme interruptions in combined seed 107. Their durations and outcomes remain in the data. Do not use this run as a runtime benchmark. |
+| Do repeated schedules prove determinism? | PARTIAL | All 42 prespecified replication comparisons matched exactly. Across primary modes some equal policies still yielded differing schedules near wall limits. No selective rerun. A continuously awake, dedicated host with independently logged suspension and load is recommended for later timing studies. |
+| Is the baseline insensitive by defect? | RESOLVED | Relative to normal, E1 changed 6/70 schedules in severe and 6/70 in combined. It changed zero in moderate, storage and price shock. ID ordering, the 75 L cap, stock and outage rules explain the restricted response. No baseline was adjusted. |
+| Do agent recommendations improve outcomes? | ACCEPTABLE LIMITATION | Fixed primary objectives and negotiated caps constrain behavior. Both sensitivity variants improved their own tie score in four solves yet increased lower-group shortfall in the affected condition. There is no demonstrated general equity or live benefit. |
+| Can genuine inference be evaluated? | PARTIAL | S2, B4 and A5 in E3 and E5 are sealed with the challenge, public answer capture and manual rubric. Mock instrumentation, rejection and quota-error tests passed. No live behavior, ratings, live token or latency data for F01. Expansion requires a new decision. |
+| Has live execution been approved? | BLOCKED | Preparation only. All 18 registered trajectories remain queued and unconfirmed. No eligible plan awaits review. Fresh owner confirmation of Free status, actual quota and authorization is required per window. Separate authorization for the screen. No billing changes. |
+| Is Phase 9 open? | BLOCKED | Await owner decision. No operational state, model semantics, frontend or original evidence changed. |
+
+### Operational boundaries
+
+Use the original private workspace and a single local controller. `scripts/fieldwork.py` uses frozen manifests, a machine-local lock and exclusive attempt reservations. It verifies the owner-attested window and remaining counters before inference. These are operator controls, not provider-side billing detection. Do not launch duplicates from the development UI. Investigate any reservation with no terminal result without replaying it. After an approved window, advance a single scheduled trajectory to a review, inspect the full stored evidence, and wait for an explicit decision. Submit a separate local ReviewRequest for that version and review with a unique key. The controller never accepts on timeout. A terminal trajectory can be closed by advancing past its recorded last day without another inference. There is no automatic step to the next trajectory. Retain the original critic verdict and explicit override separately. Never reuse the feasibility approvals.
+
+### Sources and checks
+
+- `scripts/campaign.py`, `experiments/configs/UWI-F01.json` and `backend/app/research/{protocol,laboratory,matching}.py` govern the grid and identity.
+- `backend/app/{policies/baselines,optimization/allocation,orchestration/workflow,validation/plan}.py` govern restrictions, tie-breaking, eligibility and the unmodified decision paths.
+- `scripts/behavior.py`, `scripts/fieldwork.py`, `tests/test_campaign.py` and `backend/app/research/cases.py` keep the screen distinct from truth-v1.
+- `scripts/campaign_results.py`, `scripts/verify_pilot.py` and `scripts/package_campaign.py` produce the archives, figures, diagnostics, signed differences and hash index. Hashes detect differences against the published index. They do not establish a third-party timestamp.
+
+---
+
+## Historical feasibility audit
+
 # Phase 8 refinement audit · pilot-v2
 
 **READY for protocol review. Formal research collection remains BLOCKED.** The authorized live feasibility pilot, offline controls and engineering grid have concluded. No quota request is outstanding. No live approval remains pending in the four feasibility batches. Prior unrelated city and Phase 7.5 records remain separate. The [amended protocol](phase8-protocol.md) controls the current recommendation. The earlier review is retained below as history.

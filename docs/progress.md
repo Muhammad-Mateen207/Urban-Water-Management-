@@ -238,3 +238,13 @@ The original Free-plan evidence is preserved. Six roles generated live Day 1 and
 - Full locked checks, 133 backend tests, typecheck, build and 14 browser tests passed. All 45 mock and safeguard checks remain green. [Verification and screenshots](phase8-verification.md) and [audit](phase8-audit.md) include the initial locator timeout, corrected results and remaining limitations. Six private ZIPs with 181 verified payloads are indexed in [archive checks](phase8/refinement/archive-checks.json).
 
 **Next step** — review the proposed three-seed, three-day exploratory live cohort, six-scenario offline engineering campaign and separate S2/B4/A5 live behavioral screen. Obtain explicit approval before any new live campaign or formal collection. No Phase 9 work.
+
+## UWI-F01 · 28 December 2026
+
+The owner approved the offline engineering design and preparation of the live study. The [protocol](phase8-protocol.md), [audit](phase8-audit.md), [verification report](phase8-verification.md) and [aggregate evidence](phase8/formal/) supersede the preceding request for protocol approval.
+
+- All 2,520 primary observations, 144 sensitivity observations and 42 replication observations passed independent projection checks. All 286,836 account balances closed. Mock E3 and offline E6 matched on 419/420 projections. Mock E5 repeated a single plan across all rounds on 417/420 days. Both tie-break variants worsened Lower total coverage in the affected condition. Retain all wall-clock anomalies and avoid general runtime or superiority claims.
+- Truth-v1 passed 45/45 checks. The separate S2/B4/A5 behavior harness and 18 exploratory trajectories are sealed. No live observations, API calls, qualitative ratings, approvals or charges in this campaign. All 142 Python and 14 browser tests passed with typecheck and build. Two test-server connection reset warnings remain documented.
+- Local records under `experiments/outputs/UWI-F01` include the sealed design, engineering and exploratory stores, source archives, analysis and `UWI-F01.zip`. Read status without reinitializing a running store. Do not repeat completed or uncertain attempts.
+
+**Next gate** — obtain owner approval and current Free plan and remaining quota confirmation before the first seed 201 window. Require each individual decision, including controls. Seek separate permission for the six-case-mode screen and any expansion. No Phase 9.

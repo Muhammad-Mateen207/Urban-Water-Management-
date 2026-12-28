@@ -208,7 +208,9 @@ With the server running, open [Research lab](http://127.0.0.1:8000/#lab). **Desi
 
 Check a complete ZIP with `backend\.venv\Scripts\python.exe scripts/verify_pilot.py path-to-pilot.zip`. Add `--repeat path-to-second.zip` to compare the same inputs, plans and projections. The verifier uses the Python standard library. Browser tests use an isolated laboratory folder. Set `$env:UWI_NATIVE_GPU="1"` to use Chrome's native graphics path on supported hosts. The default remains software rendering.
 
-Read the [proposed research protocol](docs/phase8-protocol.md), [audit](docs/phase8-audit.md) and [verification evidence](docs/phase8-verification.md) before interpretation. No formal research collection is approved.
+Read the [frozen UWI-F01 protocol](docs/phase8-protocol.md), [audit](docs/phase8-audit.md) and [verification evidence](docs/phase8-verification.md) before interpretation. The approved synthetic engineering campaign completed 2,520 primary arm-days, 144 separate sensitivity observations and 42 replication checks. E3–E5 used mock responses. The [figures and aggregate tables](docs/phase8/formal/) are engineering evidence only. The exploratory study and behavioral screen await separate Free quota confirmations and authorization.
+
+Use `.\backend\.venv\Scripts\python.exe scripts/campaign.py status` for a read-only status check on the original workspace. The study databases, raw archives, review records and pre-registration live under ignored `experiments/outputs/UWI-F01`. A public checkout contains the configuration, scripts, tests and aggregate summaries. It cannot resume a private run from the Git files alone. See the verification report for the exact execution and integrity sequence.
 
 ## Verify locally or in Windows CI
 

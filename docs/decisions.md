@@ -104,3 +104,11 @@ Phase 2 uses a pure offline daily transition over immutable opening stocks. Inte
 - Record research projections separately from operational execution. All live plans require explicit approval. Structured review codes distinguish acceptance, rejection and a deliberate critic override. The pseudonymous reviewer code identifies a local record without authenticating identity.
 - Freeze cross-batch comparisons over disjoint complete grids. Preserve interrupted and unsuccessful trajectories, original coordinates, observed calls and missing values. Use elapsed review wait separately from provider latency.
 - Do not redefine the daily storage model after observing the seed 42 capacity gap. Report this structural floor and consider separate stock-timing sensitivity only after approving a new protocol.
+
+## Phase 8 · UWI-F01 · 27–28 December 2026
+
+Freeze the separate engineering study on engine 79d0e25f and the approved objective, solver and supervision settings. Preserve seed 42 as feasibility only. Keep the 144 signal checks at the arm-day level and 42 replication slots separate from the 2,520 primary slots. Use one global lock and segregated local databases under the protocol ID. Publish only scripts, design, reports, charts, checksums and aggregate summaries. Raw ZIPs and reviewer data remain local.
+
+Retain all reported solver durations and schedules, including combined seed 107. Present medians alongside raw means. Never label the equity score as a welfare improvement without checking group outcomes. Preserve exact policy and transfer equality checks. No changes to model rules follow from these results.
+
+Counterbalance the queued exploratory modes using three cyclic rotations. Use human review for all arms. Each confirmed quota window and each eligible decision are separate. Freeze a distinct six-observation constrained behavior screen and first-answer assessment before quota use. No live authorization was inferred from earlier approvals. See [protocol](phase8-protocol.md).

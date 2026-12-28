@@ -1,0 +1,852 @@
+{
+  "analysis": "equal seed weights, mean daily shortage L and daily spending/income, E5 minus E6 primary, report all paired deltas and sample SD, descriptive only",
+  "arms": {
+    "E1": "fixed",
+    "E2": "traditional ABM",
+    "E3": "coordinator",
+    "E4": "single round",
+    "E5": "iterative six roles",
+    "E6": "default optimizer, no inference"
+  },
+  "behavior": {
+    "arms": [
+      "E3",
+      "E5"
+    ],
+    "cases": [
+      "S2",
+      "B4",
+      "A5"
+    ],
+    "separate_quota": true
+  },
+  "data": "synthetic",
+  "failures": "retain attempted and interrupted records, no restarts, no fallback advancement, no substitution",
+  "independent_validation": "exact zero residual per account and system, daily budget and physical checks",
+  "inference": {
+    "calls_per_ai_day": 12,
+    "interval_seconds": 35,
+    "max_completion_tokens": 1200,
+    "reasoning_effort": "low",
+    "revisions_E5": 2,
+    "temperature": 0.2
+  },
+  "live": [
+    {
+      "arm": "E1",
+      "config": {
+        "arms": [
+          "E1"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          201
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 201,
+      "window": 1
+    },
+    {
+      "arm": "E3",
+      "config": {
+        "arms": [
+          "E3"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          201
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 201,
+      "window": 1
+    },
+    {
+      "arm": "E2",
+      "config": {
+        "arms": [
+          "E2"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          201
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 201,
+      "window": 1
+    },
+    {
+      "arm": "E4",
+      "config": {
+        "arms": [
+          "E4"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          201
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 201,
+      "window": 1
+    },
+    {
+      "arm": "E6",
+      "config": {
+        "arms": [
+          "E6"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          201
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 201,
+      "window": 2
+    },
+    {
+      "arm": "E5",
+      "config": {
+        "arms": [
+          "E5"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          201
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 201,
+      "window": 2
+    },
+    {
+      "arm": "E2",
+      "config": {
+        "arms": [
+          "E2"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          202
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 202,
+      "window": 3
+    },
+    {
+      "arm": "E4",
+      "config": {
+        "arms": [
+          "E4"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          202
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 202,
+      "window": 3
+    },
+    {
+      "arm": "E6",
+      "config": {
+        "arms": [
+          "E6"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          202
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 202,
+      "window": 3
+    },
+    {
+      "arm": "E5",
+      "config": {
+        "arms": [
+          "E5"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          202
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 202,
+      "window": 3
+    },
+    {
+      "arm": "E1",
+      "config": {
+        "arms": [
+          "E1"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          202
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 202,
+      "window": 4
+    },
+    {
+      "arm": "E3",
+      "config": {
+        "arms": [
+          "E3"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          202
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 202,
+      "window": 4
+    },
+    {
+      "arm": "E6",
+      "config": {
+        "arms": [
+          "E6"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          203
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 203,
+      "window": 5
+    },
+    {
+      "arm": "E5",
+      "config": {
+        "arms": [
+          "E5"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          203
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 203,
+      "window": 5
+    },
+    {
+      "arm": "E1",
+      "config": {
+        "arms": [
+          "E1"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          203
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 203,
+      "window": 5
+    },
+    {
+      "arm": "E3",
+      "config": {
+        "arms": [
+          "E3"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          203
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 203,
+      "window": 5
+    },
+    {
+      "arm": "E2",
+      "config": {
+        "arms": [
+          "E2"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          203
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 203,
+      "window": 6
+    },
+    {
+      "arm": "E4",
+      "config": {
+        "arms": [
+          "E4"
+        ],
+        "days": 3,
+        "free_confirmed": false,
+        "policy": "primary",
+        "provider": "live",
+        "purpose": "feasibility",
+        "requests": 12,
+        "revisions": 2,
+        "scenarios": [
+          "moderate"
+        ],
+        "seconds": 10,
+        "seeds": [
+          203
+        ],
+        "supervision": "human",
+        "work": 0.3
+      },
+      "seed": 203,
+      "window": 6
+    }
+  ],
+  "matching": "one observation per cohort/scenario/seed/arm/day; identical context and calendar, complete pairs only",
+  "objective": [
+    "maximize essential L",
+    "maximize capped first-half L",
+    "minimize paisa"
+  ],
+  "offline": {
+    "combined": {
+      "arms": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "days": 7,
+      "free_confirmed": false,
+      "policy": "primary",
+      "provider": "mock",
+      "purpose": "engineering",
+      "requests": 12,
+      "revisions": 2,
+      "scenarios": [
+        "combined"
+      ],
+      "seconds": 10,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "supervision": "projection",
+      "work": 0.3
+    },
+    "equity-common": {
+      "arms": [
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "days": 3,
+      "free_confirmed": false,
+      "policy": "equity-common",
+      "provider": "mock",
+      "purpose": "engineering",
+      "requests": 12,
+      "revisions": 2,
+      "scenarios": [
+        "normal",
+        "moderate",
+        "severe",
+        "price-shock",
+        "storage",
+        "combined"
+      ],
+      "seconds": 10,
+      "seeds": [
+        101
+      ],
+      "supervision": "projection",
+      "work": 0.3
+    },
+    "equity-roles": {
+      "arms": [
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "days": 3,
+      "free_confirmed": false,
+      "policy": "equity-roles",
+      "provider": "mock",
+      "purpose": "engineering",
+      "requests": 12,
+      "revisions": 2,
+      "scenarios": [
+        "normal",
+        "moderate",
+        "severe",
+        "price-shock",
+        "storage",
+        "combined"
+      ],
+      "seconds": 10,
+      "seeds": [
+        101
+      ],
+      "supervision": "projection",
+      "work": 0.3
+    },
+    "moderate": {
+      "arms": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "days": 7,
+      "free_confirmed": false,
+      "policy": "primary",
+      "provider": "mock",
+      "purpose": "engineering",
+      "requests": 12,
+      "revisions": 2,
+      "scenarios": [
+        "moderate"
+      ],
+      "seconds": 10,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "supervision": "projection",
+      "work": 0.3
+    },
+    "normal": {
+      "arms": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "days": 7,
+      "free_confirmed": false,
+      "policy": "primary",
+      "provider": "mock",
+      "purpose": "engineering",
+      "requests": 12,
+      "revisions": 2,
+      "scenarios": [
+        "normal"
+      ],
+      "seconds": 10,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "supervision": "projection",
+      "work": 0.3
+    },
+    "price-shock": {
+      "arms": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "days": 7,
+      "free_confirmed": false,
+      "policy": "primary",
+      "provider": "mock",
+      "purpose": "engineering",
+      "requests": 12,
+      "revisions": 2,
+      "scenarios": [
+        "price-shock"
+      ],
+      "seconds": 10,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "supervision": "projection",
+      "work": 0.3
+    },
+    "replication": {
+      "arms": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "days": 7,
+      "free_confirmed": false,
+      "policy": "primary",
+      "provider": "mock",
+      "purpose": "engineering",
+      "requests": 12,
+      "revisions": 2,
+      "scenarios": [
+        "moderate"
+      ],
+      "seconds": 10,
+      "seeds": [
+        101
+      ],
+      "supervision": "projection",
+      "work": 0.3
+    },
+    "severe": {
+      "arms": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "days": 7,
+      "free_confirmed": false,
+      "policy": "primary",
+      "provider": "mock",
+      "purpose": "engineering",
+      "requests": 12,
+      "revisions": 2,
+      "scenarios": [
+        "severe"
+      ],
+      "seconds": 10,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "supervision": "projection",
+      "work": 0.3
+    },
+    "storage": {
+      "arms": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "days": 7,
+      "free_confirmed": false,
+      "policy": "primary",
+      "provider": "mock",
+      "purpose": "engineering",
+      "requests": 12,
+      "revisions": 2,
+      "scenarios": [
+        "storage"
+      ],
+      "seconds": 10,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "supervision": "projection",
+      "work": 0.3
+    }
+  },
+  "operational_commit": false,
+  "protocol": "UWI-F01",
+  "runtime": {
+    "config_sha256": "5710a4d3ffe71f015272f1f8f2c273032685b6423af3b8a63bec1b4f5416cdf4",
+    "engine": "79d0e25f91194061feb05743b5861f5801f24ab8",
+    "implementation": {
+      "control": "E6 \u00b7 default Policy, zero inference",
+      "counts": {
+        "E-9": 34,
+        "F-11": 33,
+        "I-8": 33
+      },
+      "dataset": "city-v1",
+      "inputs": "synthetic",
+      "locks": {
+        "backend/uv.lock": "908d6164d8d87c82008b583eef462990cff945b53869334a1dc83c748ce5ea93",
+        "frontend/package-lock.json": "de5a2fb588347933bb16db9f1eb965571e2952fa82a625363a09aa6142bc53c1"
+      },
+      "model": "openai/gpt-oss-20b",
+      "objective": "essential litres, first half of need, then minimum paisa",
+      "objectives_version": "essential-half-cost-v1",
+      "prompt": "phase7.5-role-v2",
+      "protocol": "pilot-v2",
+      "review": "research-v2 / projection or explicit human / live always human",
+      "solver": "9.15.6755",
+      "solver_seed": 1,
+      "source": "f5f2410f507cee07eb835768b708c471c4d662105bd7d6388def03bdc6e56213",
+      "workers": 1
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3",
+    "runner_sha256": "80b7d2f878656078ef37cdc551fa25b8162dc34adf96fc1643dad93514c0cef3",
+    "versions": {
+      "fastapi": "0.168.4",
+      "langgraph": "1.3.6",
+      "numpy": "2.5.5",
+      "ortools": "9.15.6755",
+      "pandas": "3.1.2",
+      "protobuf": "6.33.6",
+      "pydantic": "2.14.4",
+      "pytest": "9.2.0",
+      "uvicorn": "0.58.0"
+    }
+  },
+  "sensitivity": "seed 101 days 1-3 within each scenario vs corresponding primary prefix, separate both variants",
+  "supervision": "projection for engineering, human for all exploratory days, explicit Revise overrides"
+}
