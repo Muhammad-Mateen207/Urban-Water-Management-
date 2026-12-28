@@ -1,18 +1,33 @@
 # Urban Water Intelligence
 
-**Phase 8 · Supervised 3D simulator and research laboratory** | Agent Based Modelling, UET Lahore
+**Phase 9 · Supervised city, offline presentation and research lab** | Agent Based Modelling, UET Lahore
 
 *An Agentic AI-Based Framework for Equitable and Adaptive Urban Water Distribution Under Scarcity*
 
 Can supervised coordination improve essential water access and affordability during shortages? The simulator combines a fully 3D browser city, 100 persistent synthetic households, six AI roles and an independently validated daily water model. All comparisons require observed results. Nothing here connects to municipal infrastructure.
 
+## Classroom presentation
+
+After the locked setup below, start the isolated classroom server from the repository root.
+
+```powershell
+npm.cmd --prefix frontend run build
+.\backend\.venv\Scripts\python.exe scripts/present.py
+```
+
+Open [the demo](http://127.0.0.1:8090/) and select **Guide**. This server uses separate practice stores and removes the provider key in its own process. On the prepared laptop, AI operations also replays an actual two-day Groq record and Research lab opens a saved feasibility comparison. Public checkouts support offline and mock practice without the private recordings. Use the regular server on port 8000 for normal local operation.
+
+[Illustrated Word manual](docs/Urban%20Water%20Intelligence%20-%20User%20Manual.docx) · [Eight-minute walkthrough](docs/presentation-guide.md) · [Audit](docs/phase9-audit.md) · [Verification and screenshots](docs/phase9-verification.md)
+
+**Study status.** Phase 8 software and the offline campaign are complete. Formal live collection and the behavioral screen are suspended. Two seed 201 E1 projections have decisions. Day 3 awaits separate review. Preserve [the checkpoint and frozen controller](docs/research-resumption.md). Phase 10 has not started.
+
 **Run a supervised day.** FastAPI owns a seeded synthetic population across E-9, F-11 and I-8, current stocks, plans and decisions. The React Three Fiber city displays 100 selectable homes, source structures, pipes and tanker routes in Coastal City. Open **Operations** to step a day, inspect role messages, review a feasible candidate and explicitly approve its execution. The map and metrics update from committed backend results.
 
-![Coastal City with the supervised Day 1 outcome](docs/phase7.5/after/1440-city.png)
+![Coastal City with the supervised Day 1 outcome](docs/phase9/distribution.png)
 
 **Explore the workspaces.** Choose the scenario, seed, duration and strategy in Configuration. Auto start prepares the next day and waits for explicit approval. In AI operations select a role, inspect the decision timeline or replay a committed day. Orange diamonds in Map layers identify proposed household destinations. Analytics shows committed outcomes only. Audit trail searches prior runs and their decisions. Research lab runs isolated synthetic pilots. Formal collection is gated.
 
-![Role diagram and public recommendations](docs/phase7.5/after/1440-agents.png)
+![Role diagram and public recommendations](docs/phase9/recording.png)
 
 See the [Phase 7.5 verification and screenshots](docs/phase7.5-verification.md) and [live review record](docs/phase7.5-audit.md).
 
@@ -208,7 +223,7 @@ With the server running, open [Research lab](http://127.0.0.1:8000/#lab). **Desi
 
 Check a complete ZIP with `backend\.venv\Scripts\python.exe scripts/verify_pilot.py path-to-pilot.zip`. Add `--repeat path-to-second.zip` to compare the same inputs, plans and projections. The verifier uses the Python standard library. Browser tests use an isolated laboratory folder. Set `$env:UWI_NATIVE_GPU="1"` to use Chrome's native graphics path on supported hosts. The default remains software rendering.
 
-Read the [frozen UWI-F01 protocol](docs/phase8-protocol.md), [audit](docs/phase8-audit.md) and [verification evidence](docs/phase8-verification.md) before interpretation. The approved synthetic engineering campaign completed 2,520 primary arm-days, 144 separate sensitivity observations and 42 replication checks. E3–E5 used mock responses. The [figures and aggregate tables](docs/phase8/formal/) are engineering evidence only. The exploratory study and behavioral screen await separate Free quota confirmations and authorization.
+Read the [frozen UWI-F01 protocol](docs/phase8-protocol.md), [audit](docs/phase8-audit.md) and [verification evidence](docs/phase8-verification.md) before interpretation. The approved synthetic engineering campaign completed 2,520 primary arm-days, 144 separate sensitivity observations and 42 replication checks. E3–E5 used mock responses. The [figures and aggregate tables](docs/phase8/formal/) are engineering evidence only. Further fieldwork and the behavioral screen require separate authorization and current Free quota confirmation before inference.
 
 Use `.\backend\.venv\Scripts\python.exe scripts/campaign.py status` for a read-only status check on the original workspace. The study databases, raw archives, review records and pre-registration live under ignored `experiments/outputs/UWI-F01`. A public checkout contains the configuration, scripts, tests and aggregate summaries. It cannot resume a private run from the Git files alone. See the verification report for the exact execution and integrity sequence.
 

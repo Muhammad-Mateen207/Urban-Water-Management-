@@ -1,5 +1,7 @@
 # UWI-F01 · Frozen synthetic study
 
+**Collection suspended by owner on 28 December 2026.** Phase 8 software and offline engineering are complete. Formal live collection and behavioral evaluation are postponed. E1 seed 201 Days 1 and 2 were human-approved. Day 3 is pending review. No formal inference was attempted. Historical counts below describe the initial freeze. See [checkpoint and resumption](research-resumption.md).
+
 Approved 27 December 2026 for offline engineering and preparation of exploratory inference. This section and the [signed-off settings](../experiments/configs/UWI-F01.json) supersede the pending-approval language below. The v2 definitions, primary objective, sensitivity algorithm, validation rules, review rubric and seed analysis below remain binding. The previous pilot-v1 proposals and seed 42 feasibility results are historical. Never include them in a formal denominator.
 
 ## Registration and scope

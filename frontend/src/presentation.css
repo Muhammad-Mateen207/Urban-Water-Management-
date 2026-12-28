@@ -1,0 +1,87 @@
+/* Shared presentation details. Retain the existing city palette and layout. */
+.workspacePage {font-size:14px;font-weight:510}
+.workspacePage :is(h1,h2,h3) {line-height:1.24}
+.workspacePage h2 {letter-spacing:-.03em}
+.pageInner {max-width:1510px;padding-inline:clamp(18px,3.6vw,60px)}
+.workspacePage :is(.sheet,.opsContent,.diagram,.agentInspector,.labForm,.runList) {
+  border-radius:5px;box-shadow:0 1px 3px #1b433211
+}
+.workspacePage button,.workspacePage select,summary {cursor:pointer}
+.workspacePage button:disabled {cursor:default}
+.workspacePage :is(button,summary,a,input,select),.cityBar button {min-height:34px}
+.workspacePage input:is([type=checkbox],[type=radio]) {min-height:0}
+.workspacePage :is(input,select,textarea) {max-width:100%;min-width:0}
+.workspacePage :is(td,th,dd) {font-variant-numeric:tabular-nums}
+.workspacePage :is(summary,a):hover {color:var(--ai)}
+.workspacePage a {font-weight:660;text-underline-offset:3px}
+.workspacePage summary:focus-visible, .opsPanel :focus-visible,.workspaceNav a:focus-visible {outline-offset:-2px}
+.workspacePage .filters,.workspacePage .pageTitle {gap:12px}
+.workspacePage .pageTitle h1 {color:var(--pine)}
+.pageTitle span {overflow-wrap:anywhere}
+.workspacePage .opsRow {gap:12px}
+.workspacePage .sheet .metricGrid>div {background:var(--stone);border-radius:4px}
+.configuration .scenarioList button {line-height:1.35;min-width:0}
+.setupHint,.labHelp {margin:12px 0;color:var(--pine);line-height:1.45}
+.setupHint p,.labHelp p {margin:4px 0 0;color:var(--muted)}
+.labHelp {margin-top:0;font-size:14px}
+.labHelp summary {font-weight:680}
+.workspacePage .summaryRow,.archiveSwitch {display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;background:var(--paper);padding:12px 18px;border-left:3px solid var(--pine);margin:0 0 15px}
+.summaryRow b {color:var(--pine)}
+.summaryRow p {margin:0}
+.overview .summaryRow label,.archiveSwitch label {display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--pine);font-weight:670;max-width:100%}
+.shortFocus {margin-top:12px;display:flex;justify-content:space-between;text-align:left;background:var(--stone);border-left:3px solid var(--signal);width:100%;padding:9px 12px;line-height:1.4;color:var(--ai);font-size:12px}
+.shortFocus strong {color:var(--ink);font-size:14px}
+.guideSteps {margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.guideSteps a {background:var(--wash);color:var(--pine);font-weight:650;text-decoration:none;border-radius:4px;padding:10px}
+.guideSteps a:hover {text-decoration:underline}
+dialog[open] {max-height:90dvh;overflow:auto;width:min(540px,94vw)}
+.archiveSwitch {padding:9px 14px;font-size:13px;gap:6px 18px;color:var(--muted)}
+.agentTools {gap:5px}
+.agentTools :is(button,select) {border-radius:4px;margin:0;font-size:13px}
+.agentTools input {min-width:85px;max-width:200px;flex:1}
+.replayStrip {border-radius:5px;margin-bottom:16px;padding:12px 16px;background:var(--pine);color:white}
+.replayStrip>div {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:13px}
+.replayStrip span {margin-right:auto;font-family:var(--mono);font-size:12px}
+.replayStrip button,.replayStrip select {background:#ffffff19;color:white;border:1px solid #ffffff60;border-radius:4px;padding:6px 10px}
+.replayStrip button:hover {background:var(--paper);color:var(--pine)}
+.replayStrip option {color:var(--ink);background:var(--paper)}
+.replayStrip p {margin:9px 0 0;padding-left:10px;border-left:3px solid var(--signal);overflow-wrap:anywhere}
+.replayStrip :focus-visible,.flow button:focus-visible {outline:3px solid var(--gold);outline-offset:2px}
+.flow button {box-shadow:0 3px 8px #1b43320a;transition:background .17s,box-shadow .17s}
+.flow button[data-active=true] {box-shadow:inset 0 4px var(--signal),0 4px 20px #1b43321f}
+.agentInspector blockquote {line-height:1.5}
+.agentInspector {min-width:0}
+.workspacePage .chronology {overscroll-behavior:contain}
+.chronology details:last-child {background:var(--wash)}
+.runList p {padding:14px}
+.workspacePage .tableWrap tbody tr:focus {outline:2px solid var(--pine);outline-offset:-2px;background:var(--wash)}
+@media(max-height:820px) and (min-width:900px){
+ .pageInner {padding-top:16px}
+ .pageTitle {margin-bottom:12px}
+ .agentTools,.archiveSwitch,.replayStrip {margin-bottom:10px}
+ .flow {height:315px}
+ .workspacePage .sheet,.workspacePage .opsContent,.agentInspector {padding:18px 20px}
+ .panel {padding:16px}
+ .stats {margin-block:12px}
+ .panel .zone {padding-block:10px}
+}
+@media(max-width:899px) {
+ .workspaceNav {scrollbar-width:thin}
+ .pageTitle span {max-width:100%;font-size:11px}
+ .pageInner {padding-top:18px}
+ .guideSteps {grid-template-columns:1fr}
+ .workspacePage .agentTools input {max-width:100%}
+ .workspacePage .summaryRow {gap:8px 16px}
+ .agentTools button {padding:8px}
+ .replayStrip>div {gap:8px}
+ .workspacePage .archiveSwitch label {min-width:0}
+ .workspacePage .archiveSwitch select {width:100%}
+ .workspacePage .filters label {min-width:0;max-width:100%}
+ .workspacePage .filters select {min-width:0;width:100%}
+ .workspacePage .metricGrid>div {padding:10px}
+ .workspacePage .sheet .opsRow {flex-wrap:wrap}
+ .agentInspector {padding:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

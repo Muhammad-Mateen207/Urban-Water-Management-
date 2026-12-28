@@ -1,5 +1,7 @@
 # UWI-F01 · Engineering results · 27–28 December 2026
 
+**Collection suspended by owner on 28 December 2026.** Phase 8 software and offline engineering are complete. Formal live collection and behavioral evaluation are postponed. E1 seed 201 Days 1 and 2 were human-approved. Day 3 is pending review. No formal inference was attempted. Historical counts below describe the initial freeze. See [checkpoint and resumption](research-resumption.md).
+
 **Complete offline grid. No formal live observations.** Synthetic city, 100 households per trajectory. E1, E2 and E6 are offline controls. Every E3, E4 and E5 result in this section is from scripted mock roles. The genuine feasibility results further down use different seeds, horizon and supervision. They are excluded.
 
 [Protocol](phase8-protocol.md) · [Audit](phase8-audit.md) · [Archive hashes](phase8/formal/index.json) · [180 paired summaries](phase8/formal/contrasts.csv) · [Runtime and solver counts](phase8/formal/diagnostics.csv)

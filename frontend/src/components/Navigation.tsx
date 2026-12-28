@@ -25,6 +25,7 @@ export function useWorkspace() {
   useEffect(() => {
     const stage = document.querySelector<HTMLElement>(".stage");
     if (stage) stage.inert = route !== "city";
+    document.querySelector(".workspaceNav [aria-current]")?.scrollIntoView({block:"nearest",inline:"nearest"});
     document.title = pages.find(([id])=>id===route)![1]+" · Urban Water Intelligence";
   },[route]);
   return route;
@@ -49,6 +50,7 @@ export function CityBar({control,auto,setAuto,complete}:{control:Control;auto:bo
     window.addEventListener("keydown",exit);
     return ()=>{document.removeEventListener("fullscreenchange",resize);document.body.classList.remove("presentation");window.removeEventListener("keydown",exit)};
   },[presentation]);
+  useEffect(()=>()=>{if(document.fullscreenElement)void document.exitFullscreen().catch(()=>{})},[]);
   const [day,select]=useState<number>();
   const days=[...new Set(events.map(dayOf))];
   const activeDay=day??days.at(-1);

@@ -14,7 +14,7 @@ export default defineConfig({
   },
   webServer: {
     env: { UWI_BROWSER_TEST: "1" },
-    command: "..\\backend\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --app-dir ../backend --host 127.0.0.1 --port 8791",
+    command: "..\\backend\\.venv\\Scripts\\python.exe ..\\scripts\\present.py --test",
     url: "http://127.0.0.1:8791/api/v1/health",
     timeout: 45_000,
   },

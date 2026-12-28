@@ -5,6 +5,7 @@ import "@fontsource-variable/instrument-sans/index.css";
 import "@fontsource/space-mono/latin-400.css";
 import "./style.css";
 import "./workspaces.css";
+import "./presentation.css";
 import { fetchSnapshot, type Snapshot } from "./api/snapshot";
 
 const Explorer = lazy(() => import("./views/Explorer"));
@@ -18,6 +19,13 @@ function Guide() {
     <dialog ref={modal} aria-labelledby="guide-title">
       <button className="icon" aria-label="Close guide" onClick={() => modal.current?.close()}><X size={18}/></button>
       <h2 id="guide-title">Explore the city</h2>
+      <p>Can 100 households meet their needs when water is scarce? Compare access and spending after a supervised allocation.</p>
+      <nav className="guideSteps" aria-label="Demonstration shortcuts" onClick={e=>{if((e.target as Element).closest("a"))modal.current?.close()}}>
+        <a href="#configuration">1. Set up a mock day</a><a href="#agents">2. Replay a recording</a>
+        <a href="#supervisor">3. Check a proposal</a><a href="#overview">4. Inspect outcomes</a>
+        <a href="#lab">5. Compare modes</a><a href="#history">6. Trace a decision</a>
+      </nav>
+      <p>In AI operations, choose a recorded run. Replay cannot approve a proposal. Return to Current run for the rehearsal.</p>
       <p>Choose a building or search an ID such as HH-027 to inspect its starting household profile. Select a zone to zoom in.</p>
       <p>On touch screens, drag with one finger or pan and pinch with two.</p>
       <p>With the map focused, use Q/E to orbit, arrows to pan, +/− to zoom and Home to reset.</p>

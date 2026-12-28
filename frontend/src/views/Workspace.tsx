@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { CircleCheck, FlaskConical, Radio } from "lucide-react";
 import { Laboratory } from "./Laboratory";
-import { Collaboration, dayOf } from "./Collaboration";
+import { Collaboration, dayOf, type Replay } from "./Collaboration";
 import { Configuration, Supervisor, armNames, type Control } from "../components/Operations";
 import type { Route } from "../components/Navigation";
 import { getArchive, getDay, getTrends, getEvents, getDecisions, getHistory, type Run } from "../api/runs";
@@ -18,7 +18,7 @@ function Review({control}:{control:Control}) {
   const critic=w?.critic?.proposal as Record<string,unknown>|undefined;
   return <section className="sheet">
     <h2>{pending?"Day "+(pending.expected_day+1)+" proposal":"Supervisor queue"}</h2>
-    {!pending?<p>No allocation awaiting a decision.</p>:<>
+    {!pending?<><p>No allocation awaiting a decision.</p><p>Use Step day to prepare a candidate, then check demand, cost and access before you decide.</p><a href="#agents">Follow the workflow →</a></>:<>
       {m && <div className="forecast"><strong>{pct(1-Number(m.unmet_fraction))}</strong> projected demand met
         <progress value={1-Number(m.unmet_fraction)} max={1}/>
         <p>Committed day {control.run?.day} · {control.snapshot?.metrics?pct(1-Number(control.snapshot.metrics.unmet_fraction)):"No prior outcome"}</p>
@@ -63,7 +63,7 @@ function Analytics({control}:{control:Control}) {
   const trends=useRecord(run.run_id+"/"+run.day,()=>getTrends(run.run_id));
   const daily=useRecord(day?run.run_id+":"+day:"",()=>getDay(run.run_id,day));
   if(!day) return <section className="sheet"><h2>Awaiting Day 1</h2><p>Approve a feasible allocation to see daily outcomes.</p><a href="#supervisor">Open approval center →</a></section>;
-  if(trends.error||daily.error) return <p role="alert">{trends.error??daily.error}</p>;
+  if(trends.error||daily.error) return <p role="alert">{trends.error??daily.error} <button onClick={()=>location.reload()}>Retry analytics</button></p>;
   if(!trends.data||!daily.data||!control.snapshot) return <p>Loading committed records…</p>;
   const {metrics:m,households}=daily.data;
   const homes=control.snapshot.households.filter(h=>(!zone||h.zone===zone)&&(!group||h.income_group===group));
@@ -75,8 +75,11 @@ function Analytics({control}:{control:Control}) {
   const peak=Math.max(1,...homes.map(h=>households[h.id]!.delivered_l));
   const byZone=Object.keys(control.snapshot.zones);
   return <>
-    <div className="filters">
+    <div className="filters summaryRow">
       <label>Committed day<select value={selected} onChange={e=>select(Number(e.target.value))}><option value={0}>Latest · {run.day}</option>{trends.data.map(d=><option key={d.day} value={d.day}>Day {d.day}</option>)}</select></label>
+      <span><b>{fmt(m.unmet_l)} L</b> unmet</span>
+      <span><b>{Object.values(households).filter(h=>h.unmet_l>0).length} of {Object.keys(households).length}</b> homes short</span>
+      <span><b>{fmt(m.water_balance_residual_l)} L</b> balance residual</span>
     </div>
     <div className="split">
       <section className="sheet">
@@ -144,26 +147,29 @@ function Analytics({control}:{control:Control}) {
   </>;
 }
 
-function Archive({run}:{run:Run}) {
+function Archive({run,canUseLive}:{run:Run;canUseLive:boolean}) {
   const [id,pick]=useState(run.run_id);
   const [search,searchRuns]=useState("");
   const [filter,setFilter]=useState("");
   const list=useRecord(run.run_id+":"+run.day+":"+run.status,()=>getArchive());
   const log=useRecord(id+":"+run.day+":"+run.status,()=>Promise.all([getEvents(id),getHistory(id),getDecisions(id),getTrends(id)]));
-  if(list.error) return <p role="alert">{list.error}</p>;
+  if(list.error) return <p role="alert">{list.error} <button onClick={()=>location.reload()}>Reload history</button></p>;
   if(!list.data) return <p>Loading runs…</p>;
   const rows=log.data?.flatMap(items=>items.map(item=>({
     label:"kind" in item?"#"+item.sequence+" · "+item.kind.replaceAll("_"," ")+" · D"+dayOf(item)+" "+String(item.payload.from_role??item.payload.role??""):"candidate" in item?"Plan · "+item.status:"action" in item?"Decision · "+item.action:"Committed day "+item.day,
     raw:JSON.stringify(item,null,2)
   }))).filter(row=>(row.label+row.raw).toLowerCase().includes(filter.toLowerCase()));
+  const filtered=list.data.filter(r=>Object.values(r).join(" ").toLowerCase().includes(search.toLowerCase()));
   return <div className="archiveLayout"><section className="runList">
     <label>Find a run<input placeholder="ID, mode, scenario or seed" value={search} onChange={e=>searchRuns(e.target.value)}/></label>
-    {list.data.slice().sort((a,b)=>Number(b.run_id===run.run_id)-Number(a.run_id===run.run_id)).filter(r=>Object.values(r).join(" ").toLowerCase().includes(search.toLowerCase())).map(r=>
+    {!filtered.length&&<p role="status">No runs match. Clear the search to see all runs.</p>}
+    {filtered.sort((a,b)=>Number(b.run_id===run.run_id)-Number(a.run_id===run.run_id)).map(r=>
       <button key={r.run_id} aria-pressed={r.run_id===id} onClick={()=>pick(r.run_id)}><strong>{r.arm} / {r.scenario}</strong><b>{r.mode} · D{r.day}{r.run_id===run.run_id?" · Current":""}</b><small>{r.run_id.slice(0,10)} · seed {r.seed}</small></button>)}
     </section><section className="sheet"><div className="filters">
     <label>Simulation run<select value={id} onChange={e=>pick(e.target.value)}>{list.data.map(r=><option value={r.run_id} key={r.run_id}>{r.arm} · {r.mode} · {r.scenario} · seed {r.seed} · day {r.day} · {r.run_id}</option>)}</select></label>
     <label>Search records<input type="search" value={filter} onChange={e=>setFilter(e.target.value)}/></label></div>
-    {id!==run.run_id && list.data.find(item=>item.run_id===id)?.status!=="stopped" &&
+    {list.data.some(item=>item.run_id===id&&item.mode==="live"&&item.day>0)&&<p><a href="#agents">Replay past Groq messages in AI operations →</a></p>}
+    {id!==run.run_id && list.data.find(item=>item.run_id===id)?.status!=="stopped" && (list.data.find(item=>item.run_id===id)?.mode!=="live"||canUseLive) &&
       <button className="primary" onClick={()=>{
         localStorage.setItem("urban-water-current-run",id);
         history.replaceState(null,"",location.pathname+location.search+"#city");
@@ -173,21 +179,24 @@ function Archive({run}:{run:Run}) {
   </section></div>;
 }
 
-export default function Workspace({route,control,limits}:{route:Exclude<Route,"city">;control:Control;limits:ReactNode}) {
+export default function Workspace({route,control,limits,replay,onReplay}:{replay:Replay|null;onReplay:(v:Replay|null)=>void;route:Exclude<Route,"city">;control:Control;limits:ReactNode}) {
   const run=control.run;
   return <div className={"workspacePage "+route} role="region" aria-label={titles[route]}><div className="pageInner">
-    <div className="pageTitle"><h1>{titles[route]}</h1>{route==="lab"?<span><FlaskConical size={16}/>Synthetic · development pilots only</span>:<span><Radio size={15}/>{control.connected?"Connected":"Reconnecting"} · {run?.arm} / {run?.scenario} / {run?.mode}</span>}</div>
+    <div className="pageTitle"><h1>{titles[route]}</h1>{replay?<span>Read-only · {replay.arm} / {replay.source} · Day {replay.day}</span>:route==="lab"?<span><FlaskConical size={16}/>Synthetic · development pilots only</span>:<span><Radio size={15}/>{control.connected?"Connected":"Reconnecting"} · {run?.arm} / {run?.scenario} / {run?.mode}</span>}</div>
     {!run?<p>{control.error||"Loading run…"}</p>:<>
       {route==="configuration" && <div className="split"><Configuration control={control} expanded/><section className="sheet">
         <h2>Daily workflow limits</h2><p>Maximum provider requests and critic revisions per proposal in this browser session.</p>
         <div className="filters">{limits}</div><h3>Participation by mode</h3>
         {Object.entries(armNames).map(([arm,name])=><div className="opsRow" key={arm}><b>{arm}</b><span>{name}</span><small>{arm==="E1"||arm==="E2"?"Offline":arm==="E3"?"1 role":arm==="E4"?"6 roles":"6 + revisions"}</small></div>)}
         <p><CircleCheck size={15}/> Every day requires a supervisor decision.</p>
+        <h3>First demonstration</h3>
+        <p>Choose Combined, seed 42 and E5 with Mock. Set 12 requests to leave room for revisions. Start a run, then use Step day. Watch AI operations before visiting the approval center.</p>
+        <p>The seed recreates a population and supply calendar. A day changes only after approval. E6 is an optimizer-only comparison in the research lab.</p>
       </section></div>}
-      {route==="agents" && <Collaboration control={control}/>}
+      {route==="agents" && <Collaboration control={control} onReplay={onReplay}/>}
       {route==="supervisor" && <div className="split"><Review control={control}/><Supervisor key={run.review_id} control={control}/></div>}
       {route==="overview" && <Analytics control={control}/>}
-      {route==="history" && <Archive run={run}/>}
+      {route==="history" && <Archive run={run} canUseLive={!!control.capabilities?.groq_key_available}/>}
       {route==="lab" && <Laboratory/>}
     </>}
   </div></div>;

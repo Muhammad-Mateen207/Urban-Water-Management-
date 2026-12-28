@@ -112,3 +112,10 @@ Freeze the separate engineering study on engine 79d0e25f and the approved object
 Retain all reported solver durations and schedules, including combined seed 107. Present medians alongside raw means. Never label the equity score as a welfare improvement without checking group outcomes. Preserve exact policy and transfer equality checks. No changes to model rules follow from these results.
 
 Counterbalance the queued exploratory modes using three cyclic rotations. Use human review for all arms. Each confirmed quota window and each eligible decision are separate. Freeze a distinct six-observation constrained behavior screen and first-answer assessment before quota use. No live authorization was inferred from earlier approvals. See [protocol](phase8-protocol.md).
+
+## Phase 9 · Presentation and evidence boundaries
+
+1. Suspend UWI-F01 at the existing pending review before any presentation changes. Preserve the controller revision, original protocol archive, live feasibility comparison, decisions and negative results. Use the [resumption procedure](research-resumption.md) only with authorization.
+2. Keep normal operation, browser regression and classroom rehearsal on separate stores. The presentation launcher removes its own key and copies only the selected historical recording and comparison from a verified local checkpoint. No model, solver, prompt, agent contract, review rule or dependency lock changed.
+3. Label historical activity by recorded provider evidence. Playback is read-only and uses the original event order. A scripted demonstration and an approved synthetic day illustrate the workflow without making a live research claim.
+4. Preserve the city design. Use optional resolution reduction on laptops, responsive spacing, clearer guidance and keyboard playback. Keep the verbatim receipt screenshot and databases private. The newly authored manual uses synthetic application screenshots and original diagrams.

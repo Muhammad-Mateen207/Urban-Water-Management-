@@ -13,7 +13,8 @@ export function centroid(homes: Household[]) {
   return center.divideScalar(homes.length);
 }
 
-export function Camera({ commands, stage, onPlan, orbiting, stopOrbit }: {
+export function Camera({ lightweight, commands, stage, onPlan, orbiting, stopOrbit }: {
+  lightweight: boolean;
   commands: CameraRef;
   stage: RefObject<HTMLDivElement | null>;
   onPlan: (plan: boolean) => void;
@@ -22,6 +23,12 @@ export function Camera({ commands, stage, onPlan, orbiting, stopOrbit }: {
 }) {
   const orbit = useRef<ComponentRef<typeof OrbitControls>>(null);
   const { camera, size, invalidate, setDpr, viewport: {initialDpr} } = useThree();
+  const quality = useRef(initialDpr);
+  useLayoutEffect(()=>{
+    quality.current = lightweight ? Math.min(.85,initialDpr) : initialDpr;
+    setDpr(orbiting ? Math.min(1,quality.current) : quality.current);
+    invalidate();
+  },[lightweight,orbiting,initialDpr,setDpr,invalidate]);
   const point = useRef(new Vector3());
   const flight = useRef<((time: number) => void) | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -30,7 +37,7 @@ export function Camera({ commands, stage, onPlan, orbiting, stopOrbit }: {
     window.clearTimeout(timer.current);
     flight.current = null;
     stage.current?.removeAttribute("data-moving");
-    setDpr(initialDpr);
+    setDpr(quality.current);
   };
   useLayoutEffect(() => {
     if (!(camera instanceof OrthographicCamera)) return;

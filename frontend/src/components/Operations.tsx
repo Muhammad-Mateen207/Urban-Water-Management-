@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Activity, AlertCircle, ChevronDown, CircleCheck, Pause, Play, RefreshCw, Settings2, ShieldCheck, Users } from "lucide-react";
 import { isWorking, useRun } from "../state/useRun";
+import type { Replay } from "../views/Collaboration";
 import type { RunEvent } from "../api/runs";
 
 export type Control = ReturnType<typeof useRun>;
@@ -19,7 +20,7 @@ function Overview({control}: {control:Control}) {
   const fields: [string, unknown, string][] = [
     ["Essential demand", metric?.essential_demand_l, "L"], ["Unmet demand", metric?.unmet_l, "L"],
     ["Expenditure", metric?.expenditure_paisa == null ? null : Number(metric.expenditure_paisa)/100, "PKR"],
-    ["Affordability burden", metric?.affordability_fraction == null ? null : (Number(metric.affordability_fraction)*100).toFixed(1), "%"],
+    ["Affordability burden", metric?.affordability_fraction == null ? null : (Number(metric.affordability_fraction)*100).toFixed(4), "%"],
     ["Access inequality (Gini)", metric?.access_gini, ""], ["Tanker delivered", metric?.tanker_delivered_l, "L"],
     ["Community withdrawal", metric?.community_withdrawal_l, "L"], ["Physical loss", metric?.physical_loss_l, "L"],
     ["System balance residual", metric?.water_balance_residual_l, "L"]
@@ -94,7 +95,7 @@ export function Supervisor({control}: {control:Control}) {
       {pending.workflow.critic && <details><summary>Fairness critique</summary><pre>{JSON.stringify(pending.workflow.critic.proposal ?? pending.workflow.critic,null,2)}</pre></details>}
       {pending.workflow.negotiation?.map((record,index) => <details key={index}><summary>Negotiation round {index+1}</summary><pre>{JSON.stringify(record,null,2)}</pre></details>)}
       <label className="opsField">Reason for rejection or modification<textarea value={actionReason} maxLength={500} onChange={e=>setReason(e.target.value)} placeholder="Explain the change"/></label>
-      {run?.arm !== "E1" && run?.arm !== "E2" && <div className="changeFields"><h3>Policy changes for re-optimization</h3>
+      {run?.arm !== "E1" && run?.arm !== "E2" && <div className="changeFields"><p className="opsTiny">Changes apply only through Modify and re-optimize. Approval accepts the displayed plan.</p><h3>Policy changes for re-optimization</h3>
         <label><input type="checkbox" checked={allowTanker} onChange={e=>setAllowTanker(e.target.checked)}/> Allow tankers</label>
         <label><input type="checkbox" checked={allowCommunity} onChange={e=>setAllowCommunity(e.target.checked)}/> Allow community storage</label>
         <label>Maximum tanker price (paisa/L)<input type="number" min="0" max="100" value={price} onChange={e=>setPrice(e.target.value)} placeholder="No override"/></label>
@@ -104,15 +105,22 @@ export function Supervisor({control}: {control:Control}) {
         <button onClick={()=>void send("reject")} disabled={control.acting || actionReason.trim().length<3}>Reject</button>
         {run?.arm !== "E1" && run?.arm !== "E2" && <button onClick={()=>void send("modify")} disabled={control.acting || actionReason.trim().length<3}>Modify and re-optimize</button>}</div>
     </> : <p className="opsEmpty">{isWorking(run ?? null) ? "The plan is being prepared. Role events will appear in Agent control." : "No plan is awaiting review. Use Step day to prepare one."}</p>}
-    <h3>Decision history</h3>{control.decisions.map((decision,index) => <details key={index}><summary>{decision.action} · {decision.review_id.slice(0,8)}</summary><p>{decision.reason || "No reason recorded"}</p><pre>{JSON.stringify(decision.result,null,2)}</pre></details>)}
+    <h3>Decision history</h3>{!control.decisions.length&&<p className="opsTiny">No decisions recorded for this run.</p>}{control.decisions.map((decision,index) => <details key={index}><summary>{decision.action} · {decision.review_id.slice(0,8)}</summary><p>{decision.reason || "No reason recorded"}</p><pre>{JSON.stringify(decision.result,null,2)}</pre></details>)}
   </div>;
 }
 
 const conditions:Record<string,string> = {
-  normal:"Base supply",moderate:"Reduced supply",severe:"Severe shortage",
-  "price-shock":"Higher tanker prices",storage:"Storage intervention",combined:"Combined crisis"
+  normal:"Base offer",moderate:"75% of base offer",severe:"50% offer · more outages",
+  "price-shock":"Tanker prices +30%",storage:"Refill limit +50%",combined:"Severe + tanker shock"
 };
 
+const help:Record<string,string>={
+  E1:"Each home may receive up to 75 municipal litres in ID order. No tankers or community withdrawals.",
+  E2:"Fixed household rules combine municipal supply, storage and priced tanker requests.",
+  E3:"One coordinator proposes terms for the optimizer. There is no separate critic.",
+  E4:"Six roles negotiate once. The critic can flag a problem but cannot start another round.",
+  E5:"Six roles can revise the plan after criticism. Check whether a revision actually changed the schedule."
+};
 export function Configuration({control,expanded=false}: {control:Control;expanded?:boolean}) {
   const run = control.run;
   const [duration,setDuration] = useState(run?.duration ?? 7);
@@ -128,12 +136,15 @@ export function Configuration({control,expanded=false}: {control:Control;expande
       <button key={key} aria-pressed={scenario===key} onClick={()=>setScenario(key)}>
         <strong>{key.replaceAll("-"," ")}</strong><span>{conditions[key]}</span>
       </button>)}</div>}
+    {expanded&&<div className="setupHint"><b>{arm} / {armNames[arm]}</b><p>{help[arm]}</p></div>}
     <label className="opsField">Duration (days)<input type="number" min={1} max={3650} value={duration || ""} onChange={e=>setDuration(e.target.valueAsNumber)}/></label>
     <label className="opsField">Seed<input type="number" min="0" max="2147483647" value={Number.isNaN(seed)?"":seed} onChange={e=>setSeed(e.target.valueAsNumber)}/></label>
     <label className="opsField">Scenario<select value={scenario} onChange={e=>setScenario(e.target.value)}>{control.capabilities?.scenarios.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
     <label className="opsField">Allocation arm<select value={arm} onChange={e=>setArm(e.target.value)}>{control.capabilities?.arms.map(name => <option key={name} value={name}>{name} · {armNames[name]}</option>)}</select></label>
     <label className="opsField">Provider mode<select value={offline ? "offline" : mode} disabled={offline} onChange={e=>setMode(e.target.value)}><option value="offline" hidden={!offline}>Offline rules</option><option value="mock">Mock</option><option value="live" disabled={!control.capabilities?.groq_key_available}>Live Groq Free tier</option></select></label>
     <p className="opsTiny">{offline?"This baseline runs with offline rules.":mode==="live"?"Groq calls use the server account.":"Deterministic fixtures simulate role responses."}{!offline&&!control.capabilities?.groq_key_available?" Live mode requires a server key.":""}</p>
+    {(!Number.isInteger(duration)||duration<1||duration>3650||!Number.isInteger(seed)||seed<0||seed>=2**31)&&
+      <p role="alert">Use whole numbers. Duration is 1–3,650 days and seed is 0–2,147,483,647.</p>}
     <p className="configSummary">{scenario} · {arm} · {offline?"offline":mode} · {duration || "—"} days · seed {Number.isNaN(seed)?"—":seed}</p>
     <button className="primary" disabled={!run || isWorking(run) || !Number.isInteger(seed) || seed<0 || seed>=2**31 || !Number.isInteger(duration) || duration<1 || duration>3650 || (!offline && mode==="live" && !control.capabilities?.groq_key_available)} onClick={()=>{
       if ((run?.day || run?.pending) && !confirm("Stop this run and discard any pending proposal? Committed days stay in history.")) return;
@@ -153,7 +164,9 @@ export function Operations({route, control, pipes, setPipes, speed, setSpeed}: {
   const [revisions,setRevisions] = useState(()=>Number(sessionStorage.getItem("revisions") ?? 2));
   const run = control.run;
   const pending = run?.pending;
+  const [replay,setReplay]=useState<Replay|null>(null);
   const [auto,setAuto] = useState(false);
+  useEffect(()=>{if(replay)setAuto(false)},[replay]);
   const complete = Boolean(run?.duration && run.day >= run.duration);
   useEffect(() => {if(route!=="city")setOpen(false)},[route]);
   useEffect(() => {
@@ -178,11 +191,11 @@ export function Operations({route, control, pipes, setPipes, speed, setSpeed}: {
     <Navigation route={route} pending={Boolean(pending)}/>
     {route==="city" ? <CityBar control={control} auto={auto} setAuto={setAuto} complete={complete}/> :
       <Suspense fallback={<div className="workspacePage">Opening workspace…</div>}>
-        <Workspace key={route} route={route} control={control} limits={limits}/>
+        <Workspace onReplay={setReplay} replay={replay} key={route} route={route} control={control} limits={limits}/>
       </Suspense>}
-    <div className="opsBar"><div className="opsStatus" aria-live="polite"><span className={run ? "signal ready" : control.error ? "signal fault" : "signal waiting"}/><div><strong>Day {run?.day ?? 0}</strong><span>{complete ? `${run?.mode} · complete` : run?.paused ? `${run.mode} · paused` : run ? `${run.mode} · ${run.status.replaceAll("_"," ")}` : control.error ? "API unavailable" : "connecting"}</span></div></div>
-      <button title="Step one day" aria-label="Step day" onClick={()=>void control.step(requests,revisions)?.catch(()=>{})} disabled={control.acting || complete || auto || !run || run.paused || isWorking(run) || Boolean(pending)}><Play size={15}/><span>Step day</span></button>
-      <button title={run?.paused ? "Resume simulation" : "Pause simulation"} aria-label={run?.paused ? "Resume" : "Pause"} onClick={()=>void control.pause(!run?.paused)?.catch(()=>{})} disabled={control.acting || !run}>{run?.paused ? <Play size={15}/> : <Pause size={15}/>}<span>{run?.paused ? "Resume" : "Pause"}</span></button>
+    <div className="opsBar"><div className="opsStatus" aria-live="polite"><span className={run ? "signal ready" : control.error ? "signal fault" : "signal waiting"}/><div><strong>{replay?"Replay D"+replay.day:"Day "+(run?.day ?? 0)}</strong><span>{replay?replay.source:complete ? `${run?.mode} · complete` : run?.paused ? `${run.mode} · paused` : run ? `${run.mode} · ${run.status.replaceAll("_"," ")}` : control.error ? "API unavailable" : "connecting"}</span></div></div>
+      <button title="Step one day" aria-label="Step day" onClick={()=>void control.step(requests,revisions)?.catch(()=>{})} disabled={!!replay || control.acting || complete || auto || !run || run.paused || isWorking(run) || Boolean(pending)}><Play size={15}/><span>Step day</span></button>
+      <button title={run?.paused ? "Resume simulation" : "Pause simulation"} aria-label={run?.paused ? "Resume" : "Pause"} onClick={()=>void control.pause(!run?.paused)?.catch(()=>{})} disabled={!!replay || control.acting || !run}>{run?.paused ? <Play size={15}/> : <Pause size={15}/>}<span>{run?.paused ? "Resume" : "Pause"}</span></button>
       <button className="opsOpen" aria-label="Operations" aria-expanded={open} onClick={()=>{if(route!=="city") location.hash="city"; setOpen(!open)}}><Settings2 size={15}/><span>Operations</span><ChevronDown size={14}/></button></div>
     {control.error && <div className="opsToast surface" role="alert"><AlertCircle size={19}/><div><strong>{run ? "Simulation needs attention" : "Simulator API unavailable"}</strong><p>{control.error}</p></div><button aria-label="Retry simulation connection" title="Retry connection" onClick={control.retryConnection}><RefreshCw size={17}/></button></div>}
     {open && route==="city" && <section className="opsPanel surface" aria-label="Water operations">

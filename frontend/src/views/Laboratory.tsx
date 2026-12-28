@@ -41,6 +41,7 @@ function Design({launch,busy}:{launch:(c:Config)=>void;busy:boolean}){
   const live=!!estimate?.live_cap;
   return <div className="labSplit">
     <article className="labForm">
+      <details className="labHelp"><summary>How to design a fair comparison</summary><p>Try all six modes, one scenario, seed 42 and one day using Mock. Each mode starts with identical stocks. E6 isolates the optimizer. Compare unmet litres and burden together. For the presentation, go to Match batches to open a saved comparison without launching a pilot.</p></details>
       <h2><small>01</small> Allocation modes</h2>{choices("arms",arms)}
       <h2><small>02</small> Scenario blocks</h2>{choices("scenarios",scenarios)}
       <h2><small>03</small> Matched inputs</h2>
@@ -298,6 +299,7 @@ function Matches({list,task,busy}:{list:Entry[];task:Task;busy:boolean}){
     <h2>Frozen comparisons</h2>
     <p>Combine terminal pilot batches with the same protocol, horizon, provider and supervision. Each scenario, seed and mode must occur once. Failed trajectories stay in the record. Legacy v1 pilots are available separately.</p>
     {error&&<p role="alert">{error}</p>}
+    {!saved.length&&!records.length&&!error&&<p role="status">No comparison loaded yet. Complete two compatible batches to create one here.</p>}
     <div className="matchList">{records.map(p=>{
       const c=p.manifest.config;
       return <label key={p.id}>
@@ -325,6 +327,8 @@ function Matches({list,task,busy}:{list:Entry[];task:Task;busy:boolean}){
       {match&&<button disabled={busy} onClick={()=>task(()=>download("matches/"+match.id))}><Download size={15}/> Export comparison</button>}
     </div>
     {match&&<>
+      <div className="summaryRow"><b>Saved comparison · {match.manifest.config.purpose}</b> {match.manifest.config.seeds.length} seed(s) · {match.manifest.config.days} days · {match.manifest.config.arms.join(" / ")}
+      <p>{match.manifest.config.provider==="live"?"Recorded provider results. Inspect call status and exclusions.":"Mock or offline results only."} {match.manifest.config.seeds.length<5?"Small sample. Treat differences as descriptive.":""}</p></div>
       <details><summary>{match.status} · {match.manifest.config.purpose} · {match.manifest.config.policy} · source records</summary><RecordView value={match.sources}/></details>
       <Comparison key={match.id} pilot={match}/>
     </>}

@@ -32,6 +32,7 @@ export default function Explorer({ data }: {data: Snapshot}) {
   const [proposed,setProposed]=useState(false);
   const [routes,setRoutes]=useState(false);
   const [pipes,setPipes] = useState(false);
+  const [lightweight,lighten]=useState(()=>localStorage.getItem("uwi-lightweight")==="yes");
   const [speed,setSpeed] = useState(1);
   const [selectedSource,setSelectedSource] = useState<string | null>(null);
   const commands: CameraRef = useRef(null);
@@ -47,12 +48,13 @@ export default function Explorer({ data }: {data: Snapshot}) {
     commands.current?.(action);
   };
   const focus = (group: Household[]) => {
+    setSelectedSource(null);if(group.length>1)setSelected(null);
     setActiveZone(group.length > 1 ? group[0]!.zone : null);
     move({ focus: group });
     if (window.innerWidth < 900) setOpen(false);
   };
-  const choose = (home: Household | null) => { setSelected(home); if (home) setActiveZone(null); setOpen(true); };
-  const reset = () => { move("reset"); setSelected(null); setActiveZone(null); };
+  const choose = (home: Household | null) => { setSelected(home); if (home) {setSelectedSource(null);setActiveZone(null)} setOpen(true); };
+  const reset = () => { setSelectedSource(null); move("reset"); setSelected(null); setActiveZone(null); };
 
   return <main className="stage" ref={stage} tabIndex={0} aria-label="3D city map"
     onKeyDown={e => {
@@ -66,7 +68,7 @@ export default function Explorer({ data }: {data: Snapshot}) {
       camera={{ near: 1, far: 700, position: [84, 148, 154], zoom: 6 }}
       onPointerMissed={() => setSelected(null)}
       fallback={<div role="alert">WebGL 2 is unavailable. Enable browser graphics acceleration and reload.</div>}>
-      <Camera commands={commands} stage={stage} onPlan={setPlan}
+      <Camera lightweight={lightweight} commands={commands} stage={stage} onPlan={setPlan}
         orbiting={orbiting} stopOrbit={() => setOrbiting(false)}/>
       <Island offline={offline} proposedHomes={proposed ? affected : []} layer={layer} routes={routes} homes={homes} selected={selected} activeZone={activeZone} onSelect={choose} evening={evening}
         current={current} pipes={pipes} deliveryEvent={control.lastCommit} speed={speed} onSourceSelect={setSelectedSource}/>
@@ -120,6 +122,8 @@ export default function Explorer({ data }: {data: Snapshot}) {
         <label className={offline?"ruleKey":"proposalKey"}><input type="checkbox" aria-label="Proposed interventions" checked={proposed} disabled={!affected.length} onChange={e=>setProposed(e.target.checked)}/> Proposed interventions</label>
         <p>{affected.length?attribution+" · "+control.run?.arm+" · "+affected.length+" planned recipients · "+(offline?"gold":"orange")+" diamonds · uncommitted":"No pending household transfers"}</p>
         {current?.latest && <p>Day {current.day} · {current.latest.transfers.length} committed transfers · {Object.keys(current.latest.tanker_routes).length} tanker trips</p>}
+        <label><input type="checkbox" checked={lightweight} onChange={e=>{lighten(e.target.checked);localStorage.setItem("uwi-lightweight",e.target.checked?"yes":"no")}}/> Laptop rendering</label>
+        <p>Lower pixel density for smoother movement. Water results stay the same.</p>
         <h3>Current stocks</h3>
         {current?.sources.map(s=><button key={s.id} onClick={()=>setSelectedSource(s.id)}>{s.id} · {s.kind}<b>{s.current_stock_l} L</b></button>)}
       </article>

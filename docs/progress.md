@@ -248,3 +248,16 @@ The owner approved the offline engineering design and preparation of the live st
 - Local records under `experiments/outputs/UWI-F01` include the sealed design, engineering and exploratory stores, source archives, analysis and `UWI-F01.zip`. Read status without reinitializing a running store. Do not repeat completed or uncertain attempts.
 
 **Next gate** — obtain owner approval and current Free plan and remaining quota confirmation before the first seed 201 window. Require each individual decision, including controls. Seek separate permission for the six-case-mode screen and any expansion. No Phase 9.
+
+## Phase 8 checkpoint before Phase 9
+
+**Collection suspended by owner on 28 December 2026.** Phase 8 software and offline engineering are complete. Formal live collection and behavioral evaluation are postponed. E1 seed 201 Days 1 and 2 were human-approved. Day 3 is pending review. No formal inference was attempted. The preceding freeze counts are historical. See [checkpoint and resumption](research-resumption.md).
+
+## Phase 9 · Classroom integration and verification
+
+**Complete for owner review.** The plan was to preserve the campaign first, isolate practice activity, demonstrate genuine agent playback and a supervised mock allocation, then verify all workspaces and document recovery. See the [audit](phase9-audit.md), [test results and screenshots](phase9-verification.md), [manual](Urban%20Water%20Intelligence%20-%20User%20Manual.docx) and [classroom walkthrough](presentation-guide.md).
+
+- Implemented the keyless presentation launcher, archived Groq selector, staged playback with receipts, teaching shortcuts, configuration help, shared visual refinements and optional laptop rendering. The research engine and locks are unchanged.
+- Verified 142 Python tests, typecheck, production build and 14 browser tests. Separate walkthrough verified both practice workflows, 45/45 ground-truth outcomes, a 12-row saved comparison, genuine read-only playback and 32 screenshots. Reviewed all 24 Word pages. No fresh Groq calls.
+- Rechecked 62 checkpoint files, all eight SQLite stores and the original campaign archive. UWI-F01 remains suspended with two approved E1 days and Day 3 pending. The [next authorized research step](research-resumption.md) will be individual review of that existing projection. Do not regenerate it.
+- Remaining limits include host-specific performance, incomplete assistive-technology coverage, historical gaps in event detail and the need for a private backup on another device. Live inference, behavioral evaluation and Phase 10 require new approval.

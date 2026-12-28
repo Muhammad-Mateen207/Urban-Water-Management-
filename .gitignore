@@ -42,3 +42,6 @@ test-results/
 ~$*
 .DS_Store
 Thumbs.db
+
+# Local replay receipt includes the original supervisor statement
+/docs/phase9/receipt.png

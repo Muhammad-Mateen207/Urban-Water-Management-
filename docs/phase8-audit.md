@@ -1,5 +1,7 @@
 # UWI-F01 · Campaign audit · 28 December 2026
 
+**Collection suspended by owner on 28 December 2026.** Phase 8 software and offline engineering are complete. Formal live collection and behavioral evaluation are postponed. E1 seed 201 Days 1 and 2 were human-approved. Day 3 is pending review. No formal inference was attempted. Historical counts below describe the initial freeze. See [checkpoint and resumption](research-resumption.md).
+
 **Engineering evidence complete. Live execution gated.** The [verification report](phase8-verification.md) and [registered protocol](phase8-protocol.md) cover the approved scope. Older statements below apply to development and feasibility.
 
 | Question | Assessment | Evidence and limitation |

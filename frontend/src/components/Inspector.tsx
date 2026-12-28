@@ -52,6 +52,7 @@ export function Inspector({ data, selected, choose, focus, close, current }: Pro
     choose(home);
     focus([home]);
   };
+  const worst=current?.household_state.filter(h=>h.outcome?.unmet_l).sort((a,b)=>b.outcome!.unmet_l-a.outcome!.unmet_l)[0];
   return <aside aria-label="City information">
     <form className="search surface" role="search" onSubmit={e => {
       e.preventDefault();
@@ -90,6 +91,9 @@ export function Inspector({ data, selected, choose, focus, close, current }: Pro
             <Dot zone={zone}/>{zone}<span>{homes.length}</span><ChevronRight size={15}/>
           </button>;
         })}
+        {worst&&<button className="shortFocus" onClick={()=>{const h=data.households.find(item=>item.id===worst.id);if(h){choose(h);focus([h])}}}>
+          <span>Largest shortfall<br/><strong>{worst.id} · {worst.outcome!.unmet_l} L</strong></span><Crosshair size={18}/>
+        </button>}
         <div className="meta">{current?.day ? `Executed day ${current.day}` : "Initial snapshot"} <span>Seed {data.seed}</span></div>
       </>}
     </section>
